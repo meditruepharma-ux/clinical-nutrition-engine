@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Women's Clinical Nutrition Engine: PCOS & Pregnancy (EN / मराठी / हिंदी)</title>
+  <title>Global PCOS / PMOS & Maternal Precision Nutrition Engine (EN / मराठी / हिंदी)</title>
   <style>
     :root {
       --primary: #0f4c5c;
       --primary-light: #e6f2f5;
-      --pcos: #5b21b6;
+      --pcos: #4c1d95;
       --pcos-light: #ede9fe;
       --accent: #b45309;
       --accent-bg: #fef3c7;
@@ -40,7 +40,6 @@
       border: 1px solid var(--border);
     }
 
-    /* Mode Switcher Banner */
     .mode-bar {
       display: flex;
       gap: 10px;
@@ -53,12 +52,12 @@
     }
     .mode-btn {
       flex: 1;
-      min-width: 200px;
+      min-width: 210px;
       padding: 11px 16px;
       border: 2px solid transparent;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       cursor: pointer;
       background: #fff;
       color: var(--muted);
@@ -79,22 +78,25 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 2px solid var(--primary-light);
+      border-bottom: 2px solid var(--pcos-light);
       padding-bottom: 14px;
       margin-bottom: 20px;
       flex-wrap: wrap;
       gap: 12px;
     }
-    .app-header h1 { font-size: 1.28rem; color: var(--primary); }
+    .app-header h1 { font-size: 1.28rem; color: var(--pcos); }
+    .preg-mode .app-header { border-bottom-color: var(--primary-light); }
+    .preg-mode .app-header h1 { color: var(--primary); }
     .app-sub { font-size: 0.84rem; color: var(--muted); }
 
     .lang-switcher {
       display: flex;
       gap: 6px;
-      background: var(--primary-light);
+      background: var(--pcos-light);
       padding: 4px;
       border-radius: 8px;
     }
+    .preg-mode .lang-switcher { background: var(--primary-light); }
     .lang-btn {
       border: none;
       background: transparent;
@@ -103,12 +105,14 @@
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
-      color: var(--primary);
+      color: var(--pcos);
     }
+    .preg-mode .lang-btn { color: var(--primary); }
     .lang-btn.active {
-      background: var(--primary);
+      background: var(--pcos);
       color: #ffffff;
     }
+    .preg-mode .lang-btn.active { background: var(--primary); }
 
     .intake-step {
       background: #f8fafc;
@@ -119,7 +123,7 @@
     }
     .step-badge {
       display: inline-block;
-      background: var(--primary);
+      background: var(--pcos);
       color: #fff;
       font-size: 0.75rem;
       font-weight: 700;
@@ -127,7 +131,7 @@
       border-radius: 20px;
       margin-bottom: 10px;
     }
-    .pcos-mode .step-badge { background: var(--pcos); }
+    .preg-mode .step-badge { background: var(--primary); }
 
     .form-grid {
       display: grid;
@@ -171,7 +175,7 @@
       font-size: 0.85rem;
       cursor: pointer;
     }
-    .flag-chip input { accent-color: var(--primary); width: 15px; height: 15px; }
+    .flag-chip input { accent-color: var(--pcos); width: 15px; height: 15px; }
 
     .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
     .btn {
@@ -182,8 +186,8 @@
       font-size: 0.93rem;
       cursor: pointer;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .pcos-mode .btn-primary { background: var(--pcos); }
+    .btn-primary { background: var(--pcos); color: #fff; }
+    .preg-mode .btn-primary { background: var(--primary); }
     .btn-print { background: #047857; color: #fff; }
     .btn-wa { background: #15803d; color: #fff; }
 
@@ -204,34 +208,34 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      border-bottom: 3px solid var(--primary);
+      border-bottom: 3px solid var(--pcos);
       padding-bottom: 14px;
       margin-bottom: 18px;
       gap: 16px;
     }
-    .pcos-sheet .clinic-banner { border-bottom-color: var(--pcos); }
-    .clinic-info h2 { color: var(--primary); font-size: 1.35rem; }
-    .pcos-sheet .clinic-info h2 { color: var(--pcos); }
-    .clinic-info p { color: var(--muted); font-size: 0.88rem; }
+    .preg-sheet .clinic-banner { border-bottom-color: var(--primary); }
+    .clinic-info h2 { color: var(--pcos); font-size: 1.35rem; }
+    .preg-sheet .clinic-info h2 { color: var(--primary); }
+    .clinic-info p { color: var(--muted); font-size: 0.86rem; }
     .patient-meta {
       text-align: right;
       font-size: 0.85rem;
-      background: var(--primary-light);
+      background: var(--pcos-light);
       padding: 10px 14px;
       border-radius: 8px;
       line-height: 1.45;
     }
-    .pcos-sheet .patient-meta { background: var(--pcos-light); }
+    .preg-sheet .patient-meta { background: var(--primary-light); }
 
     .hero-box {
-      background: linear-gradient(135deg, #0f4c5c 0%, #16697a 100%);
+      background: linear-gradient(135deg, #3b0764 0%, #5b21b6 100%);
       color: #fff;
       padding: 16px 20px;
       border-radius: 10px;
       margin-bottom: 18px;
     }
-    .pcos-sheet .hero-box {
-      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
+    .preg-sheet .hero-box {
+      background: linear-gradient(135deg, #0f4c5c 0%, #16697a 100%);
     }
     .hero-top {
       display: flex;
@@ -251,6 +255,33 @@
     }
     .hero-summary { font-size: 0.91rem; opacity: 0.97; }
 
+    /* Global 4-Pillar Strip */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pillar-card {
+      background: #faf5ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+    }
+    .preg-sheet .pillar-card {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+    .pillar-card strong {
+      display: block;
+      color: var(--pcos);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .preg-sheet .pillar-card strong { color: var(--primary); }
+
     .macro-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -264,8 +295,8 @@
       background: #f8fafc;
     }
     .macro-card .m-label { font-size: 0.73rem; color: var(--muted); font-weight: 700; }
-    .macro-card .m-val { font-size: 0.98rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
-    .pcos-sheet .macro-card .m-val { color: var(--pcos); }
+    .macro-card .m-val { font-size: 0.98rem; font-weight: 700; color: var(--pcos); margin-top: 2px; }
+    .preg-sheet .macro-card .m-val { color: var(--primary); }
     .macro-card .m-sub { font-size: 0.77rem; color: var(--text); }
 
     .alert-box {
@@ -280,12 +311,12 @@
     .section-heading {
       font-size: 1rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--pcos);
       margin: 18px 0 10px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 4px;
     }
-    .pcos-sheet .section-heading { color: var(--pcos); }
+    .preg-sheet .section-heading { color: var(--primary); }
 
     table.diet-table {
       width: 100%;
@@ -294,24 +325,24 @@
       font-size: 0.89rem;
     }
     table.diet-table th {
-      background: var(--primary-light);
-      color: var(--primary);
+      background: var(--pcos-light);
+      color: var(--pcos);
       text-align: left;
       padding: 9px 11px;
       font-weight: 700;
       border: 1px solid var(--border);
     }
-    .pcos-sheet table.diet-table th {
-      background: var(--pcos-light);
-      color: var(--pcos);
+    .preg-sheet table.diet-table th {
+      background: var(--primary-light);
+      color: var(--primary);
     }
     table.diet-table td {
       padding: 9px 11px;
       border: 1px solid var(--border);
       vertical-align: top;
     }
-    .time-col { width: 15%; font-weight: 700; color: var(--primary); }
-    .pcos-sheet .time-col { color: var(--pcos); }
+    .time-col { width: 15%; font-weight: 700; color: var(--pcos); }
+    .preg-sheet .time-col { color: var(--primary); }
     .meal-col { width: 47%; }
     .science-col { width: 38%; color: #334155; font-size: 0.84rem; }
 
@@ -334,14 +365,15 @@
     .blockers { background: var(--danger-bg); border-color: #fca5a5; }
     .blockers h4 { color: var(--danger); }
 
-    .myth-strip {
+    .smart-tracker {
       margin-top: 14px;
       background: #f8fafc;
-      border: 1px solid var(--border);
+      border: 1px dashed var(--pcos);
       border-radius: 8px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       font-size: 0.84rem;
     }
+    .preg-sheet .smart-tracker { border-color: var(--primary); }
 
     .footer-note {
       margin-top: 18px;
@@ -356,7 +388,7 @@
     }
 
     @media (max-width: 768px) {
-      .macro-bar, .two-col-rules { grid-template-columns: 1fr; }
+      .macro-bar, .pillars-grid, .two-col-rules { grid-template-columns: 1fr; }
       .clinic-banner { flex-direction: column; }
       .patient-meta { text-align: left; width: 100%; }
     }
@@ -378,17 +410,16 @@
 <body>
 
   <!-- NUTRITIONIST INTAKE CONSULTATION PANEL -->
-  <div class="intake-panel no-print pcos-mode" id="intakeContainer">
-    <!-- TOP CONDITION SWITCHER -->
+  <div class="intake-panel no-print" id="intakeContainer">
     <div class="mode-bar">
-      <button class="mode-btn active-pcos" id="modePcosBtn" onclick="setCondition('pcos')">PCOS Phenotype Nutrition Protocol</button>
+      <button class="mode-btn active-pcos" id="modePcosBtn" onclick="setCondition('pcos')">PCOS / PMOS Precision Nutrition Protocol</button>
       <button class="mode-btn" id="modePregBtn" onclick="setCondition('pregnancy')">Pregnancy Week-by-Week Nutrition (Weeks 1–40)</button>
     </div>
 
     <div class="app-header">
       <div>
-        <h1 id="uiTitle">PCOS Precision Clinical Nutritionist Consultation</h1>
-        <div class="app-sub" id="uiSub">International PCOS Evidence Guidelines (Monash / ESHRE) + Indian ICMR-NIN Science</div>
+        <h1 id="uiTitle">Global PCOS / PMOS Clinical Nutritionist Consultation</h1>
+        <div class="app-sub" id="uiSub">Monash/ESHRE 2026 PMOS • Johns Hopkins Chrono-Nutrition • Integrative Gut-Ovary • FOGSI/ICMR-NIN</div>
       </div>
       <div class="lang-switcher">
         <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
@@ -397,9 +428,9 @@
       </div>
     </div>
 
-    <!-- STEP 1: PATIENT ANTHROPOMETRY & CONDITION PROFILE -->
+    <!-- STEP 1 -->
     <div class="intake-step">
-      <span class="step-badge" id="uiStep1">Step 1: Maternal / Patient Profile &amp; Phenotype Assessment</span>
+      <span class="step-badge" id="uiStep1">Step 1: Patient Anthropometry &amp; PCOS / PMOS Phenotype</span>
       <div class="form-grid">
         <div class="field-group">
           <label id="lblClinic">Clinic / Doctor Header</label>
@@ -410,18 +441,16 @@
           <input type="text" id="patientName" value="Ms. Priya Kulkarni, 26 yrs" oninput="generateProtocol()" />
         </div>
 
-        <!-- PCOS PHENOTYPE SELECTOR -->
         <div class="field-group" id="pcosTypeGroup">
-          <label id="lblPcosType">Primary PCOS Clinical Phenotype</label>
+          <label id="lblPcosType">Primary PCOS / PMOS Clinical Phenotype</label>
           <select id="pcosPhenotype" onchange="generateProtocol()">
-            <option value="insulin" id="optPcosIR">1. Insulin-Resistant PCOS (Weight gain, sugar cravings, acanthosis)</option>
-            <option value="lean" id="optPcosLean">2. Lean / Adrenal PCOS (Normal/low weight, stress, irregular cycles)</option>
-            <option value="inflammatory" id="optPcosInflam">3. Inflammatory / Gut-Driven PCOS (Acne, bloating, fatigue)</option>
-            <option value="fertility" id="optPcosFert">4. Preconception PCOS (Trying to conceive / Ovulation support)</option>
+            <option value="insulin" id="optPcosIR">1. Insulin-Resistant PCOS/PMOS (Weight gain, sugar cravings, dark neck patches)</option>
+            <option value="lean" id="optPcosLean">2. Lean / Adrenal PCOS/PMOS (Normal/low weight, stress, irregular cycles)</option>
+            <option value="inflammatory" id="optPcosInflam">3. Inflammatory / Gut-Driven PCOS/PMOS (Acne, bloating, fatigue)</option>
+            <option value="fertility" id="optPcosFert">4. Preconception PCOS/PMOS (Trying to conceive / Ovulation support)</option>
           </select>
         </div>
 
-        <!-- PREGNANCY LMP & OPTIONAL WEEK -->
         <div class="field-group hidden" id="pregLmpGroup">
           <label id="lblLmp">LMP Date (Last Menstrual Period)</label>
           <input type="date" id="lmpDate" />
@@ -442,7 +471,6 @@
           <input type="number" id="heightCm" value="158" min="130" max="195" oninput="generateProtocol()" />
         </div>
 
-        <!-- PREGNANCY SINGLETON/TWINS -->
         <div class="field-group hidden" id="pregFetusGroup">
           <label id="lblFetus">Pregnancy Type</label>
           <select id="fetusCount" onchange="generateProtocol()">
@@ -453,7 +481,7 @@
       </div>
     </div>
 
-    <!-- STEP 2: LIFESTYLE, ACTIVITY & REGIONAL KITCHEN -->
+    <!-- STEP 2 -->
     <div class="intake-step">
       <span class="step-badge" id="uiStep2">Step 2: Lifestyle, Activity &amp; Regional Indian Kitchen</span>
       <div class="form-grid">
@@ -491,7 +519,7 @@
       </div>
     </div>
 
-    <!-- STEP 3: INTOLERANCES & CLINICAL FLAGS -->
+    <!-- STEP 3 -->
     <div class="intake-step">
       <span class="step-badge" id="uiStep3">Step 3: Food Intolerances, Digestion &amp; Clinical Modifiers</span>
       <div class="flags-grid">
@@ -514,10 +542,10 @@
   </div>
 
   <!-- GENERATED CLINICAL DIET SHEET -->
-  <div class="chart-sheet pcos-sheet" id="outputSheet"></div>
+  <div class="chart-sheet" id="outputSheet"></div>
 
 <script>
-  let currentCondition = "pcos"; // "pcos" or "pregnancy"
+  let currentCondition = "pcos";
   let currentLang = "en";
   let calculatedEddText = "";
   let exactGestationDetail = "";
@@ -553,8 +581,8 @@
     const pregBtn = document.getElementById("modePregBtn");
 
     if (cond === "pcos") {
-      container.classList.add("pcos-mode");
-      sheet.classList.add("pcos-sheet");
+      container.classList.remove("preg-mode");
+      sheet.classList.remove("preg-sheet");
       pcosBtn.className = "mode-btn active-pcos";
       pregBtn.className = "mode-btn";
 
@@ -563,8 +591,8 @@
       document.getElementById("pregWeekGroup").classList.add("hidden");
       document.getElementById("pregFetusGroup").classList.add("hidden");
     } else {
-      container.classList.remove("pcos-mode");
-      sheet.classList.remove("pcos-sheet");
+      container.classList.add("preg-mode");
+      sheet.classList.add("preg-sheet");
       pcosBtn.className = "mode-btn";
       pregBtn.className = "mode-btn active-preg";
 
@@ -630,18 +658,18 @@
     const isPcos = currentCondition === "pcos";
     const UI = {
       en: {
-        title: isPcos ? "PCOS Precision Clinical Nutritionist Consultation" : "Clinical Maternal Nutritionist Consultation (Pregnancy)",
-        sub: isPcos ? "International PCOS Evidence Guidelines (Monash / ESHRE) + Indian ICMR-NIN Science" : "Global Perinatal Biochemistry (FIGO / WHO) + Indian ICMR-NIN Food Science",
-        step1: isPcos ? "Step 1: Patient Profile & PCOS Phenotype Assessment" : "Step 1: Maternal Anthropometry & Gestational Stage",
+        title: isPcos ? "Global PCOS / PMOS Clinical Nutritionist Consultation" : "Clinical Maternal Nutritionist Consultation (Pregnancy)",
+        sub: isPcos ? "Monash/ESHRE 2026 PMOS • Johns Hopkins Chrono-Nutrition • Integrative Gut-Ovary • FOGSI/ICMR-NIN" : "Global Perinatal Biochemistry (FIGO / WHO) + Indian ICMR-NIN Food Science",
+        step1: isPcos ? "Step 1: Patient Anthropometry & PCOS / PMOS Phenotype" : "Step 1: Maternal Anthropometry & Gestational Stage",
         step2: "Step 2: Lifestyle, Activity & Regional Indian Kitchen",
         step3: "Step 3: Food Intolerances, Digestion & Clinical Modifiers",
         clinic: "Clinic / Doctor Header",
         patient: "Patient Name & Age",
-        pcosType: "Primary PCOS Clinical Phenotype",
-        optPcosIR: "1. Insulin-Resistant PCOS (Weight gain, sugar cravings, dark neck patches)",
-        optPcosLean: "2. Lean / Adrenal PCOS (Normal/low weight, stress, irregular cycles)",
-        optPcosInflam: "3. Inflammatory / Gut-Driven PCOS (Acne, bloating, fatigue)",
-        optPcosFert: "4. Preconception PCOS (Trying to conceive / Ovulation support)",
+        pcosType: "Primary PCOS / PMOS Clinical Phenotype",
+        optPcosIR: "1. Insulin-Resistant PCOS/PMOS (Weight gain, sugar cravings, dark neck patches)",
+        optPcosLean: "2. Lean / Adrenal PCOS/PMOS (Normal/low weight, stress, irregular cycles)",
+        optPcosInflam: "3. Inflammatory / Gut-Driven PCOS/PMOS (Acne, bloating, fatigue)",
+        optPcosFert: "4. Preconception PCOS/PMOS (Trying to conceive / Ovulation support)",
         lmp: "LMP Date (Last Menstrual Period)",
         toggleWeek: "Don't know LMP? Select week from USG",
         week: "Gestational Week (USG / Manual)",
@@ -678,18 +706,18 @@
         btnWa: "Copy WhatsApp Diet Plan"
       },
       mr: {
-        title: isPcos ? "PCOS शास्त्रशुद्ध आहार सल्ला केंद्र (प्रकारानुसार)" : "गर्भवती माता शास्त्रशुद्ध आहार सल्ला केंद्र",
-        sub: isPcos ? "आंतरराष्ट्रीय PCOS मार्गदर्शक तत्त्वे (Monash / ESHRE) + भारतीय ICMR-NIN विज्ञान" : "जागतिक वैद्यकीय पोषणशास्त्र (FIGO / WHO) + भारतीय ICMR-NIN आहार विज्ञान",
-        step1: isPcos ? "टप्पा १: रुग्णाची माहिती आणि PCOS चा प्रकार" : "टप्पा १: मातेची शारीरिक माहिती आणि गर्भधारणेचा आठवडा",
+        title: isPcos ? "जागतिक PCOS / PMOS शास्त्रशुद्ध आहार सल्ला केंद्र" : "गर्भवती माता शास्त्रशुद्ध आहार सल्ला केंद्र",
+        sub: isPcos ? "Monash/ESHRE आंतरराष्ट्रीय मार्गदर्शक तत्त्वे • क्रोनो-न्यूट्रिशन • FOGSI / ICMR-NIN विज्ञान" : "जागतिक वैद्यकीय पोषणशास्त्र (FIGO / WHO) + भारतीय ICMR-NIN आहार विज्ञान",
+        step1: isPcos ? "टप्पा १: रुग्णाची माहिती आणि PCOS / PMOS प्रकार" : "टप्पा १: मातेची शारीरिक माहिती आणि गर्भधारणेचा आठवडा",
         step2: "टप्पा २: जीवनशैली, हालचाल आणि प्रादेशिक भारतीय स्वयंपाक पद्धत",
         step3: "टप्पा ३: अन्न पचन, ॲलर्जी आणि वैद्यकीय लक्षणे",
         clinic: "क्लिनिक / डॉक्टरांचे नाव",
         patient: "रुग्णाचे नाव व वय",
-        pcosType: "PCOS चा मुख्य प्रकार निवडा",
-        optPcosIR: "१. इन्सुलिन-रेझिस्टंट PCOS (वजन वाढणे, गोड खाण्याची इच्छा)",
-        optPcosLean: "२. लीन / ॲड्रेनल PCOS (वजन कमी/सामान्य, ताणतणाव, अनियमित पाळी)",
-        optPcosInflam: "३. दाहक / पचन-आधारित PCOS (मुरुम/Acne, पोट फुगणे, थकवा)",
-        optPcosFert: "४. गर्भधारणेसाठी प्रयत्नशील PCOS (बीजनिर्मिती व गर्भाशय पोषण)",
+        pcosType: "PCOS / PMOS चा मुख्य प्रकार निवडा",
+        optPcosIR: "१. इन्सुलिन-रेझिस्टंट PCOS/PMOS (वजन वाढणे, गोड खाण्याची इच्छा)",
+        optPcosLean: "२. लीन / ॲड्रेनल PCOS/PMOS (वजन कमी/सामान्य, ताणतणाव, अनियमित पाळी)",
+        optPcosInflam: "३. दाहक / पचन-आधारित PCOS/PMOS (मुरुम/Acne, पोट फुगणे, थकवा)",
+        optPcosFert: "४. गर्भधारणेसाठी प्रयत्नशील PCOS/PMOS (बीजनिर्मिती व गर्भाशय पोषण)",
         lmp: "शेवटच्या पाळीची तारीख (LMP)",
         toggleWeek: "LMP माहित नाही? सोनोग्राफी नुसार आठवडा निवडा",
         week: "गर्भधारणेचा आठवडा (१–४०)",
@@ -726,18 +754,18 @@
         btnWa: "व्हॉट्सॲप संदेश कॉपी करा"
       },
       hi: {
-        title: isPcos ? "PCOS नैदानिक पोषण परामर्श केंद्र (प्रकार के अनुसार)" : "गर्भवती माँ नैदानिक पोषण परामर्श केंद्र",
-        sub: isPcos ? "अंतर्राष्ट्रीय PCOS दिशानिर्देश (Monash / ESHRE) + भारतीय ICMR-NIN विज्ञान" : "वैश्विक प्रसव पोषण विज्ञान (FIGO / WHO) + भारतीय ICMR-NIN आहार विज्ञान",
-        step1: isPcos ? "चरण १: रोगी की जानकारी और PCOS का प्रकार" : "चरण १: शारीरिक मापदंड और गर्भावस्था का सप्ताह",
+        title: isPcos ? "वैश्विक PCOS / PMOS नैदानिक पोषण परामर्श केंद्र" : "गर्भवती माँ नैदानिक पोषण परामर्श केंद्र",
+        sub: isPcos ? "Monash/ESHRE अंतर्राष्ट्रीय दिशानिर्देश • क्रोनो-न्यूट्रिशन • FOGSI / ICMR-NIN विज्ञान" : "वैश्विक प्रसव पोषण विज्ञान (FIGO / WHO) + भारतीय ICMR-NIN आहार विज्ञान",
+        step1: isPcos ? "चरण १: रोगी की जानकारी और PCOS / PMOS का प्रकार" : "चरण १: शारीरिक मापदंड और गर्भावस्था का सप्ताह",
         step2: "चरण २: जीवनशैली, शारीरिक गतिविधि और क्षेत्रीय भारतीय रसोई",
         step3: "चरण ३: खाद्य असहिष्णुता, पाचन और चिकित्सकीय लक्षण",
         clinic: "क्लिनिक / डॉक्टर का नाम",
         patient: "मरीज़ का नाम व आयु",
-        pcosType: "PCOS का मुख्य प्रकार चुनें",
-        optPcosIR: "१. इंसुलिन-रेज़िस्टेंट PCOS (वज़न बढ़ना, मीठे की इच्छा)",
-        optPcosLean: "२. लीन / एड्रेनल PCOS (सामान्य/कम वज़न, तनाव, अनियमित पीरियड्स)",
-        optPcosInflam: "३. सूजन / पाचन-आधारित PCOS (मुँहासे/Acne, पेट फूलना, थकान)",
-        optPcosFert: "४. गर्भधारण की तैयारी PCOS (ओव्यूलेशन व गर्भाशय पोषण)",
+        pcosType: "PCOS / PMOS का मुख्य प्रकार चुनें",
+        optPcosIR: "१. इंसुलिन-रेज़िस्टेंट PCOS/PMOS (वज़न बढ़ना, मीठे की इच्छा)",
+        optPcosLean: "२. लीन / एड्रेनल PCOS/PMOS (सामान्य/कम वज़न, तनाव, अनियमित पीरियड्स)",
+        optPcosInflam: "३. सूजन / पाचन-आधारित PCOS/PMOS (मुँहासे/Acne, पेट फूलना, थकान)",
+        optPcosFert: "४. गर्भधारण की तैयारी PCOS/PMOS (ओव्यूलेशन व गर्भाशय पोषण)",
         lmp: "अंतिम मासिक धर्म तिथि (LMP)",
         toggleWeek: "LMP याद नहीं? सोनोग्राफी के अनुसार सप्ताह चुनें",
         week: "गर्भावस्था का सप्ताह (१–४०)",
@@ -841,25 +869,25 @@
   function getPcosBiochemistry(pheno, lang) {
     if (pheno === "insulin") {
       return {
-        title: { en: "Insulin-Resistant PCOS Metabolic Protocol", mr: "इन्सुलिन-रेझिस्टंट PCOS आहार आराखडा", hi: "इंसुलिन-रेज़िस्टेंट PCOS आहार योजना" }[lang],
+        title: { en: "Insulin-Resistant PCOS / PMOS Metabolic Protocol", mr: "इन्सुलिन-रेझिस्टंट PCOS / PMOS आहार आराखडा", hi: "इंसुलिन-रेज़िस्टेंट PCOS / PMOS आहार योजना" }[lang],
         pill: { en: "Glycemic & Androgen Control", mr: "इन्सुलिन व वजन नियंत्रण", hi: "इंसुलिन व वज़न नियंत्रण" }[lang],
         focus: {
-          en: "Elevated insulin stimulates ovarian theca cells to overproduce testosterone, blocking ovulation. Strict fiber-first meal sequencing, low-GI millets (jowar/bajra/ragi), and soluble fiber restore insulin receptor sensitivity.",
-          mr: "वाढलेल्या इन्सुलिनमुळे अंडाशयात पुरुषी संप्रेरके (Androgens) वाढून स्त्रीबीज तयार होण्यास अडथळा येतो. प्रथम कोशिंबीर/भाजी, नंतर प्रथिने आणि कमी GI असलेली धान्ये (ज्वारी/बाजरी/नाचणी) खाल्ल्याने इन्सुलिन नियंत्रणात येते.",
-          hi: "उच्च इंसुलिन अंडाशय में एंड्रोजन हार्मोन बढ़ाकर ओव्यूलेशन रोकता है। पहले सलाद, फिर प्रोटीन और कम GI वाले मिलेट्स (ज्वार/बाजरा/रागी) लेने से इंसुलिन संवेदनशीलता सुधरती है।"
+          en: "Elevated insulin stimulates ovarian theca cells to overproduce testosterone, blocking ovulation. Combining fiber-first meal sequencing (USA), low-GI millets (India), and galactomannan/cinnamon metabolic modulators (Integrative Endocrinology) restores insulin receptor sensitivity.",
+          mr: "वाढलेल्या इन्सुलिनमुळे अंडाशयात पुरुषी संप्रेरके (Androgens) वाढून स्त्रीबीज तयार होण्यास अडथळा येतो. प्रथम कोशिंबीर/भाजी, नंतर प्रथिने, कमी GI धान्ये (ज्वारी/बाजरी/नाचणी) आणि मेथी-दालचिनी घेतल्याने इन्सुलिन नियंत्रणात येते.",
+          hi: "उच्च इंसुलिन अंडाशय में एंड्रोजन हार्मोन बढ़ाकर ओव्यूलेशन रोकता है। पहले सलाद, फिर प्रोटीन, कम GI वाले मिलेट्स (ज्वार/बाजरा/रागी) और मेथी-दालचीनी लेने से इंसुलिन संवेदनशीलता सुधरती है।"
         }[lang],
-        nutrients: { en: "Inositol-rich Legumes, Magnesium, Chromium, Soluble Fiber", mr: "कडधान्ये (Inositol), मॅग्नेशियम, क्रोमियम, फायबर", hi: "दालें (Inositol), मैग्नीशियम, क्रोमियम, फाइबर" }[lang],
+        nutrients: { en: "Inositol-rich Legumes, Magnesium, Chromium, Cinnamon & Methi Fiber", mr: "कडधान्ये (Inositol), मॅग्नेशियम, क्रोमियम, मेथी-दालचिनी फायबर", hi: "दालें (Inositol), मैग्नीशियम, क्रोमियम, मेथी-दालचीनी फाइबर" }[lang],
         kcalAdj: -250,
         protMult: 1.15
       };
     } else if (pheno === "lean") {
       return {
-        title: { en: "Lean / Adrenal PCOS Cortisol-Calming Protocol", mr: "लीन / ॲड्रेनल PCOS ताण-नियंत्रण आहार आराखडा", hi: "लीन / एड्रेनल PCOS तनाव-नियंत्रण आहार योजना" }[lang],
-        pill: { en: "No Calorie Deficit • HPA-Axis Support", mr: "कॅलरी कपात नाही • हार्मोन संतुलन", hi: "कैलोरी कटौती नहीं • हार्मोन संतुलन" }[lang],
+        title: { en: "Lean / Adrenal PCOS / PMOS Cortisol-Calming Protocol", mr: "लीन / ॲड्रेनल PCOS / PMOS ताण-नियंत्रण आहार आराखडा", hi: "लीन / एड्रेनल PCOS / PMOS तनाव-नियंत्रण आहार योजना" }[lang],
+        pill: { en: "Zero Calorie Deficit • HPA-Axis Support", mr: "कॅलरी कपात नाही • हार्मोन संतुलन", hi: "कैलोरी कटौती नहीं • हार्मोन संतुलन" }[lang],
         focus: {
-          en: "Driven by HPA-axis stress reactivity (DHEA-S & cortisol) rather than excess weight. Skipping meals or low-carb dieting spikes cortisol and worsens missed periods. Steady complex carbs and magnesium-rich foods stabilize ovulation.",
-          mr: "या प्रकारात वजन जास्त नसून मानसिक/शारीरिक ताणामुळे (Cortisol / DHEA-S) पाळी अनियमित होते. उपाशी राहिल्यास किंवा आहार कमी केल्यास हा त्रास वाढतो. नियमित वेळेवर सकस आहार व मॅग्नेशियमयुक्त पदार्थ आवश्यक आहेत.",
-          hi: "इस प्रकार में वज़न अधिक नहीं होता, बल्कि तनाव हार्मोन (Cortisol / DHEA-S) के कारण पीरियड्स अनियमित होते हैं। उपवास या कम खाने से यह बढ़ता है; नियमित संतुलित भोजन और मैग्नीशियम आवश्यक है।"
+          en: "Per Monash/ESHRE guidelines, lean PCOS/PMOS is driven by HPA-axis stress reactivity (DHEA-S & cortisol) rather than excess weight. Skipping meals or low-carb dieting spikes cortisol and worsens missed periods. Steady complex carbs and magnesium-rich foods stabilize ovulation.",
+          mr: "Monash/ESHRE मार्गदर्शक तत्त्वांनुसार या प्रकारात वजन जास्त नसून ताणामुळे (Cortisol / DHEA-S) पाळी अनियमित होते. उपाशी राहिल्यास हा त्रास वाढतो. नियमित वेळेवर सकस आहार व मॅग्नेशियमयुक्त पदार्थ आवश्यक आहेत.",
+          hi: "Monash/ESHRE दिशानिर्देशों के अनुसार इस प्रकार में वज़न अधिक नहीं होता, बल्कि तनाव हार्मोन (Cortisol / DHEA-S) के कारण पीरियड्स अनियमित होते हैं। उपवास न करें; नियमित संतुलित भोजन और मैग्नीशियम आवश्यक है।"
         }[lang],
         nutrients: { en: "Magnesium, Vitamin B5/B6, Complex Carbs, Omega-3", mr: "मॅग्नेशियम, व्हिटॅमिन B5/B6, जटिल कर्बोदके, ओमेगा-३", hi: "मैग्नीशियम, विटामिन B5/B6, कॉम्प्लेक्स कार्ब्स, ओमेगा-३" }[lang],
         kcalAdj: 50,
@@ -867,20 +895,20 @@
       };
     } else if (pheno === "inflammatory") {
       return {
-        title: { en: "Inflammatory & Gut-Driven PCOS Protocol", mr: "दाहक (Inflammatory) व पचन-आधारित PCOS आहार आराखडा", hi: "सूजन (Inflammatory) व पाचन-आधारित PCOS आहार योजना" }[lang],
-        pill: { en: "Anti-Inflammatory • Gut-Ovary Axis", mr: "दाहक-विरोधी • पचन व त्वचा सुधारणा", hi: "एंटी-इंफ्लेमेटरी • पाचन व त्वचा सुधार" }[lang],
+        title: { en: "Inflammatory & Gut-Ovary Axis PCOS / PMOS Protocol", mr: "दाहक (Inflammatory) व पचन-आधारित PCOS / PMOS आहार आराखडा", hi: "सूजन (Inflammatory) व पाचन-आधारित PCOS / PMOS आहार योजना" }[lang],
+        pill: { en: "Anti-Inflammatory • Gut Microbiota", mr: "दाहक-विरोधी • पचन व त्वचा सुधारणा", hi: "एंटी-इंफ्लेमेटरी • पाचन व त्वचा सुधार" }[lang],
         focus: {
-          en: "Chronic low-grade gut inflammation and endotoxemia stimulate ovarian androgen production and hormonal acne. Eliminating refined oils, minimizing A1 dairy/sugar, and adding fermented probiotics & omega-3 cools systemic inflammation.",
-          mr: "आतड्यांतील सूज आणि असंतुलनामुळे चेहऱ्यावर मुरुम (Acne), पोट फुगणे आणि थकवा जाणवतो. साखर, रिफाइंड तेल व जड दुग्धजन्य पदार्थ कमी करून ताक, मोड आलेली कडधान्ये, हळद व ओमेगा-३ घेतल्याने सूज कमी होते.",
-          hi: "आंतों की सूजन के कारण मुँहासे (Acne), पेट फूलना और थकान होती है। चीनी, रिफाइंड तेल व भारी डेयरी कम करके छाछ, अंकुरित दालें, हल्दी और ओमेगा-३ लेने से सूजन शांत होती है।"
+          en: "FOGSI & Gut-Ovary research show chronic low-grade gut inflammation (elevated TNF-α, IL-6, hs-CRP) stimulates ovarian androgen production and hormonal acne. Eliminating refined oils, minimizing A1 dairy/sugar, and adding fermented probiotics, turmeric & omega-3 cools systemic inflammation.",
+          mr: "FOGSI संशोधनानुसार आतड्यांतील सूज (hs-CRP / IL-6) वाढल्यामुळे मुरुम (Acne), पोट फुगणे आणि थकवा जाणवतो. साखर, रिफाइंड तेल व जड दूध कमी करून ताक, मोड आलेली कडधान्ये, हळद व ओमेगा-३ घेतल्याने सूज कमी होते.",
+          hi: "FOGSI शोध के अनुसार आंतों की सूजन (hs-CRP / IL-6) बढ़ने से मुँहासे (Acne), पेट फूलना और थकान होती है। चीनी, रिफाइंड तेल व भारी डेयरी कम करके छाछ, अंकुरित दालें, हल्दी और ओमेगा-३ लेने से सूजन शांत होती है।"
         }[lang],
-        nutrients: { en: "Omega-3 (ALA/EPA), Prebiotic Fiber, Zinc, Curcumin", mr: "ओमेगा-३, प्रोबायोटिक फायबर, झिंक, हळद", hi: "ओमेगा-३, प्रोबायोटिक फाइबर, जिंक, हल्दी" }[lang],
+        nutrients: { en: "Omega-3 (ALA/EPA), Probiotic Fiber, Zinc, Curcumin-Piperine", mr: "ओमेगा-३, प्रोबायोटिक फायबर, झिंक, हळद-मिरी", hi: "ओमेगा-३, प्रोबायोटिक फाइबर, जिंक, हल्दी-काली मिर्च" }[lang],
         kcalAdj: -100,
         protMult: 1.05
       };
     } else {
       return {
-        title: { en: "Preconception & Ovulatory PCOS Fertility Protocol", mr: "गर्भधारणा पूर्वतयारी PCOS आहार आराखडा", hi: "गर्भधारण तैयारी PCOS आहार योजना" }[lang],
+        title: { en: "Preconception & Ovulatory PCOS / PMOS Fertility Protocol", mr: "गर्भधारणा पूर्वतयारी PCOS / PMOS आहार आराखडा", hi: "गर्भधारण तैयारी PCOS / PMOS आहार योजना" }[lang],
         pill: { en: "Oocyte Quality & Endometrial Support", mr: "स्त्रीबीज गुणवत्ता व गर्भाशय पोषण", hi: "अंडाणु गुणवत्ता व गर्भाशय पोषण" }[lang],
         focus: {
           en: "Focused on follicular mitochondrial energy, ovulatory insulin signaling, and nitric-oxide endometrial blood flow. Combines natural folate, choline, seed cycling (flax/pumpkin/sesame/sunflower), and antioxidant-dense Indian foods.",
@@ -1015,7 +1043,6 @@
 
     const bio = isPcos ? getPcosBiochemistry(pcosPheno, currentLang) : getWeekBiochemistry(week, currentLang);
 
-    // Calorie & Protein Math
     const actMult = activityLevel === "sedentary" ? 27 : activityLevel === "active" ? 32 : 29;
     let targetKcal = 0;
     let targetProtein = 0;
@@ -1032,11 +1059,32 @@
       targetProtein = Math.round((weight * 0.83) + bio.proteinAdd + twinProt);
     }
 
+    const pillarsHtml = isPcos ? {
+      en: `
+        <div class="pillar-card"><strong>1. Australia / Europe (Monash-ESHRE)</strong>Phenotype-matched eating without crash dieting; behavioral goal tracking.</div>
+        <div class="pillar-card"><strong>2. USA (Johns Hopkins / Chrono)</strong>Mediterranean-DASH fats + front-loaded protein breakfast &amp; early dinner.</div>
+        <div class="pillar-card"><strong>3. Integrative Gut-Ovary Science</strong>Soaked methi seeds, Ceylon cinnamon, turmeric &amp; probiotics to lower LPS/androgens.</div>
+        <div class="pillar-card"><strong>4. India (FOGSI / ICMR-NIN)</strong>1.0–1.2g/kg protein + low-GI millets (jowar/bajra/ragi) to cut inflammatory cytokines.</div>
+      `,
+      mr: `
+        <div class="pillar-card"><strong>१. ऑस्ट्रेलिया / युरोप (Monash-ESHRE)</strong>प्रकारानुसार संतुलित आहार (उपासमार टाळून) व सवयींचे नियोजन.</div>
+        <div class="pillar-card"><strong>२. अमेरिका (Johns Hopkins / Chrono)</strong>सकाळी प्रथिनेयुक्त नाश्ता, संध्याकाळी लवकर जेवण व ओमेगा-३ स्निग्धांश.</div>
+        <div class="pillar-card"><strong>३. गट-ओव्हरी व हर्बल विज्ञान</strong>मेथी दाणे, दालचिनी, हळद व ताक यांद्वारे आतड्यांची सूज व इन्सुलिन कमी करणे.</div>
+        <div class="pillar-card"><strong>४. भारत (FOGSI / ICMR-NIN)</strong>१.०–१.२g/kg प्रथिने आणि कमी GI धान्ये (ज्वारी/बाजरी/नाचणी) वापरणे.</div>
+      `,
+      hi: `
+        <div class="pillar-card"><strong>१. ऑस्ट्रेलिया / यूरोप (Monash-ESHRE)</strong>प्रकार के अनुसार संतुलित आहार (बिना भूखे रहे) और आदत सुधार।</div>
+        <div class="pillar-card"><strong>२. अमेरिका (Johns Hopkins / Chrono)</strong>सुबह प्रोटीन युक्त नाश्ता, रात को जल्दी भोजन और ओमेगा-३ वसा।</div>
+        <div class="pillar-card"><strong>३. गट-ओवरी व हर्बल विज्ञान</strong>मेथी दाने, दालचीनी, हल्दी व छाछ से आंतों की सूजन और इंसुलिन कम करना।</div>
+        <div class="pillar-card"><strong>४. भारत (FOGSI / ICMR-NIN)</strong>१.०–१.२g/kg प्रोटीन और कम GI मिलेट्स (ज्वार/बाजरा/रागी) का उपयोग।</div>
+      `
+    }[currentLang] : "";
+
     const T = {
       en: {
-        subtitle: isPcos ? "Individualized PCOS Phenotype Nutrition Protocol (Monash / ESHRE + ICMR-NIN)" : "Individualized Week-by-Week Maternal-Fetal Nutrition Plan (FIGO + ICMR-NIN)",
+        subtitle: isPcos ? "Global 4-Pillar PCOS / PMOS Precision Nutrition Protocol" : "Individualized Week-by-Week Maternal-Fetal Nutrition Plan (FIGO + ICMR-NIN)",
         patientLbl: "Patient",
-        stageLbl: isPcos ? "PCOS Phenotype" : "Gestational Age",
+        stageLbl: isPcos ? "PCOS / PMOS Type" : "Gestational Age",
         bmiLbl: "Asian BMI Profile",
         dietLbl: "Diet & Kitchen",
         diets: { veg: "Pure Vegetarian", egg: "Eggetarian", nonveg: "Non-Vegetarian" },
@@ -1045,7 +1093,7 @@
           energy: "Daily Energy Target",
           protein: "Daily Protein Target",
           micro: "Priority Therapeutic Nutrients",
-          rule: isPcos ? "Core PCOS Eating Rule" : "Daily Food Group Target"
+          rule: isPcos ? "Core PCOS / PMOS Rule" : "Daily Food Group Target"
         },
         cardRuleVal: isPcos
           ? (pcosPheno === "lean" ? "Eat every 3.5 hrs • Zero Fasting" : "Low-GI Millets • Sugar-Free")
@@ -1054,9 +1102,9 @@
         cols: ["Time Slot", "Individualized Indian Meal Plan", "Hormonal & Biochemical Rationale"],
         enhancersTitle: "Metabolic & Absorption Enhancers (Do Daily)",
         enhancers: isPcos ? [
-          "<strong>Meal Sequencing:</strong> Always eat raw salad/sabzi FIRST → dal/protein SECOND → millet bhakri/roti LAST to cut insulin spikes by 35%.",
+          "<strong>Meal Sequencing (USA/Global):</strong> Eat raw salad/sabzi FIRST → dal/protein SECOND → millet bhakri/roti LAST to cut insulin spikes by 35%.",
           "<strong>Seed Cycling & Lignans:</strong> Rotate flax & pumpkin seeds (Days 1–14) and sesame & sunflower seeds (Days 15–28) to support estrogen-progesterone balance.",
-          "<strong>15-Min Post-Meal Walk:</strong> Walking after lunch & dinner activates muscle GLUT-4 receptors to clear blood glucose without excess insulin."
+          "<strong>15-Min Post-Meal Walk:</strong> Walking after lunch & dinner activates muscle GLUT-4 receptors to clear glucose without excess insulin."
         ] : [
           "<strong>Dietary Iron + Vitamin C:</strong> Squeeze fresh lemon on dal/sabzi or pair meals with amla/guava to increase plant iron absorption up to 3x.",
           "<strong>3:1 Cereal-Pulse Ratio:</strong> Combine grains/millets with dal, legumes, or paneer/curd for complete fetal amino acids.",
@@ -1072,15 +1120,15 @@
           "<strong>Calcium vs. Iron Competition:</strong> Avoid consuming large quantities of milk right alongside iron-rich meals.",
           "<strong>Unsoaked Phytates:</strong> Always soak dals, legumes, nuts, and seeds before cooking/eating."
         ],
-        mythBox: isPcos
-          ? "<strong>PCOS Science Facts:</strong> (1) <em>Starving or skipping breakfast</em> worsens PCOS by raising cortisol and insulin rebound. (2) <em>Whole fruits</em> (guava, apple, berries, pomegranate) are beneficial due to fiber—only avoid fruit juices. (3) <em>Soy/tofu in moderation</em> is safe and improves insulin sensitivity in PCOS."
+        smartBox: isPcos
+          ? "<strong>21-Day SMART Habit & Cycle Reset Checklist (Monash/ESHRE Behavioral Protocol):</strong><br/>[ ] Morning soaked methi/seeds &nbsp;&nbsp; [ ] Protein breakfast within 90 mins of waking &nbsp;&nbsp; [ ] Salad-first lunch &amp; dinner &nbsp;&nbsp; [ ] Zero refined sugar/maida &nbsp;&nbsp; [ ] 15-min post-meal walk &nbsp;&nbsp; [ ] Dinner finished 2.5 hrs before sleep"
           : "<strong>Indian Pregnancy Science Facts (ICMR-NIN):</strong> (1) <em>Ripe papaya & mango</em> in moderation are safe; only raw/unripe papaya contains latex. (2) Excess ghee in the 9th month does not ease labor. (3) Always use <em>double-fortified iodized salt</em> for fetal brain development.",
         footer: "100% Food-Based Clinical Nutrition Guide. Follow your gynecologist's individualized medical advice."
       },
       mr: {
-        subtitle: isPcos ? "प्रत्येक रुग्णाच्या PCOS प्रकारानुसार शास्त्रशुद्ध आहार आराखडा (Monash / ESHRE + ICMR-NIN)" : "गर्भवती मातेच्या आठवड्यानुसार शास्त्रशुद्ध आहार आराखडा (FIGO + ICMR-NIN)",
+        subtitle: isPcos ? "जागतिक ४-स्तंभी PCOS / PMOS शास्त्रशुद्ध आहार आराखडा" : "गर्भवती मातेच्या आठवड्यानुसार शास्त्रशुद्ध आहार आराखडा (FIGO + ICMR-NIN)",
         patientLbl: "रुग्णाचे नाव",
-        stageLbl: isPcos ? "PCOS प्रकार" : "गर्भधारणेचा आठवडा",
+        stageLbl: isPcos ? "PCOS / PMOS प्रकार" : "गर्भधारणेचा आठवडा",
         bmiLbl: "BMI वर्गीकरण",
         dietLbl: "आहार व स्वयंपाक",
         diets: { veg: "शुद्ध शाकाहारी", egg: "अंडी खाणारे", nonveg: "मांसाहारी" },
@@ -1089,7 +1137,7 @@
           energy: "दैनंदिन उष्मांक (Kcal)",
           protein: "दैनंदिन प्रथिने (Protein)",
           micro: "मुख्य पोषक घटक",
-          rule: isPcos ? "मुख्य PCOS आहार नियम" : "दररोजचे अन्न प्रमाण"
+          rule: isPcos ? "मुख्य PCOS / PMOS नियम" : "दररोजचे अन्न प्रमाण"
         },
         cardRuleVal: isPcos
           ? (pcosPheno === "lean" ? "दर ३.५ तासांनी खा • उपास टाळा" : "कमी GI धान्ये • साखर पूर्ण बंद")
@@ -1116,15 +1164,15 @@
           "<strong>दूध आणि लोहयुक्त जेवण वेगळे ठेवा:</strong> दुधातील कॅल्शियम लोहाच्या शोषणात अडथळा आणते.",
           "<strong>कडधान्ये भिजवून वापरा:</strong> डाळी, कडधान्ये व बिया भिजवून वापरल्याने खनिजे शरीराला नीट मिळतात."
         ],
-        mythBox: isPcos
-          ? "<strong>PCOS शास्त्रीय सत्य:</strong> (१) <em>सकाळचा नाश्ता टाळल्याने किंवा उपास केल्याने</em> कॉर्टिसोल वाढून PCOS अधिक बिघडतो. (२) <em>अख्खी फळे</em> (पेरू, सफरचंद, डाळिंब) फायबरमुळे फायदेशीर आहेत—फक्त फळांचे रस टाळा. (३) मर्यादित प्रमाणात <em>सोया/टोफू</em> PCOS मध्ये सुरक्षित व उपयुक्त आहे."
+        smartBox: isPcos
+          ? "<strong>२१-दिवसांचा सवय व हार्मोन सुधारणा तक्ता (Monash/ESHRE):</strong><br/>[ ] सकाळी भिजवलेली मेथी/बिया &nbsp;&nbsp; [ ] उठल्यापासून ९० मिनिटांत प्रथिनेयुक्त नाश्ता &nbsp;&nbsp; [ ] प्रथम कोशिंबीर जेवण &nbsp;&nbsp; [ ] साखर व मैदा पूर्ण बंद &nbsp;&nbsp; [ ] जेवणानंतर १५ मिनिटे शतपावली &nbsp;&nbsp; [ ] झोपण्यापूर्वी २.५ तास आधी रात्रीचे जेवण"
           : "<strong>शास्त्रीय सत्य (ICMR-NIN):</strong> (१) <em>पिकलेली पपई व आंबा</em> मर्यादित प्रमाणात सुरक्षित असतात; फक्त कच्ची पपई टाळावी. (२) नवव्या महिन्यात जास्त तूप खाल्ल्याने प्रसूती सोपी होते हा गैरसमज आहे. (३) <em>आयोडीनयुक्त मीठ</em> वापरा.",
         footer: "१००% आहारावर आधारित शास्त्रीय मार्गदर्शक. तुमच्या स्त्रीरोगतज्ज्ञांच्या सल्ल्यानुसार वागा."
       },
       hi: {
-        subtitle: isPcos ? "प्रत्येक मरीज़ के PCOS प्रकार के अनुसार वैज्ञानिक आहार योजना (Monash / ESHRE + ICMR-NIN)" : "गर्भवती माँ के सप्ताह के अनुसार वैज्ञानिक आहार योजना (FIGO + ICMR-NIN)",
+        subtitle: isPcos ? "वैश्विक ४-स्तंभ PCOS / PMOS वैज्ञानिक आहार योजना" : "गर्भवती माँ के सप्ताह के अनुसार वैज्ञानिक आहार योजना (FIGO + ICMR-NIN)",
         patientLbl: "मरीज़ का नाम",
-        stageLbl: isPcos ? "PCOS प्रकार" : "गर्भावस्था का सप्ताह",
+        stageLbl: isPcos ? "PCOS / PMOS प्रकार" : "गर्भावस्था का सप्ताह",
         bmiLbl: "BMI वर्गीकरण",
         dietLbl: "आहार व भोजन शैली",
         diets: { veg: "शुद्ध शाकाहारी", egg: "अंडाहारी", nonveg: "मांसाहारी" },
@@ -1133,7 +1181,7 @@
           energy: "दैनिक कैलोरी लक्ष्य",
           protein: "दैनिक प्रोटीन लक्ष्य",
           micro: "मुख्य पोषक तत्व",
-          rule: isPcos ? "मुख्य PCOS आहार नियम" : "दैनिक भोजन मात्रा"
+          rule: isPcos ? "मुख्य PCOS / PMOS नियम" : "दैनिक भोजन मात्रा"
         },
         cardRuleVal: isPcos
           ? (pcosPheno === "lean" ? "हर ३.५ घंटे में खाएं • उपवास न करें" : "कम GI मिलेट्स • चीनी पूर्ण बंद")
@@ -1160,14 +1208,13 @@
           "<strong>दूध और आयरन युक्त भोजन अलग रखें:</strong> दूध का कैल्शियम आयरन के अवशोषण को कम करता है।",
           "<strong>दालें और बीज भिगोकर लें:</strong> दाल, चना और बीज भिगोकर खाने से खनिज शरीर को मिलते हैं।"
         ],
-        mythBox: isPcos
-          ? "<strong>PCOS वैज्ञानिक तथ्य:</strong> (१) <em>नाश्ता छोड़ने या उपवास करने से</em> कोर्टिसोल बढ़ता है और PCOS बिगड़ता है। (२) <em>साबुत फल</em> (अमरूद, सेब, अनार) फाइबर के कारण लाभकारी हैं—केवल जूस से बचें। (३) सीमित मात्रा में <em>सोया/टोफू</em> PCOS में सुरक्षित और फायदेमंद है।"
+        smartBox: isPcos
+          ? "<strong>२१-दिन की आदत एवं हार्मोन सुधार सूची (Monash/ESHRE):</strong><br/>[ ] सुबह भीगी मेथी/बीज &nbsp;&nbsp; [ ] उठने के ९० मिनट के भीतर प्रोटीन नाश्ता &nbsp;&nbsp; [ ] पहले सलाद-सब्ज़ी भोजन &nbsp;&nbsp; [ ] चीनी व मैदा पूर्ण बंद &nbsp;&nbsp; [ ] भोजन के बाद १५ मिनट टहलना &nbsp;&nbsp; [ ] सोने से २.५ घंटे पहले रात का भोजन"
           : "<strong>वैज्ञानिक तथ्य (ICMR-NIN):</strong> (१) <em>पका पपीता और आम</em> सीमित मात्रा में सुरक्षित हैं; केवल कच्चा पपीता न खाएं। (२) नौवें महीने में अत्यधिक घी पीने से सामान्य प्रसव नहीं होता। (३) <em>आयोडीन युक्त नमक</em> का उपयोग करें।",
         footer: "१००% भोजन आधारित वैज्ञानिक पोषण मार्गदर्शिका। अपने स्त्री रोग विशेषज्ञ की सलाह का पालन करें।"
       }
     }[currentLang];
 
-    // Clinical Alerts Synthesis
     let alerts = [];
     if (!isPcos && fetusCount === "twins") {
       alerts.push({
@@ -1199,9 +1246,9 @@
     }
     if (flagGDM || (isPcos && pcosPheno === "insulin") || (!isPcos && week >= 21 && week <= 28)) {
       alerts.push({
-        en: "<strong>Strict Glycemic Sequencing:</strong> Eat Salad/Sabzi FIRST → Dal/Protein SECOND → Millet Bhakri/Roti LAST. Include 1 tsp soaked methi (fenugreek) seeds in the morning.",
-        mr: "<strong>रक्तातील साखर नियंत्रण क्रम:</strong> प्रथम कोशिंबीर/भाजी → नंतर डाळ/प्रथिने → आणि शेवटी भाकरी/पोळी खावे. सकाळी १ चमचा भिजवलेले मेथी दाणे घ्या.",
-        hi: "<strong>ब्लड शुगर नियंत्रण क्रम:</strong> पहले सलाद/सब्ज़ी → फिर दाल/प्रोटीन → और अंत में रोटी खाएं। सुबह १ चम्मच भीगे मेथी दाने लें।"
+        en: "<strong>Strict Glycemic Sequencing & Botanical Modulators:</strong> Eat Salad/Sabzi FIRST → Dal/Protein SECOND → Millet Bhakri/Roti LAST. Include soaked methi seeds & Ceylon cinnamon pinch in the morning.",
+        mr: "<strong>रक्तातील साखर नियंत्रण क्रम:</strong> प्रथम कोशिंबीर/भाजी → नंतर डाळ/प्रथिने → आणि शेवटी भाकरी/पोळी खावे. सकाळी भिजवलेले मेथी दाणे व चिमूटभर दालचिनी घ्या.",
+        hi: "<strong>ब्लड शुगर नियंत्रण क्रम:</strong> पहले सलाद/सब्ज़ी → फिर दाल/प्रोटीन → और अंत में रोटी खाएं। सुबह भीगे मेथी दाने व चुटकी भर दालचीनी लें।"
       }[currentLang]);
     }
     if (sleepProfile === "disturbed" || (isPcos && pcosPheno === "lean")) {
@@ -1214,7 +1261,6 @@
 
     const noDairy = flagLactose || (isPcos && pcosPheno === "inflammatory");
 
-    // Wake-up slot tailored to PCOS vs Pregnancy
     const wakeFood = isPcos
       ? {
           en: `1 glass lukewarm water + ${pcosPheno === "insulin" || flagGDM ? "1 tsp overnight-soaked methi (fenugreek) seeds + cinnamon pinch" : "1 tbsp soaked flax & pumpkin seeds"} + ${flagNutAllergy ? "2 soaked black raisins" : "4 soaked peeled almonds + 2 walnuts"}. <em>(No sugary tea/biscuits)</em>`,
@@ -1227,7 +1273,6 @@
           hi: `१ गिलास गुनगुना पानी + ${flagNutAllergy ? "१ चम्मच भीगे कद्दू व सूरजमुखी के बीज" : "५ भीगे बादाम + ४ भीगे अखरोट"} + २ भीगी काली किशमिश। <em>(खाली पेट चाय/कॉफ़ी न लें)</em>`
         }[currentLang];
 
-    // Regional + Dietary Breakfast
     let breakfastFood = "";
     if (dietType === "veg") {
       if (regionStyle === "west") {
@@ -1269,7 +1314,7 @@
 
     const proteinLunch = dietType === "veg"
       ? (noDairy
-          ? { en: "1 katori thick sprouted moong/matki usal + 80g grilled tofu + palak/moringa sabzi", mr: "१ वाटी घट्ट मोड आलेल्या मुगाची/मटकीची उसळ + ८० ग्रॅम टोफू + पालक/शेवग्याची भाजी", hi: "१ कटोरी गाढ़ी अंकुरित मूंग दाल + ८० ग्राम टोफू + पालक/सहजन सब्ज़ी" }[currentLang]
+          ? { en: "1 katori thick sprouted moong/matki usal + 80g grilled tofu (soy isoflavones) + palak/moringa sabzi", mr: "१ वाटी घट्ट मोड आलेल्या मुगाची/मटकीची उसळ + ८० ग्रॅम टोफू + पालक/शेवग्याची भाजी", hi: "१ कटोरी गाढ़ी अंकुरित मूंग दाल + ८० ग्राम टोफू + पालक/सहजन सब्ज़ी" }[currentLang]
           : { en: "1 katori thick varan/dal + 80g palak paneer + methi/moringa sabzi", mr: "१ वाटी घट्ट वरण/डाळ + ८० ग्रॅम पालक पनीर + मेथी/शेवग्याची भाजी", hi: "१ कटोरी गाढ़ी दाल + ८० ग्राम पालक पनीर + मेथी/सहजन सब्ज़ी" }[currentLang])
       : dietType === "egg"
       ? { en: "2 boiled eggs / egg curry + 1 katori dal + leafy green sabzi", mr: "२ उकडलेली अंडी / अंडा करी + १ वाटी वरण + पालेभाजी", hi: "२ उबले अंडे / अंडा करी + १ कटोरी दाल + हरी पत्तेदार सब्ज़ी" }[currentLang]
@@ -1283,14 +1328,14 @@
 
     const bedtimeFood = noDairy
       ? {
-          en: "1 cup warm unsweetened almond/soy milk with a pinch of turmeric & nutmeg (or 1 tsp soaked sabja/chia in warm water)",
-          mr: "१ कप कोमट सोया/बदाम दूध चिमूटभर हळद व जायफळ घालून (किंवा कोमट पाण्यात भिजवलेले सब्जा/चिया बिया)",
-          hi: "१ कप गुनगुना सोया/बादाम दूध चुटकी भर हल्दी व जायफल के साथ (या गुनगुने पानी में भीगे सब्जा/चिया बीज)"
+          en: "1 cup warm unsweetened almond/soy milk with a pinch of turmeric, black pepper & nutmeg (or 1 tsp soaked sabja/chia in warm water)",
+          mr: "१ कप कोमट सोया/बदाम दूध चिमूटभर हळद, मिरी व जायफळ घालून (किंवा कोमट पाण्यात भिजवलेले सब्जा/चिया बिया)",
+          hi: "१ कप गुनगुना सोया/बादाम दूध चुटकी भर हल्दी, काली मिर्च व जायफल के साथ (या गुनगुने पानी में भीगे सब्जा/चिया बीज)"
         }[currentLang]
       : {
-          en: "1 cup warm A2 milk with a pinch of turmeric & nutmeg (or 1 tsp soaked sabja/chia in warm water if bloating)",
-          mr: "१ कप कोमट दूध चिमूटभर हळद व जायफळ घालून (किंवा पोट फुगत असल्यास कोमट पाण्यात भिजवलेले सब्जा/चिया बिया)",
-          hi: "१ कप गुनगुना दूध चुटकी भर हल्दी व जायफल के साथ (या पेट फूलने पर गुनगुने पानी में भीगे सब्जा/चिया बीज)"
+          en: "1 cup warm A2 milk with a pinch of turmeric, black pepper & nutmeg (or 1 tsp soaked sabja/chia in warm water if bloating)",
+          mr: "१ कप कोमट दूध चिमूटभर हळद, मिरी व जायफळ घालून (किंवा पोट फुगत असल्यास कोमट पाण्यात भिजवलेले सब्जा/चिया बिया)",
+          hi: "१ कप गुनगुना दूध चुटकी भर हल्दी, काली मिर्च व जायफल के साथ (या पेट फूलने पर गुनगुने पानी में भीगे सब्जा/चिया बीज)"
         }[currentLang];
 
     const meals = [
@@ -1298,18 +1343,18 @@
         time: { en: "7:00 AM<br/><small>Wake-Up</small>", mr: "सकाळी ७:००<br/><small>उठल्यावर</small>", hi: "सुबह ७:००<br/><small>उठने पर</small>" }[currentLang],
         food: wakeFood,
         rationale: {
-          en: isPcos ? "Galactomannan fiber (methi) & omega-3 seeds improve morning insulin sensitivity and hormonal balance." : "Supplies plant Omega-3 (ALA) and stabilizes morning glucose without gastric irritation.",
-          mr: isPcos ? "मेथीतील विद्राव्य फायबर व ओमेगा-३ बिया सकाळची इन्सुलिन संवेदनशीलता सुधारतात." : "मेंदूच्या वाढीसाठी ओमेगा-३ मिळते आणि रिकाम्या पोटी होणारी ॲसिडिटी टळते.",
-          hi: isPcos ? "मेथी का घुलनशील फाइबर और ओमेगा-३ बीज सुबह की इंसुलिन संवेदनशीलता सुधारते हैं।" : "मस्तिष्क विकास के लिए ओमेगा-३ मिलता है और खाली पेट एसिडिटी नहीं होती।"
+          en: isPcos ? "Galactomannan fiber (methi), cinnamaldehyde & omega-3 seeds lower HOMA-IR and morning androgen surge." : "Supplies plant Omega-3 (ALA) and stabilizes morning glucose without gastric irritation.",
+          mr: isPcos ? "मेथीतील विद्राव्य फायबर, दालचिनी व ओमेगा-३ बिया सकाळची इन्सुलिन संवेदनशीलता सुधारतात." : "मेंदूच्या वाढीसाठी ओमेगा-३ मिळते आणि रिकाम्या पोटी होणारी ॲसिडिटी टळते.",
+          hi: isPcos ? "मेथी का घुलनशील फाइबर, दालचीनी और ओमेगा-३ बीज सुबह की इंसुलिन संवेदनशीलता सुधारते हैं।" : "मस्तिष्क विकास के लिए ओमेगा-३ मिलता है और खाली पेट एसिडिटी नहीं होती।"
         }[currentLang]
       },
       {
         time: { en: "8:30 AM<br/><small>Breakfast</small>", mr: "सकाळी ८:३०<br/><small>नाश्ता</small>", hi: "सुबह ८:३०<br/><small>नाश्ता</small>" }[currentLang],
         food: breakfastFood,
         rationale: {
-          en: "High-protein, low-GI Indian breakfast prevents mid-morning cortisol and insulin surges.",
-          mr: "प्रथिनेयुक्त व कमी GI नाश्त्यामुळे दिवसभर उत्साह राहतो आणि इन्सुलिन नियंत्रणात राहते.",
-          hi: "प्रोटीन युक्त व कम GI नाश्ता ब्लड शुगर स्थिर रखता है और दिन भर ऊर्जा देता है।"
+          en: "Chrono-Nutrition rule: front-loading protein & low-GI carbs at breakfast lowers 24-hour insulin & DHEA-S.",
+          mr: "सकाळच्या नाश्त्यात प्रथिने व कमी GI धान्ये घेतल्याने दिवसभर इन्सुलिन व हार्मोन्स संतुलित राहतात.",
+          hi: "सुबह के नाश्ते में प्रोटीन व कम GI मिलेट्स लेने से पूरे दिन इंसुलिन और हार्मोन संतुलित रहते हैं।"
         }[currentLang]
       },
       {
@@ -1320,18 +1365,18 @@
           hi: `१ साबुत कम GI फल (अमरूद, सेब या अनार) + ${noDairy ? "१ गिलास नारियल पानी या जीरा-अदरक जल" : "१ गिलास भुना जीरा छाछ"}`
         }[currentLang],
         rationale: {
-          en: "Whole fruit pectin slows fructose absorption; chaas/ginger supports gut microbiome diversity.",
-          mr: "अख्ख्या फळातील फायबरमुळे साखर हळूहळू शोषली जाते आणि ताकामुळे पचन सुधारते.",
-          hi: "साबुत फल के फाइबर से शुगर धीरे अवशोषित होती है और छाछ से पाचन सुधरता है।"
+          en: "Whole fruit pectin slows fructose uptake; fermented chaas/ginger enriches gut microbiome SCFA bacteria.",
+          mr: "अख्ख्या फळातील फायबरमुळे साखर हळूहळू शोषली जाते आणि ताकामुळे आतड्यांतील उपयुक्त जिवाणू वाढतात.",
+          hi: "साबुत फल के फाइबर से शुगर धीरे अवशोषित होती है और छाछ से आंतों के लाभकारी बैक्टीरिया बढ़ते हैं।"
         }[currentLang]
       },
       {
         time: { en: "1:30 PM<br/><small>Lunch</small>", mr: "दुपारी १:३०<br/><small>दुपारचे जेवण</small>", hi: "दोपहर १:३०<br/><small>दोपहर का भोजन</small>" }[currentLang],
         food: lunchFood,
         rationale: {
-          en: "Fiber-first sequencing blunts glucose spikes; citric acid from lemon maximizes dietary iron uptake.",
-          mr: "प्रथम कोशिंबीर खाल्ल्याने साखर हळूहळू वाढते आणि लिंबामुळे लोहाचे शोषण तिप्पट होते.",
-          hi: "पहले सलाद खाने से शुगर धीरे बढ़ती है और नींबू के सिट्रिक एसिड से आयरन का अवशोषण बढ़ता है।"
+          en: "Fiber-first sequencing blunts glucose spikes; soy isoflavones/legumes improve Free Androgen Index.",
+          mr: "प्रथम कोशिंबीर खाल्ल्याने साखर हळूहळू वाढते आणि कडधान्ये/टोफू पुरुषी संप्रेरके कमी करण्यास मदत करतात.",
+          hi: "पहले सलाद खाने से शुगर धीरे बढ़ती है और दालें/टोफू एंड्रोजन हार्मोन कम करने में मदद करते हैं।"
         }[currentLang]
       },
       {
@@ -1370,9 +1415,9 @@
         time: { en: "9:30 PM<br/><small>Bedtime</small>", mr: "रात्री ९:३०<br/><small>झोपण्यापूर्वी</small>", hi: "रात ९:३०<br/><small>सोने से पहले</small>" }[currentLang],
         food: bedtimeFood,
         rationale: {
-          en: "Supports nocturnal magnesium/calcium homeostasis and deep restorative sleep.",
-          mr: "रात्री स्नायूंना आराम मिळतो आणि गाढ झोप लागण्यास मदत होते.",
-          hi: "रात में मांसपेशियों को आराम मिलता है और गहरी नींद आती है।"
+          en: "Curcumin + piperine lowers inflammatory cytokines (TNF-α/IL-6) while nutmeg/magnesium deepens sleep.",
+          mr: "हळद-मिरी शरीरातील दाह कमी करते आणि जायफळामुळे गाढ झोप लागते.",
+          hi: "हल्दी-काली मिर्च शरीर की सूजन कम करती है और जायफल से गहरी नींद आती है।"
         }[currentLang]
       }
     ];
@@ -1408,6 +1453,8 @@
         <div class="hero-summary"><strong>${T.bioFocusPrefix}:</strong> ${bio.focus}</div>
       </div>
 
+      ${isPcos ? `<div class="pillars-grid">${pillarsHtml}</div>` : ""}
+
       <div class="macro-bar">
         <div class="macro-card">
           <div class="m-label">${T.cards.energy}</div>
@@ -1417,7 +1464,7 @@
         <div class="macro-card">
           <div class="m-label">${T.cards.protein}</div>
           <div class="m-val">${targetProtein} g/day</div>
-          <div class="m-sub">${isPcos ? "Hormonal & Satiety Target" : "ICMR-NIN Pregnancy Target"}</div>
+          <div class="m-sub">${isPcos ? "FOGSI / ICMR Hormonal Target" : "ICMR-NIN Pregnancy Target"}</div>
         </div>
         <div class="macro-card">
           <div class="m-label">${T.cards.micro}</div>
@@ -1456,7 +1503,7 @@
         </div>
       </div>
 
-      <div class="myth-strip">${T.mythBox}</div>
+      <div class="smart-tracker">${T.smartBox}</div>
 
       <div class="footer-note">
         <span>${T.footer}</span>
@@ -1479,7 +1526,6 @@
     });
   }
 
-  // Initialize in PCOS mode
   setCondition("pcos");
 </script>
 </body>
