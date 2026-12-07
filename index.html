@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maternal-Fetal Precision Nutrition Engine (EN / मराठी / हिंदी)</title>
+  <title>Clinical Maternal Nutritionist Engine (EN / मराठी / हिंदी)</title>
   <style>
     :root {
       --primary: #0f4c5c;
@@ -28,9 +28,9 @@
       line-height: 1.55;
     }
 
-    /* Control Panel */
-    .control-panel {
-      max-width: 1120px;
+    /* Intake Consultation Panel */
+    .intake-panel {
+      max-width: 1140px;
       margin: 20px auto;
       background: #ffffff;
       border-radius: 12px;
@@ -50,6 +50,7 @@
       gap: 12px;
     }
     .app-header h1 { font-size: 1.3rem; color: var(--primary); }
+    .app-sub { font-size: 0.85rem; color: var(--muted); }
 
     .lang-switcher {
       display: flex;
@@ -73,32 +74,42 @@
       color: #ffffff;
     }
 
+    .intake-step {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .step-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
     }
 
     .field-group { display: flex; flex-direction: column; gap: 4px; }
-    .field-group label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .field-group label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
     .field-group input, .field-group select {
       padding: 9px 11px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       background: #fff;
     }
 
-    .flags-container {
-      background: #f8fafc;
-      padding: 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin-bottom: 18px;
-    }
-    .flags-title { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; text-transform: uppercase; }
-    .flags-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .flags-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .flag-chip {
       display: flex;
       align-items: center;
@@ -107,27 +118,27 @@
       border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 20px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
     .flag-chip input { accent-color: var(--primary); width: 15px; height: 15px; }
 
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
     .btn {
-      padding: 10px 18px;
+      padding: 11px 20px;
       border: none;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       cursor: pointer;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-print { background: #047857; color: #fff; }
     .btn-wa { background: #15803d; color: #fff; }
 
-    /* Printable Sheet */
+    /* Printable Diet Chart Sheet */
     .chart-sheet {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 20px auto 50px;
       background: #ffffff;
       padding: 32px;
@@ -149,10 +160,11 @@
     .clinic-info p { color: var(--muted); font-size: 0.88rem; }
     .patient-meta {
       text-align: right;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       background: var(--primary-light);
       padding: 10px 14px;
       border-radius: 8px;
+      line-height: 1.45;
     }
 
     .week-hero {
@@ -170,7 +182,7 @@
       gap: 8px;
       margin-bottom: 6px;
     }
-    .week-title { font-size: 1.18rem; font-weight: 700; }
+    .week-title { font-size: 1.15rem; font-weight: 700; }
     .trimester-pill {
       background: rgba(255,255,255,0.22);
       padding: 3px 12px;
@@ -178,7 +190,7 @@
       font-size: 0.8rem;
       font-weight: 700;
     }
-    .biochem-summary { font-size: 0.92rem; opacity: 0.97; }
+    .biochem-summary { font-size: 0.91rem; opacity: 0.97; }
 
     .macro-bar {
       display: grid;
@@ -192,15 +204,15 @@
       padding: 10px 12px;
       background: #f8fafc;
     }
-    .macro-card .m-label { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
-    .macro-card .m-val { font-size: 1rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
-    .macro-card .m-sub { font-size: 0.78rem; color: var(--text); }
+    .macro-card .m-label { font-size: 0.73rem; color: var(--muted); font-weight: 700; }
+    .macro-card .m-val { font-size: 0.98rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .macro-card .m-sub { font-size: 0.77rem; color: var(--text); }
 
     .alert-box {
       padding: 12px 15px;
       border-radius: 8px;
       margin-bottom: 18px;
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       border-left: 4px solid var(--accent);
       background: var(--accent-bg);
     }
@@ -233,8 +245,8 @@
       border: 1px solid var(--border);
       vertical-align: top;
     }
-    .time-col { width: 16%; font-weight: 700; color: var(--primary); }
-    .meal-col { width: 46%; }
+    .time-col { width: 15%; font-weight: 700; color: var(--primary); }
+    .meal-col { width: 47%; }
     .science-col { width: 38%; color: #334155; font-size: 0.84rem; }
 
     .two-col-rules {
@@ -299,10 +311,13 @@
 </head>
 <body>
 
-  <!-- CLINIC CONTROL PANEL -->
-  <div class="control-panel no-print">
+  <!-- NUTRITIONIST INTAKE CONSULTATION PANEL -->
+  <div class="intake-panel no-print">
     <div class="app-header">
-      <h1>Maternal-Fetal Precision Nutrition Engine (ICMR-NIN / FIGO)</h1>
+      <div>
+        <h1>Clinical Maternal Nutritionist Consultation</h1>
+        <div class="app-sub">Global Perinatal Biochemistry (FIGO / WHO) + Indian ICMR-NIN Food Science</div>
+      </div>
       <div class="lang-switcher">
         <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
         <button class="lang-btn" id="btn-mr" onclick="setLang('mr')">मराठी</button>
@@ -310,56 +325,101 @@
       </div>
     </div>
 
-    <div class="form-grid">
-      <div class="field-group">
-        <label>Clinic / Doctor Name</label>
-        <input type="text" id="clinicName" value="Women's Health & Maternity Clinic" />
-      </div>
-      <div class="field-group">
-        <label>Patient Name &amp; Age</label>
-        <input type="text" id="patientName" value="Mrs. Sneha Patil, 28 yrs" />
-      </div>
-      <div class="field-group">
-        <label>LMP Date (Auto-Calculates Week)</label>
-        <input type="date" id="lmpDate" />
-      </div>
-      <div class="field-group">
-        <label>Or Select Gestational Week (1–40)</label>
-        <select id="gestWeek" onchange="generateProtocol()"></select>
-      </div>
-      <div class="field-group">
-        <label>Indian Dietary Phenotype</label>
-        <select id="dietType" onchange="generateProtocol()">
-          <option value="veg">Pure Vegetarian (Lacto-Veg)</option>
-          <option value="egg">Eggetarian</option>
-          <option value="nonveg">Non-Vegetarian</option>
-        </select>
-      </div>
-      <div class="field-group">
-        <label>Pre-Pregnancy Weight &amp; BMI Status</label>
-        <select id="bmiStatus" onchange="generateProtocol()">
-          <option value="normal">Normal Weight (~55 kg | +350 kcal T2/T3)</option>
-          <option value="under">Undernourished / Low BMI (&lt;48 kg | High Protein/Calorie)</option>
-          <option value="over">Overweight / High BMI (&gt;68 kg | Controlled Carb/Oil)</option>
-        </select>
+    <!-- STEP 1: ANTHROPOMETRY & GESTATION -->
+    <div class="intake-step">
+      <span class="step-badge">Step 1: Maternal Anthropometry &amp; Gestational Stage</span>
+      <div class="form-grid">
+        <div class="field-group">
+          <label>Clinic / Nutritionist Header</label>
+          <input type="text" id="clinicName" value="Maternal Wellness & Nutrition Clinic" />
+        </div>
+        <div class="field-group">
+          <label>Patient Name &amp; Age</label>
+          <input type="text" id="patientName" value="Mrs. Sneha Patil, 28 yrs" />
+        </div>
+        <div class="field-group">
+          <label>LMP Date (Auto-Calculates Week)</label>
+          <input type="date" id="lmpDate" />
+        </div>
+        <div class="field-group">
+          <label>Gestational Week (1–40)</label>
+          <select id="gestWeek" onchange="generateProtocol()"></select>
+        </div>
+        <div class="field-group">
+          <label>Pre-Pregnancy Weight (kg)</label>
+          <input type="number" id="weightKg" value="56" min="35" max="130" onchange="generateProtocol()" />
+        </div>
+        <div class="field-group">
+          <label>Height (cm)</label>
+          <input type="number" id="heightCm" value="158" min="130" max="195" onchange="generateProtocol()" />
+        </div>
+        <div class="field-group">
+          <label>Pregnancy Type</label>
+          <select id="fetusCount" onchange="generateProtocol()">
+            <option value="singleton">Singleton (Single Baby)</option>
+            <option value="twins">Twins / Multiple Gestation (+300 kcal &amp; Extra Protein)</option>
+          </select>
+        </div>
       </div>
     </div>
 
-    <div class="flags-container">
-      <div class="flags-title">Clinical &amp; Metabolic Modifiers (Select Applicable)</div>
+    <!-- STEP 2: LIFESTYLE, ACTIVITY & REGIONAL KITCHEN -->
+    <div class="intake-step">
+      <span class="step-badge">Step 2: Lifestyle, Activity &amp; Regional Indian Kitchen</span>
+      <div class="form-grid">
+        <div class="field-group">
+          <label>Daily Physical Activity</label>
+          <select id="activityLevel" onchange="generateProtocol()">
+            <option value="sedentary">Sedentary / Desk Work / Bed Rest</option>
+            <option value="moderate" selected>Moderate (Household + 20–30 min Walk)</option>
+            <option value="active">Active (On Feet / Working Mother)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Dietary Pattern</label>
+          <select id="dietType" onchange="generateProtocol()">
+            <option value="veg">Pure Vegetarian (Lacto-Veg)</option>
+            <option value="egg">Eggetarian</option>
+            <option value="nonveg">Non-Vegetarian</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Regional Indian Staple Preference</label>
+          <select id="regionStyle" onchange="generateProtocol()">
+            <option value="west">Maharashtrian / Western Indian (Bhakri, Varan, Thalipeeth)</option>
+            <option value="north">North Indian (Phulka, Dal-Sabzi, Paneer, Sattu)</option>
+            <option value="south">South Indian (Idli/Dosa, Sambar, Ragi, Rasam)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Sleep &amp; Stress Profile</label>
+          <select id="sleepProfile" onchange="generateProtocol()">
+            <option value="good">Restful Sleep (7–8 hrs)</option>
+            <option value="disturbed">Disturbed Sleep / High Stress / Fatigue</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: ALLERGIES, INTOLERANCES & CLINICAL FLAGS -->
+    <div class="intake-step">
+      <span class="step-badge">Step 3: Food Intolerances, Digestion &amp; Clinical Modifiers</span>
       <div class="flags-grid">
+        <label class="flag-chip"><input type="checkbox" id="flagLactose" onchange="generateProtocol()" /> Lactose / Milk Intolerance (Dairy-Free Calcium)</label>
+        <label class="flag-chip"><input type="checkbox" id="flagGluten" onchange="generateProtocol()" /> Wheat / Gluten Sensitivity (Millet-Only)</label>
+        <label class="flag-chip"><input type="checkbox" id="flagNutAllergy" onchange="generateProtocol()" /> Nut Allergy (Seed-Based Omega-3)</label>
         <label class="flag-chip"><input type="checkbox" id="flagAnemia" checked onchange="generateProtocol()" /> Low Hemoglobin / Low Ferritin</label>
         <label class="flag-chip"><input type="checkbox" id="flagGDM" onchange="generateProtocol()" /> Borderline GDM / PCOD / Insulin Resistance</label>
         <label class="flag-chip"><input type="checkbox" id="flagNausea" onchange="generateProtocol()" /> Morning Sickness / Nausea / Acidity</label>
-        <label class="flag-chip"><input type="checkbox" id="flagPIH" onchange="generateProtocol()" /> Elevated BP / Pre-eclampsia Risk</label>
-        <label class="flag-chip"><input type="checkbox" id="flagConstipation" onchange="generateProtocol()" /> Constipation / Bloating</label>
+        <label class="flag-chip"><input type="checkbox" id="flagPIH" onchange="generateProtocol()" /> Elevated BP / Swelling / Pre-eclampsia Risk</label>
+        <label class="flag-chip"><input type="checkbox" id="flagConstipation" onchange="generateProtocol()" /> Constipation / Bloating / Calf Cramps</label>
       </div>
     </div>
 
     <div class="btn-row">
-      <button class="btn btn-primary" onclick="generateProtocol()">Update Patient Diet Chart</button>
+      <button class="btn btn-primary" onclick="generateProtocol()">Generate Individualized Diet Chart</button>
       <button class="btn btn-print" onclick="window.print()">Print / Save Patient PDF</button>
-      <button class="btn btn-wa" onclick="copyWhatsAppSummary()">Copy WhatsApp Summary</button>
+      <button class="btn btn-wa" onclick="copyWhatsAppSummary()">Copy WhatsApp Diet Plan</button>
     </div>
   </div>
 
@@ -398,221 +458,176 @@
 
   const I18N = {
     en: {
-      subtitle: "Personalized Week-by-Week Maternal-Fetal Nutrition Plan",
+      subtitle: "Individualized Maternal-Fetal Clinical Nutrition Plan (Global Biochemistry + ICMR-NIN)",
       patientLbl: "Patient",
       weekLbl: "Gestational Age",
-      dietLbl: "Diet Type",
+      bmiLbl: "Asian BMI Profile",
+      dietLbl: "Diet & Kitchen",
       trimesters: ["1st Trimester", "2nd Trimester", "3rd Trimester"],
       diets: { veg: "Pure Vegetarian", egg: "Eggetarian", nonveg: "Non-Vegetarian" },
       weekPrefix: "Week",
       bioFocusPrefix: "Biological Focus",
       cards: {
-        energy: "Daily Energy (ICMR-NIN)",
+        energy: "Calculated Daily Energy",
         protein: "Daily Protein Target",
         micro: "Priority Dietary Nutrients",
-        portions: "Indian Food Group Guide"
+        portions: "Daily Food Group Targets"
       },
-      tableHeading: "Chronobiological Indian Meal Schedule",
-      cols: ["Time Slot", "Recommended Indian Meal Plan", "Scientific & Biochemical Rationale"],
-      enhancersTitle: "Nutrient Absorption Enhancers (Pair Together)",
+      tableHeading: "Personalized Chronobiological Indian Meal Schedule",
+      cols: ["Time Slot", "Individualized Indian Meal Plan", "Clinical & Biochemical Rationale"],
+      enhancersTitle: "Nutrient Bioavailability Enhancers (Pair Together)",
       enhancers: [
-        "<strong>Dietary Iron + Vitamin C:</strong> Squeeze fresh lemon on dal/sabzi or eat amla/guava with meals to boost plant iron absorption up to 3x.",
-        "<strong>3:1 Cereal-Pulse Ratio:</strong> Combine roti/jowar/rice with dal/paneer/curd to form complete essential amino acids for fetal tissue growth.",
-        "<strong>15-Min Post-Meal Walk:</strong> Gentle walking after lunch & dinner activates muscle glucose uptake and prevents post-meal sugar spikes."
+        "<strong>Dietary Iron + Vitamin C:</strong> Squeeze fresh lemon on dal/sabzi or pair meals with amla/guava to increase plant iron absorption up to 3x.",
+        "<strong>3:1 Cereal-Pulse Ratio:</strong> Combine grains/millets with dal, legumes, or paneer/curd to create a complete amino acid profile.",
+        "<strong>15-Min Post-Meal Walk:</strong> Gentle walking after lunch & dinner activates muscle glucose uptake and prevents post-meal glucose spikes."
       ],
       blockersTitle: "Nutrient Absorption Blockers (Keep 2 Hours Apart)",
       blockers: [
-        "<strong>Tea / Coffee Tannins:</strong> Polyphenols bind dietary iron in the gut and reduce absorption by up to 60%—keep 2 hours away from meals.",
-        "<strong>Calcium vs. Iron Competition:</strong> Milk, curd, and paneer compete with iron absorption in the gut—avoid consuming large dairy portions right alongside iron-rich meals.",
+        "<strong>Tea / Coffee Tannins:</strong> Polyphenols bind food iron in the gut and block absorption by up to 60%—keep 2 hours away from meals.",
+        "<strong>Calcium vs. Iron Competition:</strong> High-calcium dairy competes with iron in the gut—avoid consuming large quantities of milk right with iron-rich meals.",
         "<strong>Unsoaked Phytates:</strong> Always soak dals, legumes, nuts, and seeds before cooking/eating to degrade mineral-blocking phytic acid."
       ],
-      mythBox: "<strong>Indian Pregnancy Science Facts (ICMR-NIN):</strong> (1) <em>Ripe papaya & mango</em> in moderation are safe; only raw/unripe papaya contains latex. (2) Drinking excess ghee in the 9th month does not ease labor—keep total visible oil/ghee to 25–30g/day. (3) Always use <em>double-fortified iodized salt</em> for fetal brain development.",
-      footer: "Follow your gynecologist's individualized medical advice. Evidence Base: ICMR-NIN Dietary Guidelines for Indians & FIGO Perinatal Nutrition."
+      mythBox: "<strong>Indian Pregnancy Science Facts (ICMR-NIN):</strong> (1) <em>Ripe papaya & mango</em> in moderation are safe; only raw/unripe papaya contains latex. (2) Excess ghee in the 9th month does not ease labor—keep total visible oil/ghee within your daily target. (3) Always use <em>double-fortified iodized salt</em> for fetal brain development.",
+      footer: "100% Food-Based Clinical Nutrition Guide. Follow your gynecologist's medical advice. Evidence Base: FIGO, WHO & ICMR-NIN."
     },
     mr: {
-      subtitle: "गर्भवती माता व बाळाच्या वाढीसाठी शास्त्रशुद्ध आठवडा-निहाय आहार आराखडा",
+      subtitle: "प्रत्येक गर्भवती मातेच्या प्रकृतीनुसार शास्त्रशुद्ध आहार आराखडा (FIGO + ICMR-NIN)",
       patientLbl: "रुग्णाचे नाव",
       weekLbl: "गर्भधारणेचा आठवडा",
-      dietLbl: "आहार प्रकार",
+      bmiLbl: "BMI वर्गीकरण",
+      dietLbl: "आहार व स्वयंपाक पद्धत",
       trimesters: ["पहिली तिमाही", "दुसरी तिमाही", "तिसरी तिमाही"],
-      diets: { veg: "शुद्ध शाकाहारी", egg: "अंडी खाणारे (Eggetarian)", nonveg: "मांसाहारी" },
+      diets: { veg: "शुद्ध शाकाहारी", egg: "अंडी खाणारे", nonveg: "मांसाहारी" },
       weekPrefix: "आठवडा",
       bioFocusPrefix: "या आठवड्याचे शास्त्रीय उद्दिष्ट",
       cards: {
-        energy: "दैनंदिन उष्मांक (ICMR-NIN)",
+        energy: "वैयक्तिक उष्मांक (Kcal)",
         protein: "दैनंदिन प्रथिने (Protein)",
-        micro: "या आठवड्यातील मुख्य पोषक घटक",
-        portions: "भारतीय आहार प्रमाण (दररोज)"
+        micro: "मुख्य पोषक घटक",
+        portions: "दररोजचे अन्न प्रमाण"
       },
-      tableHeading: "वेळेनुसार भारतीय आहार वेळापत्रक",
-      cols: ["वेळ", "शिफारस केलेली भारतीय आहार योजना", "शास्त्रीय आणि वैद्यकीय कारण"],
+      tableHeading: "तुमच्या प्रकृतीनुसार भारतीय आहार वेळापत्रक",
+      cols: ["वेळ", "वैयक्तिक भारतीय आहार योजना", "शास्त्रीय आणि वैद्यकीय कारण"],
       enhancersTitle: "पोषण शोषण वाढवणारे नियम (एकत्र घ्यावे)",
       enhancers: [
-        "<strong>आहारातील लोह (Iron) + व्हिटॅमिन C:</strong> वरण/भाजीवर लिंबू पिळा किंवा जेवणासोबत आवळा/पेरू खा; यामुळे वनस्पतीजन्य लोहाचे शोषण ३ पटीने वाढते.",
-        "<strong>धान्य आणि डाळींचे ३:१ प्रमाण:</strong> भाकरी/पोळीसोबत डाळ, उसळ किंवा दही-पनीर घेतल्याने बाळाच्या वाढीसाठी पूर्ण प्रथिने मिळतात.",
+        "<strong>आहारातील लोह (Iron) + व्हिटॅमिन C:</strong> वरण/भाजीवर लिंबू पिळा किंवा जेवणासोबत आवळा/पेरू खा; यामुळे लोहाचे शोषण ३ पटीने वाढते.",
+        "<strong>धान्य आणि डाळींचे ३:१ प्रमाण:</strong> भाकरी/पोळीसोबत डाळ, उसळ किंवा पनीर-दही घेतल्याने बाळाच्या वाढीसाठी पूर्ण प्रथिने मिळतात.",
         "<strong>जेवणानंतर १५ मिनिटे शतपावली:</strong> दुपारच्या व रात्रीच्या जेवणानंतर हळू चालल्याने रक्तातील साखर नियंत्रणात राहते."
       ],
       blockersTitle: "पोषण अडवणारे घटक (२ तासांचे अंतर ठेवा)",
       blockers: [
         "<strong>चहा / कॉफी टाळा:</strong> जेवणासोबत किंवा लगेच नंतर चहा-कॉफी घेतल्यास अन्नातील लोहाचे शोषण ६०% पर्यंत कमी होते.",
-        "<strong>दूध/दही आणि लोहयुक्त जेवण वेगळे ठेवा:</strong> दूध व दह्यातील कॅल्शियम लोहाच्या शोषणात अडथळा आणते, त्यामुळे लोहयुक्त जेवणासोबत भरपूर दूध-दही टाळा.",
-        "<strong>कडधान्ये भिजवून वापरा:</strong> डाळी, कडधान्ये व सुकामेवा भिजवून वापरल्याने त्यातील फायटिक ॲसिड कमी होऊन खनिजे शरीराला नीट मिळतात."
+        "<strong>दूध आणि लोहयुक्त जेवण वेगळे ठेवा:</strong> दुधातील कॅल्शियम लोहाच्या शोषणात अडथळा आणते, त्यामुळे लोहयुक्त जेवणासोबत भरपूर दूध टाळा.",
+        "<strong>कडधान्ये भिजवून वापरा:</strong> डाळी, कडधान्ये व बिया भिजवून वापरल्याने त्यातील फायटिक ॲसिड कमी होऊन खनिजे शरीराला नीट मिळतात."
       ],
-      mythBox: "<strong>शास्त्रीय सत्य (ICMR-NIN):</strong> (१) <em>पिकलेली पपई व आंबा</em> मर्यादित प्रमाणात सुरक्षित असतात; फक्त कच्ची पपई टाळावी. (२) नवव्या महिन्यात जास्त तूप खाल्ल्याने प्रसूती सोपी होते हा गैरसमज आहे—दररोज एकूण तेल/तूप २५–३० ग्रॅम मर्यादित ठेवा. (३) बाळाच्या मेंदूच्या वाढीसाठी <em>आयोडीनयुक्त मीठ</em> वापरा.",
-      footer: "तुमच्या स्त्रीरोगतज्ज्ञांच्या सल्ल्यानुसार आहार पाळावा. आधार: ICMR-NIN भारतीय आहार मार्गदर्शक तत्त्वे आणि FIGO."
+      mythBox: "<strong>शास्त्रीय सत्य (ICMR-NIN):</strong> (१) <em>पिकलेली पपई व आंबा</em> मर्यादित प्रमाणात सुरक्षित असतात; फक्त कच्ची पपई टाळावी. (२) नवव्या महिन्यात जास्त तूप खाल्ल्याने प्रसूती सोपी होते हा गैरसमज आहे. (३) बाळाच्या मेंदूच्या वाढीसाठी <em>आयोडीनयुक्त मीठ</em> वापरा.",
+      footer: "१००% आहारावर आधारित शास्त्रीय मार्गदर्शक. आधार: FIGO, WHO आणि ICMR-NIN."
     },
     hi: {
-      subtitle: "गर्भवती माँ और शिशु के विकास के लिए वैज्ञानिक साप्ताहिक आहार योजना",
+      subtitle: "प्रत्येक गर्भवती माँ की प्रकृति के अनुसार वैज्ञानिक आहार योजना (FIGO + ICMR-NIN)",
       patientLbl: "मरीज़ का नाम",
       weekLbl: "गर्भावस्था का सप्ताह",
-      dietLbl: "आहार प्रकार",
+      bmiLbl: "BMI वर्गीकरण",
+      dietLbl: "आहार व भोजन शैली",
       trimesters: ["पहली तिमाही", "दूसरी तिमाही", "तीसरी तिमाही"],
-      diets: { veg: "शुद्ध शाकाहारी", egg: "अंडाहारी (Eggetarian)", nonveg: "मांसाहारी" },
+      diets: { veg: "शुद्ध शाकाहारी", egg: "अंडाहारी", nonveg: "मांसाहारी" },
       weekPrefix: "सप्ताह",
       bioFocusPrefix: "इस सप्ताह का जैविक लक्ष्य",
       cards: {
-        energy: "दैनिक कैलोरी (ICMR-NIN)",
+        energy: "दैनिक कैलोरी लक्ष्य",
         protein: "दैनिक प्रोटीन लक्ष्य",
-        micro: "इस सप्ताह के मुख्य पोषक तत्व",
-        portions: "भारतीय भोजन मात्रा (प्रतिदिन)"
+        micro: "मुख्य पोषक तत्व",
+        portions: "दैनिक भोजन मात्रा"
       },
-      tableHeading: "समय के अनुसार भारतीय आहार समय-सारणी",
-      cols: ["समय", "अनुशंसित भारतीय आहार योजना", "वैज्ञानिक और चिकित्सकीय कारण"],
+      tableHeading: "आपकी प्रकृति के अनुसार भारतीय आहार समय-सारणी",
+      cols: ["समय", "व्यक्तिगत भारतीय आहार योजना", "वैज्ञानिक और चिकित्सकीय कारण"],
       enhancersTitle: "पोषण अवशोषण बढ़ाने वाले नियम (साथ लें)",
       enhancers: [
-        "<strong>आहार आयरन + विटामिन C:</strong> दाल/सब्ज़ी में नींबू निचोड़ें या भोजन के साथ आंवला/अमरूद लें; इससे आयरन का अवशोषण ३ गुना तक बढ़ जाता है।",
+        "<strong>आहार आयरन + विटामिन C:</strong> दाल/सब्ज़ी में नींबू निचोड़ें या भोजन के साथ आंवला/अमरूद लें; इससे आयरन का अवशोषण ३ गुना बढ़ जाता है।",
         "<strong>अनाज और दाल का ३:१ अनुपात:</strong> रोटी/चावल के साथ दाल, पनीर या दही लेने से शिशु के विकास के लिए संपूर्ण प्रोटीन बनता है।",
-        "<strong>भोजन के बाद १५ मिनट टहलें:</strong> दोपहर और रात के खाने के बाद हल्का टहलने से ब्लड शुगर (GDM) नियंत्रित रहता है।"
+        "<strong>भोजन के बाद १५ मिनट टहलें:</strong> दोपहर और रात के खाने के बाद हल्का टहलने से ब्लड शुगर नियंत्रित रहता है।"
       ],
       blockersTitle: "पोषण रोकने वाले तत्व (२ घंटे का अंतर रखें)",
       blockers: [
-        "<strong>चाय / कॉफ़ी से बचें:</strong> भोजन के साथ या तुरंत बाद चाय-कॉफ़ी लेने से भोजन के आयरन का अवशोषण ६०% तक रुक जाता है।",
-        "<strong>दूध/दही और आयरन युक्त भोजन अलग रखें:</strong> दूध और दही का कैल्शियम आयरन के अवशोषण को कम करता है, इसलिए इन्हें आयरन युक्त भोजन से अलग समय पर लें।",
-        "<strong>दालें और मेवे भिगोकर लें:</strong> दाल, चना, बादाम और बीज भिगोकर खाने से फाइटिक एसिड कम होता है और खनिज शरीर को मिलते हैं।"
+        "<strong>चाय / कॉफ़ी से बचें:</strong> भोजन के साथ या तुरंत बाद चाय-कॉफ़ी लेने से आयरन का अवशोषण ६०% तक रुक जाता है।",
+        "<strong>दूध और आयरन युक्त भोजन अलग रखें:</strong> दूध का कैल्शियम आयरन के अवशोषण को कम करता है, इसलिए इन्हें अलग समय पर लें।",
+        "<strong>दालें और बीज भिगोकर लें:</strong> दाल, चना और बीज भिगोकर खाने से फाइटिक एसिड कम होता है और खनिज शरीर को मिलते हैं।"
       ],
-      mythBox: "<strong>वैज्ञानिक तथ्य (ICMR-NIN):</strong> (१) <em>पका पपीता और आम</em> सीमित मात्रा में सुरक्षित हैं; केवल कच्चा पपीता न खाएं। (२) नौवें महीने में अत्यधिक घी पीने से सामान्य प्रसव नहीं होता—कुल तेल/घी २५–३० ग्राम प्रतिदिन तक सीमित रखें। (३) शिशु के मस्तिष्क विकास के लिए <em>आयोडीन युक्त नमक</em> का उपयोग करें।",
-      footer: "अपने स्त्री रोग विशेषज्ञ की व्यक्तिगत सलाह का पालन करें। स्रोत: ICMR-NIN भारतीय आहार दिशानिर्देश एवं FIGO."
+      mythBox: "<strong>वैज्ञानिक तथ्य (ICMR-NIN):</strong> (१) <em>पका पपीता और आम</em> सीमित मात्रा में सुरक्षित हैं; केवल कच्चा पपीता न खाएं। (२) नौवें महीने में अत्यधिक घी पीने से सामान्य प्रसव नहीं होता। (३) शिशु के मस्तिष्क विकास के लिए <em>आयोडीन युक्त नमक</em> का उपयोग करें।",
+      footer: "१००% भोजन आधारित वैज्ञानिक पोषण मार्गदर्शिका। स्रोत: FIGO, WHO एवं ICMR-NIN."
     }
   };
 
   function getWeekBiochemistry(week, lang) {
     if (week <= 8) {
       return {
-        stage: {
-          en: "Neural Tube Closure & Neuro-Epigenetic Window",
-          mr: "बाळाच्या मेंदू व मणक्याची निर्मिती (Neural Tube Closure)",
-          hi: "शिशु के मस्तिष्क और रीढ़ की हड्डी का निर्माण (Neural Tube Closure)"
-        }[lang],
+        stage: { en: "Neural Tube Closure & Neuro-Epigenetic Window", mr: "बाळाच्या मेंदू व मणक्याची निर्मिती", hi: "शिशु के मस्तिष्क और रीढ़ का निर्माण" }[lang],
         focus: {
-          en: "Rapid cell division demands natural folate, vitamin B12, and choline for DNA synthesis and neural tube closure. Rising hCG slows stomach emptying, requiring small, dry, low-odor meals.",
-          mr: "पेशींच्या वेगाने होणाऱ्या वाढीसाठी आणि बाळाच्या मेंदू-मणक्याच्या विकासासाठी नैसर्गिक फोलेट, B12 आणि कोलीन अत्यंत आवश्यक आहे. hCG हार्मोनमुळे मळमळ होत असल्याने थोड्या-थोड्या वेळाने हलका आहार घ्यावा.",
-          hi: "कोशिकाओं के तेज़ विभाजन और शिशु के न्यूरल ट्यूब विकास के लिए प्राकृतिक फोलेट, B12 और कोलीन आवश्यक है। hCG हार्मोन के कारण मतली से बचने के लिए थोड़ी-थोड़ी देर में हल्का भोजन लें।"
+          en: "Rapid cell division demands natural folate, B12, and choline for DNA synthesis and neural tube closure. Rising hCG slows stomach emptying, requiring small, dry, low-odor meals.",
+          mr: "पेशींच्या वेगाने होणाऱ्या वाढीसाठी नैसर्गिक फोलेट, B12 आणि कोलीन अत्यंत आवश्यक आहे. hCG हार्मोनमुळे मळमळ होत असल्याने थोड्या-थोड्या वेळाने हलका आहार घ्यावा.",
+          hi: "कोशिकाओं के तेज़ विभाजन के लिए प्राकृतिक फोलेट, B12 और कोलीन आवश्यक है। मतली से बचने के लिए थोड़ी-थोड़ी देर में हल्का भोजन लें।"
         }[lang],
-        nutrients: {
-          en: "Dietary Folate, Choline, Vitamin B6, Zinc",
-          mr: "फोलेट (हिरव्या पालेभाज्या/डाळी), कोलीन, व्हिटॅमिन B6, झिंक",
-          hi: "फोलेट (हरी सब्ज़ियाँ/दाल), कोलीन, विटामिन B6, जिंक"
-        }[lang],
+        nutrients: { en: "Dietary Folate, Choline, B6, Zinc", mr: "फोलेट, कोलीन, व्हिटॅमिन B6, झिंक", hi: "फोलेट, कोलीन, विटामिन B6, जिंक" }[lang],
         kcalAdd: 0,
         proteinAdd: 1
       };
     } else if (week <= 13) {
       return {
-        stage: {
-          en: "Placental Trophoblast Invasion & Vascular Remodeling",
-          mr: "नाळेची (Placenta) निर्मिती आणि रक्तपुरवठा स्थिरीकरण",
-          hi: "प्लेसेंटा (नाल) का निर्माण और रक्त प्रवाह स्थिरीकरण"
-        }[lang],
+        stage: { en: "Placental Trophoblast Invasion & Vascular Remodeling", mr: "नाळेची (Placenta) निर्मिती आणि रक्तपुरवठा स्थिरीकरण", hi: "प्लेसेंटा (नाल) का निर्माण और रक्त प्रवाह स्थिरीकरण" }[lang],
         focus: {
           en: "Placental vessels remodel to establish maternal-fetal blood exchange. Antioxidant-rich fruits, riboflavin, and split protein meals protect placental tissue while preventing acidity.",
-          mr: "मातेकडून बाळाकडे होणारा रक्तपुरवठा सुरळीत होण्यासाठी नाळेच्या रक्तवाहिन्या तयार होतात. अँटिऑक्सिडंट्स, जीवनसत्त्वे आणि विभागून घेतलेले प्रथिने नाळेचे रक्षण करतात.",
-          hi: "माँ से शिशु तक रक्त प्रवाह स्थापित करने के लिए प्लेसेंटा की रक्त वाहिकाएँ विकसित होती हैं। एंटीऑक्सीडेंट और विभाजित प्रोटीन भोजन प्लेसेंटा की सुरक्षा करते हैं।"
+          mr: "मातेकडून बाळाकडे होणारा रक्तपुरवठा सुरळीत होण्यासाठी नाळेच्या रक्तवाहिन्या तयार होतात. अँटिऑक्सिडंट्स व विभागून घेतलेले प्रथिने नाळेचे रक्षण करतात.",
+          hi: "माँ से शिशु तक रक्त प्रवाह स्थापित करने के लिए प्लेसेंटा की रक्त वाहिकाएँ विकसित होती हैं। एंटीऑक्सीडेंट और विभाजित प्रोटीन प्लेसेंटा की सुरक्षा करते हैं।"
         }[lang],
-        nutrients: {
-          en: "Folate, Riboflavin, Vitamin C, Split Proteins",
-          mr: "फोलेट, रिबोफ्लेविन, व्हिटॅमिन C, प्रथिने",
-          hi: "फोलेट, रिबोफ्लेविन, विटामिन C, प्रोटीन"
-        }[lang],
+        nutrients: { en: "Folate, Riboflavin, Vitamin C, Split Proteins", mr: "फोलेट, रिबोफ्लेविन, व्हिटॅमिन C, प्रथिने", hi: "फोलेट, रिबोफ्लेविन, विटामिन C, प्रोटीन" }[lang],
         kcalAdd: 0,
         proteinAdd: 1
       };
     } else if (week <= 20) {
       return {
-        stage: {
-          en: "Maternal Blood Volume Expansion & Angiogenesis",
-          mr: "मातेच्या रक्ताचे प्रमाण वाढणे आणि नाळेचा विस्तार",
-          hi: "माँ के रक्त की मात्रा में वृद्धि और प्लेसेंटा विस्तार"
-        }[lang],
+        stage: { en: "Maternal Blood Volume Expansion & Angiogenesis", mr: "मातेच्या रक्ताचे प्रमाण वाढणे आणि नाळेचा विस्तार", hi: "माँ के रक्त की मात्रा में वृद्धि और प्लेसेंटा विस्तार" }[lang],
         focus: {
-          en: "Maternal plasma volume expands rapidly (physiological hemodilution). Iron-rich Indian foods paired with Vitamin C, copper, and L-arginine support hemoglobin synthesis and healthy placental blood flow.",
-          mr: "गर्भवती मातेच्या शरीरातील रक्ताचे प्रमाण वेगाने वाढते. हिमोग्लोबिन वाढवण्यासाठी लोहयुक्त पदार्थ (व्हिटॅमिन C सोबत), तांबे आणि प्रथिने यांचा आहारात समावेश आवश्यक आहे.",
-          hi: "गर्भवती माँ के शरीर में रक्त की मात्रा तेज़ी से बढ़ती है। हीमोग्लोबिन निर्माण के लिए आयरन युक्त आहार (विटामिन C के साथ), कॉपर और प्रोटीन आवश्यक हैं।"
+          en: "Maternal plasma volume expands rapidly (physiological hemodilution). Iron-rich Indian foods paired with Vitamin C, copper, and L-arginine support hemoglobin synthesis.",
+          mr: "गर्भवती मातेच्या शरीरातील रक्ताचे प्रमाण वेगाने वाढते. हिमोग्लोबिन वाढवण्यासाठी लोहयुक्त पदार्थ (व्हिटॅमिन C सोबत), तांबे आणि प्रथिने आवश्यक आहेत.",
+          hi: "गर्भवती माँ के शरीर में रक्त की मात्रा तेज़ी से बढ़ती है। हीमोग्लोबिन निर्माण के लिए आयरन युक्त आहार (विटामिन C के साथ) और प्रोटीन आवश्यक हैं।"
         }[lang],
-        nutrients: {
-          en: "Dietary Iron + Vitamin C, Copper, L-Arginine, B12",
-          mr: "आहारातील लोह + व्हिटॅमिन C, तांबे, प्रथिने, B12",
-          hi: "आहार आयरन + विटामिन C, कॉपर, प्रोटीन, B12"
-        }[lang],
+        nutrients: { en: "Dietary Iron + Vitamin C, Copper, L-Arginine", mr: "आहारातील लोह + व्हिटॅमिन C, तांबे, प्रथिने", hi: "आहार आयरन + विटामिन C, कॉपर, प्रोटीन" }[lang],
         kcalAdd: 350,
         proteinAdd: 9.5
       };
     } else if (week <= 27) {
       return {
-        stage: {
-          en: "Placental Lactogen (hPL) Surge & Glucose Control Window",
-          mr: "इन्सुलिन संवेदनशीलता बदल आणि गर्भावस्थेतील मधुमेह (GDM) प्रतिबंध",
-          hi: "इंसुलिन प्रतिरोध और गर्भावस्था मधुमेह (GDM) नियंत्रण चरण"
-        }[lang],
+        stage: { en: "Placental Lactogen (hPL) Surge & Glucose Control Window", mr: "इन्सुलिन संवेदनशीलता बदल आणि GDM प्रतिबंध", hi: "इंसुलिन प्रतिरोध और गर्भावस्था मधुमेह (GDM) नियंत्रण" }[lang],
         focus: {
-          en: "Placental hormones induce physiological insulin resistance. Eating fiber/salad FIRST, protein SECOND, and roti/rice LAST prevents post-meal sugar spikes in Indian mothers.",
-          mr: "नाळेतील संप्रेरकांमुळे रक्तातील साखर वाढण्याची शक्यता असते. जेवणात प्रथम कोशिंबीर/भाजी, नंतर डाळ/प्रथिने आणि शेवटी पोळी/भात खाल्ल्याने साखर नियंत्रणात राहते.",
-          hi: "प्लेसेंटा के हार्मोन के कारण ब्लड शुगर बढ़ने का जोखिम रहता है। भोजन में पहले सलाद/सब्ज़ी, फिर दाल/प्रोटीन और अंत में रोटी/चावल खाने से शुगर नियंत्रित रहती है।"
+          en: "Placental hormones induce physiological insulin resistance. Eating fiber/salad FIRST, protein SECOND, and grain/rice LAST prevents post-meal sugar spikes.",
+          mr: "नाळेतील संप्रेरकांमुळे रक्तातील साखर वाढण्याची शक्यता असते. जेवणात प्रथम कोशिंबीर/भाजी, नंतर डाळ/प्रथिने आणि शेवटी पोळी/भात खावे.",
+          hi: "प्लेसेंटा के हार्मोन के कारण ब्लड शुगर बढ़ने का जोखिम रहता है। भोजन में पहले सलाद/सब्ज़ी, फिर दाल/प्रोटीन और अंत में रोटी/चावल खाएं।"
         }[lang],
-        nutrients: {
-          en: "Soluble Fiber, Magnesium, Chromium, Choline, Iron",
-          mr: "विद्राव्य फायबर, मॅग्नेशियम, क्रोमियम, कोलीन, लोह",
-          hi: "घुलनशील फाइबर, मैग्नीशियम, क्रोमियम, कोलीन, आयरन"
-        }[lang],
+        nutrients: { en: "Soluble Fiber, Magnesium, Chromium, Choline", mr: "विद्राव्य फायबर, मॅग्नेशियम, क्रोमियम, कोलीन", hi: "घुलनशील फाइबर, मैग्नीशियम, क्रोमियम, कोलीन" }[lang],
         kcalAdd: 350,
         proteinAdd: 9.5
       };
     } else if (week <= 34) {
       return {
-        stage: {
-          en: "Peak Fetal Brain Myelination & Retinal DHA Accretion",
-          mr: "बाळाच्या मेंदूचा आणि डोळ्यांच्या पडद्याचा सर्वाधिक वेगवान विकास",
-          hi: "शिशु के मस्तिष्क और रेटिना का तीव्रतम विकास चरण"
-        }[lang],
+        stage: { en: "Peak Fetal Brain Myelination & Retinal DHA Accretion", mr: "बाळाच्या मेंदूचा आणि डोळ्यांच्या पडद्याचा वेगवान विकास", hi: "शिशु के मस्तिष्क और रेटिना का तीव्रतम विकास चरण" }[lang],
         focus: {
-          en: "Fetal brain and retina rapidly accumulate Omega-3 fatty acids and choline. Daily protein requirement increases by +22g/day (ICMR-NIN) to support rapid fetal tissue growth.",
-          mr: "बाळाचा मेंदू आणि दृष्टीच्या विकासासाठी ओमेगा-३ आणि कोलीनची सर्वाधिक गरज असते. बाळाच्या वजनवाढीसाठी दररोज +२२ ग्रॅम अतिरिक्त प्रथिने (ICMR-NIN) आवश्यक आहेत.",
-          hi: "शिशु के मस्तिष्क और आंखों के विकास के लिए ओमेगा-३ और कोलीन की सर्वाधिक आवश्यकता होती है। तेज़ विकास के लिए प्रतिदिन +२२ ग्राम अतिरिक्त प्रोटीन (ICMR-NIN) ज़रूरी है।"
+          en: "Fetal brain and retina rapidly accumulate Omega-3 fatty acids and choline. Daily protein requirement increases by +22g/day (ICMR-NIN) for fetal lean tissue growth.",
+          mr: "बाळाचा मेंदू आणि दृष्टीच्या विकासासाठी ओमेगा-३ आणि कोलीनची सर्वाधिक गरज असते. बाळाच्या वाढीसाठी दररोज +२२ ग्रॅम अतिरिक्त प्रथिने आवश्यक आहेत.",
+          hi: "शिशु के मस्तिष्क और आंखों के विकास के लिए ओमेगा-३ और कोलीन की सर्वाधिक आवश्यकता होती है। प्रतिदिन +२२ ग्राम अतिरिक्त प्रोटीन ज़रूरी है।"
         }[lang],
-        nutrients: {
-          en: "Omega-3 (Walnuts/Flax/Fish), Choline, Complete Protein (+22g)",
-          mr: "ओमेगा-३ (अक्रोड/जवस/मासे), कोलीन, प्रथिने (+२२ ग्रॅम)",
-          hi: "ओमेगा-३ (अखरोट/अलसी/मछली), कोलीन, प्रोटीन (+२२ ग्राम)"
-        }[lang],
+        nutrients: { en: "Omega-3 (ALA/DHA), Choline, Complete Protein (+22g)", mr: "ओमेगा-३, कोलीन, प्रथिने (+२२ ग्रॅम)", hi: "ओमेगा-३, कोलीन, प्रोटीन (+२२ ग्राम)" }[lang],
         kcalAdd: 350,
         proteinAdd: 22
       };
     } else {
       return {
-        stage: {
-          en: "Peak Fetal Bone Mineralization & Gut Motility Support",
-          mr: "बाळाच्या हाडांची मजबुती आणि पचनसंस्थेचे संतुलन",
-          hi: "शिशु की हड्डियों की मज़बूती और पाचन संतुलन चरण"
-        }[lang],
+        stage: { en: "Peak Fetal Bone Mineralization & Gut Motility Support", mr: "बाळाच्या हाडांची मजबुती आणि पचनसंस्थेचे संतुलन", hi: "शिशु की हड्डियों की मज़बूती और पाचन संतुलन" }[lang],
         focus: {
-          en: "Over 80% of fetal skeletal calcium (~300 mg/day) is deposited now. High progesterone slows bowel movement—soluble fiber, magnesium-rich foods, and hydration prevent constipation and acidity.",
-          mr: "बाळाच्या हाडांच्या मजबुतीसाठी दररोज सुमारे ३०० मिग्रॅ कॅल्शियम जमा होते. प्रोजेस्टेरॉनमुळे बद्धकोष्ठता होऊ नये म्हणून फायबर, मॅग्नेशियमयुक्त आहार आणि भरपूर पाणी आवश्यक आहे.",
-          hi: "शिशु की हड्डियों के निर्माण के लिए प्रतिदिन लगभग ३०० मिग्रा कैल्शियम जमा होता है। कब्ज़ और एसिडिटी से बचने के लिए फाइबर, मैग्नीशियम युक्त आहार और पर्याप्त पानी आवश्यक है।"
+          en: "Over 80% of fetal skeletal calcium (~300 mg/day) is deposited now. High progesterone slows bowel movement—soluble fiber, magnesium-rich foods, and hydration prevent constipation.",
+          mr: "बाळाच्या हाडांच्या मजबुतीसाठी दररोज सुमारे ३०० मिग्रॅ कॅल्शियम जमा होते. बद्धकोष्ठता होऊ नये म्हणून फायबर, मॅग्नेशियमयुक्त आहार आणि भरपूर पाणी आवश्यक आहे.",
+          hi: "शिशु की हड्डियों के निर्माण के लिए प्रतिदिन लगभग ३०० मिग्रा कैल्शियम जमा होता है। कब्ज़ से बचने के लिए फाइबर, मैग्नीशियम युक्त आहार और पर्याप्त पानी आवश्यक है।"
         }[lang],
-        nutrients: {
-          en: "Calcium (Ragi/Til/Dairy), Magnesium, Prebiotic Fiber",
-          mr: "कॅल्शियम (नाचणी/तीळ/दूध-दही), मॅग्नेशियम, फायबर",
-          hi: "कैल्शियम (रागी/तिल/डेयरी), मैग्नीशियम, फाइबर"
-        }[lang],
+        nutrients: { en: "Bioavailable Calcium, Magnesium, Prebiotic Fiber", mr: "कॅल्शियम, मॅग्नेशियम, फायबर", hi: "कैल्शियम, मैग्नीशियम, फाइबर" }[lang],
         kcalAdd: 350,
         proteinAdd: 22
       };
@@ -625,9 +640,32 @@
     const patientName = document.getElementById("patientName").value;
     const week = parseInt(document.getElementById("gestWeek").value, 10);
     const triIdx = week <= 13 ? 0 : week <= 27 ? 1 : 2;
-    const dietType = document.getElementById("dietType").value;
-    const bmiStatus = document.getElementById("bmiStatus").value;
 
+    const weight = parseFloat(document.getElementById("weightKg").value) || 56;
+    const heightCm = parseFloat(document.getElementById("heightCm").value) || 158;
+    const heightM = heightCm / 100;
+    const bmi = (weight / (heightM * heightM)).toFixed(1);
+
+    // Asian BMI Cutoffs (ICMR-NIN / WHO Asia-Pacific)
+    let bmiCategory = "Normal Asian BMI";
+    let bmiCode = "normal";
+    if (bmi < 18.5) {
+      bmiCategory = "Underweight (<18.5)";
+      bmiCode = "under";
+    } else if (bmi >= 23.0) {
+      bmiCategory = "Overweight/High BMI (≥23.0)";
+      bmiCode = "over";
+    }
+
+    const fetusCount = document.getElementById("fetusCount").value;
+    const activityLevel = document.getElementById("activityLevel").value;
+    const dietType = document.getElementById("dietType").value;
+    const regionStyle = document.getElementById("regionStyle").value;
+    const sleepProfile = document.getElementById("sleepProfile").value;
+
+    const flagLactose = document.getElementById("flagLactose").checked;
+    const flagGluten = document.getElementById("flagGluten").checked;
+    const flagNutAllergy = document.getElementById("flagNutAllergy").checked;
     const flagAnemia = document.getElementById("flagAnemia").checked;
     const flagGDM = document.getElementById("flagGDM").checked;
     const flagNausea = document.getElementById("flagNausea").checked;
@@ -635,71 +673,173 @@
     const flagConstipation = document.getElementById("flagConstipation").checked;
 
     const bio = getWeekBiochemistry(week, currentLang);
-    const baseKcal = bmiStatus === "under" ? 1900 : bmiStatus === "over" ? 1650 : 1750;
-    const targetKcal = baseKcal + bio.kcalAdd;
-    const baseProt = bmiStatus === "under" ? 50 : 46;
-    const targetProtein = Math.round(baseProt + bio.proteinAdd);
+
+    // Dynamic Calorie & Protein Calculation based on Weight, Activity, Asian BMI & Twins
+    const actMult = activityLevel === "sedentary" ? 28 : activityLevel === "active" ? 33 : 30;
+    const bmiAdj = bmiCode === "under" ? 200 : bmiCode === "over" ? -150 : 0;
+    const twinKcal = fetusCount === "twins" ? 300 : 0;
+    const targetKcal = Math.round((weight * actMult) + bmiAdj + bio.kcalAdd + twinKcal);
+
+    const twinProt = fetusCount === "twins" ? 15 : 0;
+    const targetProtein = Math.round((weight * 0.83) + bio.proteinAdd + twinProt);
 
     const portionText = {
-      en: bmiStatus === "over" ? "Cereals 250g | Pulses 60g | Oil/Ghee 20g" : bmiStatus === "under" ? "Cereals 275g | Pulses 90g | Oil/Ghee 35g" : "Cereals 275g | Pulses 60g | Oil/Ghee 30g",
-      mr: bmiStatus === "over" ? "धान्य २५०g | डाळी ६०g | तेल/तूप २०g" : bmiStatus === "under" ? "धान्य २७५g | डाळी ९०g | तेल/तूप ३५g" : "धान्य २७५g | डाळी ६०g | तेल/तूप ३०g",
-      hi: bmiStatus === "over" ? "अनाज २५०g | दालें ६०g | तेल/घी २०g" : bmiStatus === "under" ? "अनाज २७५g | दालें ९०g | तेल/घी ३५g" : "अनाज २७५g | दालें ६०g | तेल/घी ३०g"
+      en: `${flagGluten ? "Millets (Jowar/Ragi)" : "Cereals/Millets"} ${bmiCode === "over" ? "240g" : "275g"} | Pulses ${bmiCode === "under" ? "90g" : "65g"} | Oil/Ghee ${bmiCode === "over" ? "20g" : "30g"}`,
+      mr: `${flagGluten ? "ज्वारी/नाचणी" : "धान्य"} ${bmiCode === "over" ? "२४०g" : "२७५g"} | डाळी ${bmiCode === "under" ? "९०g" : "६५g"} | तेल/तूप ${bmiCode === "over" ? "२०g" : "३०g"}`,
+      hi: `${flagGluten ? "मिलेट्स (ज्वार/रागी)" : "अनाज"} ${bmiCode === "over" ? "२४०g" : "२७५g"} | दालें ${bmiCode === "under" ? "९०g" : "६५g"} | तेल/घी ${bmiCode === "over" ? "२०g" : "३०g"}`
     }[currentLang];
 
-    // Clinical Alert Messages (Strictly Dietary)
+    // Individualized Clinical Synthesis Alerts
     let alerts = [];
+    if (fetusCount === "twins") {
+      alerts.push({
+        en: "<strong>Twin Pregnancy Precision Protocol:</strong> Includes +300 kcal and +15g extra protein above singleton guidelines to support dual placental and fetal growth.",
+        mr: "<strong>जुळी गर्भधारणा विशेष आहार:</strong> दोन बाळांच्या व नाळेच्या वाढीसाठी दररोज +३०० उष्मांक आणि +१५ ग्रॅम अतिरिक्त प्रथिनांचा समावेश केला आहे.",
+        hi: "<strong>जुड़वां गर्भावस्था विशेष आहार:</strong> दो शिशुओं और प्लेसेंटा के विकास के लिए प्रतिदिन +३०० कैलोरी और +१५ ग्राम अतिरिक्त प्रोटीन जोड़ा गया है।"
+      }[currentLang]);
+    }
+    if (flagLactose) {
+      alerts.push({
+        en: "<strong>Dairy-Free Calcium Protocol:</strong> Milk/paneer replaced with calcium-dense Ragi (nachni), roasted white sesame (til), tofu, moringa leaves, and amaranth (rajgira).",
+        mr: "<strong>दुग्धविरहित कॅल्शियम योजना:</strong> दूध/पनीर ऐवजी नाचणी, पांढरे तीळ, टोफू, शेवग्याची पाने आणि राजगिरा यांतून नैसर्गिक कॅल्शियम दिले आहे.",
+        hi: "<strong>डेयरी-मुक्त कैल्शियम योजना:</strong> दूध/पनीर के स्थान पर रागी, सफ़ेद तिल, टोफू, सहजन की पत्तियों और राजगिरा से प्राकृतिक कैल्शियम दिया गया है।"
+      }[currentLang]);
+    }
+    if (flagGluten) {
+      alerts.push({
+        en: "<strong>Gluten-Free Millet Protocol:</strong> Wheat completely replaced with Jowar, Bajra, Ragi, Brown/Red Rice, and Rajgira.",
+        mr: "<strong>ग्लूटेन-मुक्त आहार योजना:</strong> गव्हाऐवजी संपूर्ण आहारात ज्वारी, बाजरी, नाचणी, हातसडीचा तांदूळ व राजगिरा वापरला आहे.",
+        hi: "<strong>ग्लूटेन-मुक्त आहार योजना:</strong> गेहूँ के स्थान पर ज्वार, बाजरा, रागी, ब्राउन चावल और राजगिरा शामिल किया गया है।"
+      }[currentLang]);
+    }
     if (dietType === "veg") {
       alerts.push({
-        en: "<strong>Vegetarian Precision Note:</strong> Include 4 soaked walnuts, 1 tbsp ground flax/chia seeds, paneer/curd, and soaked peanuts/soy daily to naturally boost Omega-3, Choline, and protein quality.",
-        mr: "<strong>शाकाहारी आहार विशेष सूचना:</strong> वनस्पतीजन्य आहारातून ओमेगा-३, कोलीन आणि उत्तम प्रथिने मिळण्यासाठी दररोज ४ भिजवलेले अक्रोड, १ चमचा जवस/चिया बिया, पनीर/दही आणि शेंगदाणे/सोया घ्यावे.",
-        hi: "<strong>शाकाहारी आहार विशेष निर्देश:</strong> पौधों के आहार से ओमेगा-३, कोलीन और उत्तम प्रोटीन पाने के लिए रोज़ ४ भीगे अखरोट, १ चम्मच अलसी/चिया बीज, पनीर/दही और मूंगफली/सोया लें।"
+        en: `<strong>Pure Vegetarian Omega-3 & Choline Note:</strong> Include ${flagNutAllergy ? "1 tbsp ground flax/chia seeds + pumpkin seeds" : "4 soaked walnuts + 1 tbsp ground flax/chia seeds"} and soy/legumes daily.`,
+        mr: `<strong>शुद्ध शाकाहारी ओमेगा-३ आणि कोलीन:</strong> दररोज ${flagNutAllergy ? "१ चमचा जवस/चिया व भोपळ्याच्या बिया" : "४ भिजवलेले अक्रोड + १ चमचा जवस/चिया बिया"} आणि सोया/कडधान्ये घ्यावी.`,
+        hi: `<strong>शुद्ध शाकाहारी ओमेगा-३ और कोलीन:</strong> रोज़ ${flagNutAllergy ? "१ चम्मच अलसी/चिया व कद्दू के बीज" : "४ भीगे अखरोट + १ चम्मच अलसी/चिया बीज"} और सोया/दालें लें।`
       }[currentLang]);
     }
     if (flagAnemia) {
       alerts.push({
-        en: "<strong>Dietary Iron Optimization:</strong> Include iron-rich foods (moringa/drumstick leaves, palak, garden cress/halim seeds, sprouted legumes) paired with fresh lemon or amla. Keep tea and coffee at least 2 hours away from meals.",
-        mr: "<strong>आहारातून लोह वाढवण्यासाठी सूचना:</strong> शेवग्याची पाने, पालक, अळीव (हलीम), मोड आलेली कडधान्ये यांचा आहारात समावेश करा आणि त्यासोबत लिंबू किंवा आवळा नक्की घ्या. जेवणाच्या २ तास आधी व नंतर चहा-कॉफी टाळा.",
-        hi: "<strong>आहार से आयरन बढ़ाने के निर्देश:</strong> सहजन की पत्तियां, पालक, हलीम के बीज और अंकुरित दालों को भोजन में शामिल करें और साथ में नींबू या आंवला ज़रूर लें। भोजन के २ घंटे पहले और बाद में चाय-कॉफ़ी न लें।"
+        en: "<strong>Dietary Iron Optimization:</strong> Pair iron-rich greens (moringa/palak/garden cress) and sprouted dals with lemon/amla. Keep tea/coffee 2 hours away from meals.",
+        mr: "<strong>आहारातून लोह वाढवण्यासाठी:</strong> शेवग्याची पाने, पालक, अळीव आणि मोड आलेल्या डाळींसोबत लिंबू किंवा आवळा घ्या. जेवणाच्या २ तास आधी व नंतर चहा-कॉफी टाळा.",
+        hi: "<strong>आहार से आयरन बढ़ाने के लिए:</strong> सहजन, पालक, हलीम और अंकुरित दालों के साथ नींबू या आंवला लें। भोजन के २ घंटे पहले व बाद में चाय-कॉफ़ी न लें।"
       }[currentLang]);
     }
-    if (flagGDM || (week >= 21 && week <= 28)) {
+    if (flagGDM || bmiCode === "over" || (week >= 21 && week <= 28)) {
       alerts.push({
-        en: "<strong>Meal Sequencing Rule:</strong> Eat Salad/Vegetables FIRST → Dal/Protein SECOND → Roti/Rice LAST to blunt post-meal blood sugar surges.",
-        mr: "<strong>रक्तातील साखर नियंत्रण क्रम:</strong> जेवताना प्रथम कोशिंबीर/भाजी → नंतर डाळ/पनीर/अंडी → आणि शेवटी पोळी/भात खावे.",
-        hi: "<strong>ब्लड शुगर नियंत्रण क्रम:</strong> भोजन में पहले सलाद/सब्ज़ी → फिर दाल/पनीर/अंडा → और अंत में रोटी/चावल खाएं।"
+        en: "<strong>Glycemic Sequencing Rule:</strong> Eat Salad/Vegetables FIRST → Dal/Protein SECOND → Bhakri/Roti/Rice LAST to blunt blood sugar spikes.",
+        mr: "<strong>रक्तातील साखर नियंत्रण क्रम:</strong> प्रथम कोशिंबीर/भाजी → नंतर डाळ/प्रथिने → आणि शेवटी भाकरी/पोळी/भात खावे.",
+        hi: "<strong>ब्लड शुगर नियंत्रण क्रम:</strong> पहले सलाद/सब्ज़ी → फिर दाल/प्रोटीन → और अंत में रोटी/चावल खाएं।"
       }[currentLang]);
     }
     if (flagNausea) {
       alerts.push({
-        en: "<strong>Anti-Nausea Dietary Protocol:</strong> Eat small dry snacks (roasted makhana/khakhra) before getting out of bed; keep water 30 mins apart from solid meals and avoid heavy spicy tadka.",
-        mr: "<strong>मळमळ आणि उलटी नियंत्रण:</strong> सकाळी उठल्यावर लगेच २ कोरडे खाकरे किंवा भाजलेले मखाणे खा; जेवण आणि पाणी यामध्ये ३० मिनिटांचे अंतर ठेवा आणि तिखट-तेलकट फोडणी टाळा.",
-        hi: "<strong>मतली और उल्टी नियंत्रण:</strong> सुबह उठते ही २ सूखे खाखरा या भुने मखाने खाएं; ठोस भोजन और पानी के बीच ३० मिनट का अंतर रखें और तेज़ मसालेदार तड़का न लें।"
+        en: "<strong>Anti-Nausea Gastric Rule:</strong> Start morning with dry roasted makhana/khakhra before standing up; keep liquids 30 mins apart from solid meals.",
+        mr: "<strong>मळमळ नियंत्रण नियम:</strong> सकाळी उठल्यावर लगेच कोरडे मखाणे किंवा खाकरा खा; जेवण आणि पाणी यामध्ये ३० मिनिटांचे अंतर ठेवा.",
+        hi: "<strong>मतली नियंत्रण नियम:</strong> सुबह उठते ही सूखे मखाने या खाखरा खाएं; ठोस भोजन और पानी के बीच ३० मिनट का अंतर रखें।"
       }[currentLang]);
     }
     if (flagPIH) {
       alerts.push({
-        en: "<strong>BP & Vascular Support:</strong> Restrict papad, pickles, bakery items, and extra table salt; include beetroot, pomegranate, and potassium-rich greens.",
-        mr: "<strong>रक्तदाब (BP) नियंत्रण:</strong> पापड, लोणचे, बेकरी पदार्थ आणि वरून मीठ घेणे टाळा; आहारात बीट, डाळिंब आणि पालेभाज्यांचा समावेश करा.",
-        hi: "<strong>रक्तचाप (BP) नियंत्रण:</strong> पापड़, अचार, बेकरी उत्पाद और ऊपर से नमक न लें; आहार में चुकंदर, अनार और हरी पत्तेदार सब्ज़ियाँ शामिल करें।"
+        en: "<strong>BP & Swelling Control:</strong> Restrict papad, pickles, bakery items, and extra salt; include beetroot, pomegranate, and coconut water.",
+        mr: "<strong>रक्तदाब (BP) व सूज नियंत्रण:</strong> पापड, लोणचे, बेकरी पदार्थ आणि वरून मीठ घेणे टाळा; बीट, डाळिंब व नारळपाणी घ्या.",
+        hi: "<strong>रक्तचाप (BP) व सूजन नियंत्रण:</strong> पापड़, अचार, बेकरी उत्पाद और ऊपर से नमक न लें; चुकंदर, अनार और नारियल पानी लें।"
       }[currentLang]);
     }
-    if (flagConstipation) {
+    if (sleepProfile === "disturbed" || flagConstipation) {
       alerts.push({
-        en: "<strong>Gut Motility & Fiber Protocol:</strong> Include 1 tbsp soaked sabja/chia seeds, whole fruits with peel (apple/guava/pear), 2 soaked black raisins/figs (anjeer), and 2.5–3 liters of fluids daily.",
-        mr: "<strong>बद्धकोष्ठता व पचन सुधारणा:</strong> भिजवलेले सब्जा/चिया बिया, सालासह फळे (सफरचंद/पेरू), २ भिजवलेले अंजीर किंवा काळे मनुके आणि दिवसभरात २.५–३ लिटर पाणी घ्यावे.",
-        hi: "<strong>कब्ज़ और पाचन सुधार निर्देश:</strong> भीगे हुए सब्जा/चिया बीज, छिलके सहित फल (सेब/अमरूद), २ भीगे अंजीर या काली किशमिश और दिन भर में २.५–३ लीटर पानी लें।"
+        en: "<strong>Sleep, Magnesium & Gut Motility:</strong> Include soaked sabja/chia seeds, pumpkin seeds, banana/fig, and warm nutmeg drink at bedtime to relax smooth muscles and ease bowel movement.",
+        mr: "<strong>शांत झोप व पचन सुधारणा:</strong> भिजवलेले सब्जा/चिया बिया, भोपळ्याच्या बिया, अंजीर आणि रात्री जायफळ घातलेले कोमट पेय घेतल्याने झोप शांत लागते व बद्धकोष्ठता टळते.",
+        hi: "<strong>गहरी नींद व पाचन सुधार:</strong> भीगे सब्जा/चिया बीज, कद्दू के बीज, अंजीर और रात में जायफल युक्त गुनगुना पेय लेने से अच्छी नींद आती है व कब्ज़ दूर होता है।"
       }[currentLang]);
     }
 
-    // Multilingual Meals (100% Food-Based)
+    // Dynamic Morning Nuts/Seeds based on Nut Allergy
+    const morningNutFood = flagNutAllergy
+      ? {
+          en: "1 glass lukewarm water + 1 tbsp soaked pumpkin & sunflower seeds + 2 soaked black raisins. <em>(Avoid tea/coffee on empty stomach)</em>",
+          mr: "१ ग्लास कोमट पाणी + १ चमचा भिजवलेल्या भोपळ्याच्या व सूर्यफुलाच्या बिया + २ भिजवलेले काळे मनुके. <em>(रिकाम्या पोटी चहा/कॉफी टाळा)</em>",
+          hi: "१ गिलास गुनगुना पानी + १ चम्मच भीगे कद्दू व सूरजमुखी के बीज + २ भीगी काली किशमिश। <em>(खाली पेट चाय/कॉफ़ी न लें)</em>"
+        }[currentLang]
+      : {
+          en: "1 glass lukewarm water + 5 soaked peeled almonds + 4 soaked walnuts + 2 soaked black raisins. <em>(Avoid tea/coffee on empty stomach)</em>",
+          mr: "१ ग्लास कोमट पाणी + ५ भिजवलेले बदाम (साल काढून) + ४ भिजवलेले अक्रोड + २ भिजवलेले काळे मनुके. <em>(रिकाम्या पोटी चहा/कॉफी टाळा)</em>",
+          hi: "१ गिलास गुनगुना पानी + ५ भीगे बादाम (छिलका उतारकर) + ४ भीगे अखरोट + २ भीगी काली किशमिश। <em>(खाली पेट चाय/कॉफ़ी न लें)</em>"
+        }[currentLang];
+
+    // Regional + Dietary + Intolerance-Aware Breakfast
+    let breakfastFood = "";
+    if (dietType === "veg") {
+      if (regionStyle === "west") {
+        breakfastFood = {
+          en: `2 ${flagGluten ? "Jowar-Nachni Thalipeeth" : "Multigrain Thalipeeth"} or Moong Dal Chillas + ${flagLactose ? "mint-amla chutney & 1 tbsp roasted til" : "1 small bowl fresh curd & mint chutney"}`,
+          mr: `२ ${flagGluten ? "ज्वारी-नाचणीचे थालीपीठ" : "मल्टीग्रेन थालीपीठ"} किंवा मूग डाळीचे धिरडे + ${flagLactose ? "पुदिना-आवळा चटणी व १ चमचा तीळ" : "१ वाटी ताजे दही व पुदिना चटणी"}`,
+          hi: `२ ${flagGluten ? "ज्वार-रागी थालीपीठ" : "मल्टीग्रेन थालीपीठ"} या मूंग दाल चीला + ${flagLactose ? "पुदीना-आंवला चटनी व १ चम्मच तिल" : "१ कटोरी ताज़ा दही व पुदीना चटनी"}`
+        }[currentLang];
+      } else if (regionStyle === "north") {
+        breakfastFood = {
+          en: `${flagGluten ? "2 Besan-Vegetable Chillas" : "2 Stuffed Paneer/Sattu Parathas (less oil)"} + ${flagLactose ? "green coriander-amla chutney" : "1 bowl curd & mint chutney"}`,
+          mr: `${flagGluten ? "२ बेसन-भाज्यांचे धिरडे" : "२ पनीर/सत्तू पराठे (कमी तेलात)"} + ${flagLactose ? "कोथिंबीर-आवळा चटणी" : "१ वाटी दही व पुदिना चटणी"}`,
+          hi: `${flagGluten ? "२ बेसन-सब्ज़ी चीला" : "२ पनीर/सत्तू पराठा (कम तेल में)"} + ${flagLactose ? "धनिया-आंवला चटनी" : "१ कटोरी दही व पुदीना चटनी"}`
+        }[currentLang];
+      } else {
+        breakfastFood = {
+          en: "3 Idlis or 2 Ragi/Moong Dosas + 1 bowl thick drumstick-lentil sambar + coconut-coriander chutney",
+          mr: "३ इडली किंवा २ नाचणी/मूग डोसे + १ वाटी शेवग्याच्या शेंगांचे घट्ट सांबार + खोबरे-कोथिंबीर चटणी",
+          hi: "३ इडली या २ रागी/मूंग डोसा + १ कटोरी सहजन-दाल सांभर + नारियल-धनिया चटनी"
+        }[currentLang];
+      }
+    } else if (dietType === "egg") {
+      breakfastFood = {
+        en: `2 Boiled eggs or Egg-spinach bhurji + ${flagGluten ? "1 Jowar/Ragi bhakri" : "1 multigrain roti / 2 idlis"}`,
+        mr: `२ उकडलेली अंडी किंवा अंडा-पालक भुर्जी + ${flagGluten ? "१ ज्वारी/नाचणी भाकरी" : "१ मल्टीग्रेन पोळी / २ इडली"}`,
+        hi: `२ उबले अंडे या अंडा-पालक भुर्जी + ${flagGluten ? "१ ज्वार/रागी रोटी" : "१ मल्टीग्रेन रोटी / २ इडली"}`
+      }[currentLang];
+    } else {
+      breakfastFood = {
+        en: `2 Egg omelette with spinach & tomatoes + ${flagGluten ? "1 Jowar/Ragi bhakri" : "1 multigrain roti"}`,
+        mr: `पालक व टोमॅटो घातलेले २ अंड्यांचे ऑम्लेट + ${flagGluten ? "१ ज्वारी/नाचणी भाकरी" : "१ मल्टीग्रेन पोळी"}`,
+        hi: `पालक और टमाटर वाला २ अंडे का ऑमलेट + ${flagGluten ? "१ ज्वार/रागी रोटी" : "१ मल्टीग्रेन रोटी"}`
+      }[currentLang];
+    }
+
+    // Regional + Intolerance-Aware Lunch
+    const grainChoice = flagGluten
+      ? { en: "2 Jowar/Bajra/Ragi bhakris", mr: "२ ज्वारी/बाजरी/नाचणीच्या भाकऱ्या", hi: "२ ज्वार/बाजरा/रागी की रोटी" }[currentLang]
+      : { en: "2 Jowar/Whole-wheat rotis", mr: "२ ज्वारी/गव्हाच्या पोळ्या", hi: "२ ज्वार/गेहूँ की रोटी" }[currentLang];
+
+    const proteinLunch = dietType === "veg"
+      ? (flagLactose
+          ? { en: "1 katori thick sprouted moong/matki usal + 80g grilled tofu + palak/moringa sabzi", mr: "१ वाटी घट्ट मोड आलेल्या मुगाची/मटकीची उसळ + ८० ग्रॅम टोफू + पालक/शेवग्याची भाजी", hi: "१ कटोरी गाढ़ी अंकुरित मूंग दाल + ८० ग्राम टोफू + पालक/सहजन सब्ज़ी" }[currentLang]
+          : { en: "1 katori thick varan/dal + 80g palak paneer + methi/moringa sabzi", mr: "१ वाटी घट्ट वरण/डाळ + ८० ग्रॅम पालक पनीर + मेथी/शेवग्याची भाजी", hi: "१ कटोरी गाढ़ी दाल + ८० ग्राम पालक पनीर + मेथी/सहजन सब्ज़ी" }[currentLang])
+      : dietType === "egg"
+      ? { en: "2 boiled eggs / egg curry + 1 katori dal + leafy green sabzi", mr: "२ उकडलेली अंडी / अंडा करी + १ वाटी वरण + पालेभाजी", hi: "२ उबले अंडे / अंडा करी + १ कटोरी दाल + हरी पत्तेदार सब्ज़ी" }[currentLang]
+      : { en: "100g river fish curry (rohu/surmai) or lean chicken + 1 katori dal + leafy green sabzi", mr: "१०० ग्रॅम मासे (रोहू/सुरमई) किंवा चिकन + १ वाटी वरण + पालेभाजी", hi: "१०० ग्राम मछली (रोहू/सुरमई) या चिकन + १ कटोरी दाल + हरी सब्ज़ी" }[currentLang];
+
+    const lunchFood = {
+      en: `1 bowl raw koshimbir/salad FIRST → ${proteinLunch} → ${grainChoice} + fresh lemon squeeze`,
+      mr: `प्रथम १ वाटी कोशिंबीर → ${proteinLunch} → ${grainChoice} + वरून लिंबू पिळा`,
+      hi: `पहले १ कटोरी सलाद → ${proteinLunch} → ${grainChoice} + ऊपर से नींबू निचोड़ें`
+    }[currentLang];
+
+    // Bedtime Drink (Lactose-Aware)
+    const bedtimeFood = flagLactose
+      ? {
+          en: "1 cup warm unsweetened almond/soy milk with a pinch of turmeric & nutmeg (or 1 tsp soaked sabja/chia in warm water)",
+          mr: "१ कप कोमट सोया/बदाम दूध चिमूटभर हळद व जायफळ घालून (किंवा कोमट पाण्यात भिजवलेले सब्जा/चिया बिया)",
+          hi: "१ कप गुनगुना सोया/बादाम दूध चुटकी भर हल्दी व जायफल के साथ (या गुनगुने पानी में भीगे सब्जा/चिया बीज)"
+        }[currentLang]
+      : {
+          en: "1 cup warm A2 milk with a pinch of turmeric & nutmeg (or 1 tsp soaked sabja/chia in warm water if bloating)",
+          mr: "१ कप कोमट दूध चिमूटभर हळद व जायफळ घालून (किंवा पोट फुगत असल्यास कोमट पाण्यात भिजवलेले सब्जा/चिया बिया)",
+          hi: "१ कप गुनगुना दूध चुटकी भर हल्दी व जायफल के साथ (या पेट फूलने पर गुनगुने पानी में भीगे सब्जा/चिया बीज)"
+        }[currentLang];
+
     const meals = [
       {
         time: { en: "7:00 AM<br/><small>Wake-Up</small>", mr: "सकाळी ७:००<br/><small>उठल्यावर</small>", hi: "सुबह ७:००<br/><small>उठने पर</small>" }[currentLang],
-        food: {
-          en: "1 glass lukewarm water + 5 soaked peeled almonds + 4 soaked walnuts + 2 soaked black raisins. <em>(Avoid tea/coffee on an empty stomach)</em>",
-          mr: "१ ग्लास कोमट पाणी + ५ भिजवलेले बदाम (साल काढून) + ४ भिजवलेले अक्रोड + २ भिजवलेले काळे मनुके. <em>(रिकाम्या पोटी चहा/कॉफी टाळा)</em>",
-          hi: "१ गिलास गुनगुना पानी + ५ भीगे बादाम (छिलका उतारकर) + ४ भीगे अखरोट + २ भीगी काली किशमिश। <em>(खाली पेट चाय/कॉफ़ी न लें)</em>"
-        }[currentLang],
+        food: morningNutFood,
         rationale: {
           en: "Supplies plant Omega-3 (ALA) and stabilizes morning glucose without gastric acid irritation.",
           mr: "मेंदूच्या वाढीसाठी ओमेगा-३ मिळते आणि रिकाम्या पोटी होणारी ॲसिडिटी टळते.",
@@ -708,39 +848,31 @@
       },
       {
         time: { en: "8:30 AM<br/><small>Breakfast</small>", mr: "सकाळी ८:३०<br/><small>नाश्ता</small>", hi: "सुबह ८:३०<br/><small>नाश्ता</small>" }[currentLang],
-        food: dietType === "veg"
-          ? { en: "2 Paneer-stuffed Moong Dal Chillas (or Vegetable Ragi Dosa / Poha with roasted peanuts & sprouts) + mint-amla chutney", mr: "पनीर भरलेले २ मूग डाळीचे धिरडे / चिल्ला (किंवा नाचणी डोसा / शेंगदाणे व मोड आलेले मूग घातलेले पोहे) + पुदिना-आवळा चटणी", hi: "पनीर भरे २ मूंग दाल चीला (या रागी डोसा / मूंगफली और अंकुरित मूंग वाला पोहा) + पुदीना-आंवला चटनी" }[currentLang]
-          : dietType === "egg"
-          ? { en: "2 Boiled eggs or Egg-spinach bhurji + 1 multigrain roti (or 2 idlis with thick vegetable sambar)", mr: "२ उकडलेली अंडी किंवा अंडा-पालक भुर्जी + १ मल्टीग्रेन पोळी (किंवा इडली आणि घट्ट सांबार)", hi: "२ उबले अंडे या अंडा-पालक भुर्जी + १ मल्टीग्रेन रोटी (या इडली और गाढ़ा सांभर)" }[currentLang]
-          : { en: "2 Egg omelette with spinach & tomatoes + 1 jowar/multigrain bhakri", mr: "पालक व टोमॅटो घातलेले २ अंड्यांचे ऑम्लेट + १ ज्वारीची किंवा मल्टीग्रेन भाकरी", hi: "पालक और टमाटर वाला २ अंडे का ऑमलेट + १ ज्वार या मल्टीग्रेन रोटी" }[currentLang],
+        food: breakfastFood,
         rationale: {
-          en: "High-protein breakfast prevents mid-morning insulin spikes and sustains energy.",
-          mr: "प्रथिनेयुक्त नाश्त्यामुळे दिवसभर उत्साह राहतो आणि रक्तातील साखर स्थिर राहते.",
-          hi: "प्रोटीन युक्त नाश्ता ब्लड शुगर स्थिर रखता है और दिन भर ऊर्जा देता है।"
+          en: "Tailored to your regional kitchen & tolerances; high protein prevents mid-morning insulin crashes.",
+          mr: "तुमच्या आवडीनुसार व पचनक्षमतेनुसार प्रथिनेयुक्त नाश्ता दिवसभर ऊर्जा टिकवून ठेवतो.",
+          hi: "आपकी भोजन शैली के अनुसार प्रोटीन युक्त नाश्ता दिन भर ऊर्जा बनाए रखता है।"
         }[currentLang]
       },
       {
         time: { en: "11:00 AM<br/><small>Mid-Morning</small>", mr: "सकाळी ११:००<br/><small>मधली वेळ</small>", hi: "सुबह ११:००<br/><small>मिड-मॉर्निंग</small>" }[currentLang],
         food: {
-          en: "1 seasonal fruit (guava, orange, apple, or pomegranate) + 1 glass salted buttermilk (chaas) with roasted jeera",
-          mr: "१ हंगामी फळ (पेरू, संत्रे, सफरचंद किंवा डाळिंब) + १ ग्लास जिरे पूड घातलेले ताक",
-          hi: "१ मौसमी फल (अमरूद, संतरा, सेब या अनार) + १ गिलास भुना जीरा छाछ"
+          en: `1 seasonal low-GI fruit (guava, orange, apple, or pomegranate) + ${flagLactose ? "1 glass tender coconut water or kokum/jeera drink" : "1 glass salted buttermilk (chaas) with roasted jeera"}`,
+          mr: `१ हंगामी फळ (पेरू, संत्रे, सफरचंद किंवा डाळिंब) + ${flagLactose ? "१ ग्लास नारळपाणी किंवा जिरे-कोकम सरबत" : "१ ग्लास जिरे पूड घातलेले ताक"}`,
+          hi: `१ मौसमी फल (अमरूद, संतरा, सेब या अनार) + ${flagLactose ? "१ गिलास नारियल पानी या जीरा जल" : "१ गिलास भुना जीरा छाछ"}`
         }[currentLang],
         rationale: {
-          en: "Provides natural Vitamin C, potassium, and gut-friendly probiotics while keeping glycemic load low.",
-          mr: "नैसर्गिक व्हिटॅमिन C, पोटॅशियम आणि पचनासाठी उपयुक्त प्रोबायोटिक्स मिळतात.",
-          hi: "प्राकृतिक विटामिन C, पोटैशियम और पाचन के लिए प्रोबायोटिक्स मिलते हैं।"
+          en: "Provides natural Vitamin C, potassium, and electrolytes while keeping glycemic load low.",
+          mr: "नैसर्गिक व्हिटॅमिन C, पोटॅशियम आणि पचनासाठी उपयुक्त घटक मिळतात.",
+          hi: "प्राकृतिक विटामिन C, पोटैशियम और इलेक्ट्रोलाइट्स मिलते हैं।"
         }[currentLang]
       },
       {
         time: { en: "1:30 PM<br/><small>Lunch</small>", mr: "दुपारी १:३०<br/><small>दुपारचे जेवण</small>", hi: "दोपहर १:३०<br/><small>दोपहर का भोजन</small>" }[currentLang],
-        food: dietType === "veg"
-          ? { en: "1 bowl raw salad FIRST → 1 katori thick sprouted moong/toor dal + palak/methi/moringa sabzi + 80g paneer/tofu → 2 jowar/wheat rotis + fresh lemon squeeze", mr: "प्रथम १ वाटी कोशिंबीर → १ वाटी घट्ट मोड आलेल्या मुगाचे/तुरीचे वरण + पालक/मेथी/शेवग्याच्या पानांची भाजी + पनीर → २ ज्वारी/गव्हाच्या पोळ्या + लिंबू", hi: "पहले १ कटोरी सलाद → १ कटोरी गाढ़ी अंकुरित मूंग/अरहर दाल + पालक/मेथी/सहजन की सब्ज़ी + पनीर → २ ज्वार/गेहूँ की रोटी + नींबू" }[currentLang]
-          : dietType === "egg"
-          ? { en: "1 bowl raw salad FIRST → 2 boiled eggs / egg curry + 1 katori dal + green leafy sabzi → 2 rotis + fresh lemon squeeze", mr: "प्रथम १ वाटी कोशिंबीर → २ उकडलेली अंडी / अंडा करी + १ वाटी वरण + पालेभाजी → २ पोळ्या + लिंबू", hi: "पहले १ कटोरी सलाद → २ उबले अंडे / अंडा करी + १ कटोरी दाल + हरी सब्ज़ी → २ रोटी + नींबू" }[currentLang]
-          : { en: "1 bowl raw salad FIRST → 100g fish curry (rohu/surmai) or lean chicken + 1 katori dal + leafy sabzi → 2 rotis + fresh lemon squeeze", mr: "प्रथम १ वाटी कोशिंबीर → १०० ग्रॅम मासे (रोहू/सुरमई) किंवा चिकन + १ वाटी वरण + पालेभाजी → २ पोळ्या + लिंबू", hi: "पहले १ कटोरी सलाद → १०० ग्राम मछली (रोहू/सुरमई) या चिकन + १ कटोरी दाल + हरी सब्ज़ी → २ रोटी + नींबू" }[currentLang],
+        food: lunchFood,
         rationale: {
-          en: "Fiber-first sequencing blunts glucose spikes; citric acid from lemon maximizes dietary iron absorption.",
+          en: "Fiber-first sequencing blunts glucose spikes; citric acid from lemon maximizes dietary iron uptake.",
           mr: "प्रथम कोशिंबीर खाल्ल्याने साखर हळूहळू वाढते आणि लिंबामुळे लोहाचे शोषण तिप्पट होते.",
           hi: "पहले सलाद खाने से शुगर धीरे बढ़ती है और नींबू के सिट्रिक एसिड से आयरन का अवशोषण बढ़ता है।"
         }[currentLang]
@@ -748,21 +880,29 @@
       {
         time: { en: "4:30 PM<br/><small>Evening</small>", mr: "सायंकाळी ४:३०<br/><small>संध्याकाळचा खाऊ</small>", hi: "शाम ४:३०<br/><small>शाम का नाश्ता</small>" }[currentLang],
         food: {
-          en: "1 bowl boiled black chana / sprouts chaat with tomato & coriander + 1 tbsp roasted pumpkin & flax seeds (or til-gul/rajgira chikki)",
-          mr: "१ वाटी उकडलेले काळे हरभरे/कडधान्य चाट + १ चमचा भोपळ्याच्या व जवसाच्या बिया (किंवा तीळ-गूळ / राजगिरा लाडू)",
-          hi: "१ कटोरी उबले काले चने/अंकुरित चाट + १ चम्मच कद्दू व अलसी के बीज (या तिल-गुड़ / राजगिरा लड्डू)"
+          en: "1 bowl boiled black chana / sprouts chaat with tomato & coriander + 1 tbsp roasted white sesame (til) & flax seeds (or rajgira laddu)",
+          mr: "१ वाटी उकडलेले काळे हरभरे/कडधान्य चाट + १ चमचा भाजलेले पांढरे तीळ व जवस (किंवा राजगिरा लाडू)",
+          hi: "१ कटोरी उबले काले चने/अंकुरित चाट + १ चम्मच भुने सफ़ेद तिल व अलसी (या राजगिरा लड्डू)"
         }[currentLang],
         rationale: {
-          en: "Prevents evening acidity/ketosis and supplies natural calcium, zinc, magnesium, and lysine-rich legumes.",
-          mr: "संध्याकाळची ॲसिडिटी टाळते आणि बाळाच्या वाढीसाठी नैसर्गिक कॅल्शियम, झिंक, मॅग्नेशियम व प्रथिने देते.",
-          hi: "शाम की एसिडिटी रोकता है और प्राकृतिक कैल्शियम, जिंक, मैग्नीशियम व प्रोटीन प्रदान करता है।"
+          en: "Prevents evening acidity/ketosis and supplies bioavailable calcium, zinc, and magnesium.",
+          mr: "संध्याकाळची ॲसिडिटी टाळते आणि बाळाच्या वाढीसाठी नैसर्गिक कॅल्शियम, झिंक व मॅग्नेशियम देते.",
+          hi: "शाम की एसिडिटी रोकता है और प्राकृतिक कैल्शियम, जिंक व मैग्नीशियम प्रदान करता है।"
         }[currentLang]
       },
       {
         time: { en: "8:00 PM<br/><small>Dinner</small>", mr: "रात्री ८:००<br/><small>रात्रीचे जेवण</small>", hi: "रात ८:००<br/><small>रात का भोजन</small>" }[currentLang],
         food: dietType === "veg"
-          ? { en: "1 bowl vegetable soup FIRST → Dal-palak khichdi or 1 bajra/jowar roti + rajma/soya bhurji + 1 small bowl curd (finish 2.5 hrs before sleep)", mr: "प्रथम १ वाटी व्हेजिटेबल सूप → डाळ-पालक खिचडी किंवा १ बाजरी/ज्वारी भाकरी + राजमा/सोया भुर्जी + १ वाटी दही (झोपण्यापूर्वी २.५ तास आधी)", hi: "पहले १ कटोरी वेजिटेबल सूप → दाल-पालक खिचड़ी या १ बाजरा/ज्वार रोटी + राजमा/सोया भुर्जी + १ कटोरी दही (सोने से २.५ घंटे पहले)" }[currentLang]
-          : { en: "1 bowl vegetable soup FIRST → 100g grilled chicken/paneer + 1 katori dal + 1 multigrain roti (finish 2.5 hrs before sleep)", mr: "प्रथम १ वाटी व्हेजिटेबल सूप → १०० ग्रॅम चिकन/पनीर + १ वाटी वरण + १ मल्टीग्रेन पोळी (झोपण्यापूर्वी २.५ तास आधी)", hi: "पहले १ कटोरी वेजिटेबल सूप → १०० ग्राम चिकन/पनीर + १ कटोरी दाल + १ मल्टीग्रेन रोटी (सोने से २.५ घंटे पहले)" }[currentLang],
+          ? {
+              en: `1 bowl vegetable soup FIRST → Moong dal-palak khichdi or 1 ${flagGluten ? "Bajra/Jowar bhakri" : "multigrain roti"} + rajma/soya bhurji (finish 2.5 hrs before sleep)`,
+              mr: `प्रथम १ वाटी व्हेजिटेबल सूप → मूग डाळ-पालक खिचडी किंवा १ ${flagGluten ? "बाजरी/ज्वारी भाकरी" : "मल्टीग्रेन पोळी"} + राजमा/सोया भुर्जी (झोपण्यापूर्वी २.५ तास आधी)`,
+              hi: `पहले १ कटोरी वेजिटेबल सूप → मूंग दाल-पालक खिचड़ी या १ ${flagGluten ? "बाजरा/ज्वार रोटी" : "मल्टीग्रेन रोटी"} + राजमा/सोया भुर्जी (सोने से २.५ घंटे पहले)`
+            }[currentLang]
+          : {
+              en: `1 bowl vegetable soup FIRST → 100g grilled chicken/fish/tofu + 1 katori dal + 1 ${flagGluten ? "Jowar bhakri" : "multigrain roti"} (finish 2.5 hrs before sleep)`,
+              mr: `प्रथम १ वाटी व्हेजिटेबल सूप → १०० ग्रॅम चिकन/मासे/टोफू + १ वाटी वरण + १ ${flagGluten ? "ज्वारी भाकरी" : "मल्टीग्रेन पोळी"} (झोपण्यापूर्वी २.५ तास आधी)`,
+              hi: `पहले १ कटोरी वेजिटेबल सूप → १०० ग्राम चिकन/मछली/टोफू + १ कटोरी दाल + १ ${flagGluten ? "ज्वार रोटी" : "मल्टीग्रेन रोटी"} (सोने से २.५ घंटे पहले)`
+            }[currentLang],
         rationale: {
           en: "Light, early protein-rich dinner prevents nocturnal acid reflux and supports overnight fetal growth.",
           mr: "रात्री लवकर व हलके जेवण घेतल्याने छातीत जळजळ होत नाही आणि शांत झोप लागते.",
@@ -771,11 +911,7 @@
       },
       {
         time: { en: "9:30 PM<br/><small>Bedtime</small>", mr: "रात्री ९:३०<br/><small>झोपण्यापूर्वी</small>", hi: "रात ९:३०<br/><small>सोने से पहले</small>" }[currentLang],
-        food: {
-          en: "1 cup warm turmeric/nutmeg milk (or 1 tsp soaked chia/sabja seeds in warm water if bloating/lactose-intolerant)",
-          mr: "१ कप कोमट हळद/जायफळ दूध (किंवा पोट फुगत असल्यास कोमट पाण्यात भिजवलेल्या सब्जा/चिया बिया)",
-          hi: "१ कप गुनगुना हल्दी/जायफल दूध (या पेट फूलने पर गुनगुने पानी में भीगे चिया/सब्जा बीज)"
-        }[currentLang],
+        food: bedtimeFood,
         rationale: {
           en: "Supports nocturnal calcium/magnesium balance, calf-cramp relief, and deep restorative sleep.",
           mr: "रात्री पायात गोळे येणे थांबते आणि आई व बाळाला गाढ विश्रांती मिळते.",
@@ -800,7 +936,8 @@
         </div>
         <div class="patient-meta">
           <div><strong>${t.patientLbl}:</strong> ${patientName}</div>
-          <div><strong>${t.weekLbl}:</strong> ${t.weekPrefix} ${week} (${t.trimesters[triIdx]})</div>
+          <div><strong>${t.weekLbl}:</strong> ${t.weekPrefix} ${week} (${t.trimesters[triIdx]}) ${fetusCount === "twins" ? "• Twins" : ""}</div>
+          <div><strong>${t.bmiLbl}:</strong> ${bmi} kg/m² (${bmiCategory})</div>
           <div><strong>${t.dietLbl}:</strong> ${t.diets[dietType]}</div>
         </div>
       </div>
@@ -817,21 +954,21 @@
         <div class="macro-card">
           <div class="m-label">${t.cards.energy}</div>
           <div class="m-val">${targetKcal} kcal/day</div>
-          <div class="m-sub">${bio.kcalAdd === 0 ? "T1 Quality Focus (+0 kcal)" : `+${bio.kcalAdd} kcal ICMR-NIN`}</div>
+          <div class="m-sub">${weight}kg • ${activityLevel} • ${bmiCategory}</div>
         </div>
         <div class="macro-card">
           <div class="m-label">${t.cards.protein}</div>
           <div class="m-val">${targetProtein} g/day</div>
-          <div class="m-sub">ICMR-NIN (+${bio.proteinAdd}g allowance)</div>
+          <div class="m-sub">ICMR-NIN (+${bio.proteinAdd}g${fetusCount === "twins" ? " +15g Twins" : ""})</div>
         </div>
         <div class="macro-card">
           <div class="m-label">${t.cards.micro}</div>
           <div class="m-val" style="font-size:0.86rem;">${bio.nutrients}</div>
-          <div class="m-sub">${t.weekPrefix} ${week}</div>
+          <div class="m-sub">${t.weekPrefix} ${week} Priority</div>
         </div>
         <div class="macro-card">
           <div class="m-label">${t.cards.portions}</div>
-          <div class="m-val" style="font-size:0.85rem;">${portionText}</div>
+          <div class="m-val" style="font-size:0.83rem;">${portionText}</div>
           <div class="m-sub">ICMR-NIN Balanced Plate</div>
         </div>
       </div>
