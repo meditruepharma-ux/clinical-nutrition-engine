@@ -255,7 +255,6 @@
     }
     .hero-summary { font-size: 0.91rem; opacity: 0.97; }
 
-    /* Global 4-Pillar Strip */
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -537,7 +536,7 @@
     <div class="btn-row">
       <button class="btn btn-primary" id="btnGen" onclick="scrollToChart()">Generate &amp; View Diet Chart ↓</button>
       <button class="btn btn-print" id="btnPrint" onclick="window.print()">Print / Save Patient PDF</button>
-      <button class="btn btn-wa" id="btnWa" onclick="copyWhatsAppSummary()">Copy WhatsApp Diet Plan</button>
+      <button class="btn btn-wa" id="btnWa" onclick="copyWhatsAppSummary()">Copy Complete WhatsApp Diet Plan</button>
     </div>
   </div>
 
@@ -549,6 +548,7 @@
   let currentLang = "en";
   let calculatedEddText = "";
   let exactGestationDetail = "";
+  let latestWhatsAppText = "";
 
   const lmpInput = document.getElementById("lmpDate");
   const todayObj = new Date();
@@ -703,7 +703,7 @@
         chkConst: "Constipation / Sluggish Gut",
         btnGen: "Generate & View Diet Chart ↓",
         btnPrint: "Print / Save Patient PDF",
-        btnWa: "Copy WhatsApp Diet Plan"
+        btnWa: "Copy Complete WhatsApp Diet Plan"
       },
       mr: {
         title: isPcos ? "जागतिक PCOS / PMOS शास्त्रशुद्ध आहार सल्ला केंद्र" : "गर्भवती माता शास्त्रशुद्ध आहार सल्ला केंद्र",
@@ -751,7 +751,7 @@
         chkConst: "बद्धकोष्ठता / पोट साफ न होणे",
         btnGen: "आहार तक्ता तयार करा आणि पहा ↓",
         btnPrint: "प्रिंट करा / PDF सेव्ह करा",
-        btnWa: "व्हॉट्सॲप संदेश कॉपी करा"
+        btnWa: "संपूर्ण व्हॉट्सॲप आहार तक्ता कॉपी करा"
       },
       hi: {
         title: isPcos ? "वैश्विक PCOS / PMOS नैदानिक पोषण परामर्श केंद्र" : "गर्भवती माँ नैदानिक पोषण परामर्श केंद्र",
@@ -799,7 +799,7 @@
         chkConst: "कब्ज़ / पाचन धीमा होना",
         btnGen: "आहार चार्ट तैयार करें और देखें ↓",
         btnPrint: "प्रिंट करें / PDF सेव करें",
-        btnWa: "व्हाट्सएप संदेश कॉपी करें"
+        btnWa: "पूरा व्हाट्सएप आहार चार्ट कॉपी करें"
       }
     }[lang];
 
@@ -864,6 +864,12 @@
   function scrollToChart() {
     generateProtocol();
     document.getElementById("outputSheet").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function stripHtml(html) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || "";
   }
 
   function getPcosBiochemistry(pheno, lang) {
@@ -1341,6 +1347,7 @@
     const meals = [
       {
         time: { en: "7:00 AM<br/><small>Wake-Up</small>", mr: "सकाळी ७:००<br/><small>उठल्यावर</small>", hi: "सुबह ७:००<br/><small>उठने पर</small>" }[currentLang],
+        plainTime: { en: "7:00 AM (Wake-Up)", mr: "सकाळी ७:०० (उठल्यावर)", hi: "सुबह ७:०० (उठने पर)" }[currentLang],
         food: wakeFood,
         rationale: {
           en: isPcos ? "Galactomannan fiber (methi), cinnamaldehyde & omega-3 seeds lower HOMA-IR and morning androgen surge." : "Supplies plant Omega-3 (ALA) and stabilizes morning glucose without gastric irritation.",
@@ -1350,6 +1357,7 @@
       },
       {
         time: { en: "8:30 AM<br/><small>Breakfast</small>", mr: "सकाळी ८:३०<br/><small>नाश्ता</small>", hi: "सुबह ८:३०<br/><small>नाश्ता</small>" }[currentLang],
+        plainTime: { en: "8:30 AM (Breakfast)", mr: "सकाळी ८:३० (नाश्ता)", hi: "सुबह ८:३० (नाश्ता)" }[currentLang],
         food: breakfastFood,
         rationale: {
           en: "Chrono-Nutrition rule: front-loading protein & low-GI carbs at breakfast lowers 24-hour insulin & DHEA-S.",
@@ -1359,6 +1367,7 @@
       },
       {
         time: { en: "11:00 AM<br/><small>Mid-Morning</small>", mr: "सकाळी ११:००<br/><small>मधली वेळ</small>", hi: "सुबह ११:००<br/><small>मिड-मॉर्निंग</small>" }[currentLang],
+        plainTime: { en: "11:00 AM (Mid-Morning)", mr: "सकाळी ११:०० (मधली वेळ)", hi: "सुबह ११:०० (मिड-मॉर्निंग)" }[currentLang],
         food: {
           en: `1 whole low-GI fruit (guava, apple, pomegranate, or berries) + ${noDairy ? "1 glass tender coconut water or jeera-ginger water" : "1 glass salted buttermilk (chaas) with roasted jeera"}`,
           mr: `१ अख्खे कमी GI फळ (पेरू, सफरचंद किंवा डाळिंब) + ${noDairy ? "१ ग्लास नारळपाणी किंवा जिरे-आले पाणी" : "१ ग्लास जिरे पूड घातलेले ताक"}`,
@@ -1372,6 +1381,7 @@
       },
       {
         time: { en: "1:30 PM<br/><small>Lunch</small>", mr: "दुपारी १:३०<br/><small>दुपारचे जेवण</small>", hi: "दोपहर १:३०<br/><small>दोपहर का भोजन</small>" }[currentLang],
+        plainTime: { en: "1:30 PM (Lunch)", mr: "दुपारी १:३० (दुपारचे जेवण)", hi: "दोपहर १:३० (दोपहर का भोजन)" }[currentLang],
         food: lunchFood,
         rationale: {
           en: "Fiber-first sequencing blunts glucose spikes; soy isoflavones/legumes improve Free Androgen Index.",
@@ -1381,6 +1391,7 @@
       },
       {
         time: { en: "4:30 PM<br/><small>Evening</small>", mr: "सायंकाळी ४:३०<br/><small>संध्याकाळचा खाऊ</small>", hi: "शाम ४:३०<br/><small>शाम का नाश्ता</small>" }[currentLang],
+        plainTime: { en: "4:30 PM (Evening Snack)", mr: "सायंकाळी ४:३० (संध्याकाळचा खाऊ)", hi: "शाम ४:३० (शाम का नाश्ता)" }[currentLang],
         food: {
           en: "1 bowl boiled black chana / sprouts chaat with tomato & coriander + 1 tbsp roasted sesame (til) & sunflower seeds (or roasted makhana)",
           mr: "१ वाटी उकडलेले काळे हरभरे/कडधान्य चाट + १ चमचा भाजलेले पांढरे तीळ व सूर्यफुलाच्या बिया (किंवा भाजलेले मखाणे)",
@@ -1394,6 +1405,7 @@
       },
       {
         time: { en: "8:00 PM<br/><small>Dinner</small>", mr: "रात्री ८:००<br/><small>रात्रीचे जेवण</small>", hi: "रात ८:००<br/><small>रात का भोजन</small>" }[currentLang],
+        plainTime: { en: "8:00 PM (Dinner)", mr: "रात्री ८:०० (रात्रीचे जेवण)", hi: "रात ८:०० (रात का भोजन)" }[currentLang],
         food: dietType === "veg"
           ? {
               en: `1 bowl vegetable soup FIRST → Moong dal-palak khichdi or 1 ${flagGluten || isPcos ? "Bajra/Jowar bhakri" : "multigrain roti"} + rajma/soya bhurji (finish 2.5 hrs before sleep)`,
@@ -1413,6 +1425,7 @@
       },
       {
         time: { en: "9:30 PM<br/><small>Bedtime</small>", mr: "रात्री ९:३०<br/><small>झोपण्यापूर्वी</small>", hi: "रात ९:३०<br/><small>सोने से पहले</small>" }[currentLang],
+        plainTime: { en: "9:30 PM (Bedtime)", mr: "रात्री ९:३० (झोपण्यापूर्वी)", hi: "रात ९:३० (सोने से पहले)" }[currentLang],
         food: bedtimeFood,
         rationale: {
           en: "Curcumin + piperine lowers inflammatory cytokines (TNF-α/IL-6) while nutmeg/magnesium deepens sleep.",
@@ -1421,6 +1434,23 @@
         }[currentLang]
       }
     ];
+
+    // Build Complete Formatted WhatsApp Message (All 7 Meals + Rules)
+    const waMealLines = meals.map(m => `• *${m.plainTime}:* ${stripHtml(m.food)}`).join("\n");
+    const waAlerts = alerts.length > 0 ? `\n*⚠️ Special Clinical Focus:*\n${alerts.map(a => "• " + stripHtml(a)).join("\n")}\n` : "";
+    const waRules = isPcos
+      ? {
+          en: "*✅ Golden Daily Rules:*\n1. Eat Salad FIRST → Protein SECOND → Bhakri/Roti LAST.\n2. Walk 15 mins after lunch & dinner.\n3. Avoid sugar, maida, fruit juices & late-night carbs.",
+          mr: "*✅ दररोजचे महत्त्वाचे नियम:*\n१. प्रथम कोशिंबीर → नंतर डाळ/प्रथिने → शेवटी भाकरी/पोळी खा.\n२. जेवणानंतर १५ मिनिटे शतपावली करा.\n३. साखर, मैदा, फळांचे रस व रात्री उशिरा जेवण टाळा.",
+          hi: "*✅ दैनिक महत्वपूर्ण नियम:*\n१. पहले सलाद → फिर दाल/प्रोटीन → अंत में रोटी खाएं।\n२. भोजन के बाद १५ मिनट टहलें।\n३. चीनी, मैदा, जूस और देर रात भोजन से बचें।"
+        }[currentLang]
+      : {
+          en: "*✅ Golden Daily Rules:*\n1. Eat Salad FIRST → Protein SECOND → Roti/Rice LAST.\n2. Squeeze lemon on dal/sabzi; keep tea/coffee 2 hrs away from meals.\n3. Walk 15 mins after lunch & dinner.",
+          mr: "*✅ दररोजचे महत्त्वाचे नियम:*\n१. प्रथम कोशिंबीर → नंतर डाळ/प्रथिने → शेवटी पोळी/भात खा.\n२. जेवणात लिंबू घ्या; चहा-कॉफी २ तास दूर ठेवा.\n३. जेवणानंतर १५ मिनिटे शतपावली करा.",
+          hi: "*✅ दैनिक महत्वपूर्ण नियम:*\n१. पहले सलाद → फिर दाल/प्रोटीन → अंत में रोटी/चावल खाएं।\n२. भोजन में नींबू लें; चाय-कॉफ़ी २ घंटे दूर रखें।\n३. भोजन के बाद १५ मिनट टहलें।"
+        }[currentLang];
+
+    latestWhatsAppText = `*🏥 ${clinicName}*\n*${bio.title}*\n👤 *${T.patientLbl}:* ${patientName} (${isPcos ? bio.pill : `Week ${week} ${exactGestationDetail}`})\n🎯 *Targets:* ${targetKcal} kcal/day | ${targetProtein}g Protein/day\n\n*📋 Clinical Focus:* ${bio.focus}\n${waAlerts}\n*🍽️ Personalized Daily Diet Schedule:*\n${waMealLines}\n\n${waRules}\n\n_${T.footer}_`;
 
     const rowsHtml = meals.map(m => `
       <tr>
@@ -1513,16 +1543,8 @@
   }
 
   function copyWhatsAppSummary() {
-    const isPcos = currentCondition === "pcos";
-    const clinic = document.getElementById("clinicName").value;
-    const patient = document.getElementById("patientName").value;
-    const pcosPheno = document.getElementById("pcosPhenotype").value;
-    const week = parseInt(document.getElementById("gestWeek").value, 10);
-    const bio = isPcos ? getPcosBiochemistry(pcosPheno, currentLang) : getWeekBiochemistry(week, currentLang);
-
-    const msg = `*${clinic}*\n*${bio.title}*\nPatient: ${patient}\n\n*Clinical Focus:* ${bio.focus}\n*Key Nutrients:* ${bio.nutrients}`;
-    navigator.clipboard.writeText(msg).then(() => {
-      alert("WhatsApp diet summary copied in " + currentLang.toUpperCase() + "!");
+    navigator.clipboard.writeText(latestWhatsAppText).then(() => {
+      alert("Complete 7-meal WhatsApp diet plan copied in " + currentLang.toUpperCase() + "! Ready to paste and send.");
     });
   }
 
