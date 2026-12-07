@@ -28,7 +28,6 @@
       line-height: 1.55;
     }
 
-    /* Intake Consultation Panel */
     .intake-panel {
       max-width: 1140px;
       margin: 20px auto;
@@ -108,6 +107,12 @@
       font-size: 0.92rem;
       background: #fff;
     }
+    .lmp-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--success);
+      margin-top: 2px;
+    }
 
     .flags-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .flag-chip {
@@ -136,7 +141,6 @@
     .btn-print { background: #047857; color: #fff; }
     .btn-wa { background: #15803d; color: #fff; }
 
-    /* Printable Diet Chart Sheet */
     .chart-sheet {
       max-width: 1140px;
       margin: 20px auto 50px;
@@ -331,27 +335,28 @@
       <div class="form-grid">
         <div class="field-group">
           <label>Clinic / Nutritionist Header</label>
-          <input type="text" id="clinicName" value="Maternal Wellness & Nutrition Clinic" />
+          <input type="text" id="clinicName" value="Maternal Wellness & Nutrition Clinic" oninput="generateProtocol()" />
         </div>
         <div class="field-group">
           <label>Patient Name &amp; Age</label>
-          <input type="text" id="patientName" value="Mrs. Sneha Patil, 28 yrs" />
+          <input type="text" id="patientName" value="Mrs. Sneha Patil, 28 yrs" oninput="generateProtocol()" />
         </div>
         <div class="field-group">
-          <label>LMP Date (Auto-Calculates Week)</label>
+          <label>LMP Date (Last Menstrual Period)</label>
           <input type="date" id="lmpDate" />
+          <div class="lmp-status" id="lmpInfo">Enter LMP or choose Gestational Week →</div>
         </div>
         <div class="field-group">
           <label>Gestational Week (1–40)</label>
-          <select id="gestWeek" onchange="generateProtocol()"></select>
+          <select id="gestWeek" onchange="onManualWeekChange()"></select>
         </div>
         <div class="field-group">
           <label>Pre-Pregnancy Weight (kg)</label>
-          <input type="number" id="weightKg" value="56" min="35" max="130" onchange="generateProtocol()" />
+          <input type="number" id="weightKg" value="56" min="35" max="130" oninput="generateProtocol()" />
         </div>
         <div class="field-group">
           <label>Height (cm)</label>
-          <input type="number" id="heightCm" value="158" min="130" max="195" onchange="generateProtocol()" />
+          <input type="number" id="heightCm" value="158" min="130" max="195" oninput="generateProtocol()" />
         </div>
         <div class="field-group">
           <label>Pregnancy Type</label>
@@ -428,25 +433,79 @@
 
 <script>
   let currentLang = "en";
+  let calculatedEddText = "";
+  let exactGestationDetail = "";
+
+  // Set valid min/max bounds on LMP date input (max = today, min = 294 days ago)
+  const lmpInput = document.getElementById("lmpDate");
+  const todayObj = new Date();
+  const maxDateStr = todayObj.toISOString().split("T")[0];
+  const minObj = new Date(todayObj.getTime() - (294 * 24 * 60 * 60 * 1000));
+  lmpInput.max = maxDateStr;
+  lmpInput.min = minObj.toISOString().split("T")[0];
 
   const weekSelect = document.getElementById("gestWeek");
   for (let w = 1; w <= 40; w++) {
     const opt = document.createElement("option");
     opt.value = w;
     opt.textContent = `Week ${w} (Trimester ${w <= 13 ? 1 : w <= 27 ? 2 : 3})`;
-    if (w === 24) opt.selected = true;
+    if (w === 12) opt.selected = true;
     weekSelect.appendChild(opt);
   }
 
-  document.getElementById("lmpDate").addEventListener("change", function () {
-    if (!this.value) return;
-    const lmp = new Date(this.value);
-    const today = new Date();
-    const diffDays = Math.floor((today - lmp) / (1000 * 60 * 60 * 24));
-    const calcWeek = Math.min(40, Math.max(1, Math.floor(diffDays / 7)));
-    weekSelect.value = calcWeek;
+  // Strict local-timezone LMP -> Gestational Week + EDD calculation
+  lmpInput.addEventListener("change", function () {
+    const infoEl = document.getElementById("lmpInfo");
+    if (!this.value) {
+      calculatedEddText = "";
+      exactGestationDetail = "";
+      infoEl.textContent = "Enter LMP or choose Gestational Week →";
+      generateProtocol();
+      return;
+    }
+    const parts = this.value.split("-").map(Number);
+    const lmp = new Date(parts[0], parts[1] - 1, parts[2]);
+    const now = new Date();
+    const todayClean = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    const diffDays = Math.floor((todayClean - lmp) / (1000 * 60 * 60 * 24));
+    if (diffDays < 0) {
+      infoEl.style.color = "#b91c1c";
+      infoEl.textContent = "LMP cannot be a future date.";
+      return;
+    }
+    if (diffDays > 294) {
+      infoEl.style.color = "#b91c1c";
+      infoEl.textContent = "LMP is >42 weeks ago. Please verify year.";
+      return;
+    }
+
+    const completedWeeks = Math.floor(diffDays / 7);
+    const remDays = diffDays % 7;
+    const currentWeek = Math.min(40, Math.max(1, completedWeeks + 1));
+
+    // Naegele's Rule: EDD = LMP + 280 days
+    const eddDate = new Date(lmp.getTime() + (280 * 24 * 60 * 60 * 1000));
+    const eddFormatted = eddDate.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+    weekSelect.value = currentWeek;
+    calculatedEddText = `EDD: ${eddFormatted}`;
+    exactGestationDetail = `(${completedWeeks}w + ${remDays}d)`;
+
+    infoEl.style.color = "#047857";
+    infoEl.textContent = `Running Week ${currentWeek} (${completedWeeks}w ${remDays}d) • EDD: ${eddFormatted}`;
     generateProtocol();
   });
+
+  function onManualWeekChange() {
+    // Clear LMP when user manually picks a week so they never contradict each other
+    lmpInput.value = "";
+    calculatedEddText = "";
+    exactGestationDetail = "";
+    document.getElementById("lmpInfo").style.color = "#475569";
+    document.getElementById("lmpInfo").textContent = "Manual week selected (LMP cleared)";
+    generateProtocol();
+  }
 
   function setLang(lang) {
     currentLang = lang;
@@ -646,7 +705,6 @@
     const heightM = heightCm / 100;
     const bmi = (weight / (heightM * heightM)).toFixed(1);
 
-    // Asian BMI Cutoffs (ICMR-NIN / WHO Asia-Pacific)
     let bmiCategory = "Normal Asian BMI";
     let bmiCode = "normal";
     if (bmi < 18.5) {
@@ -674,7 +732,6 @@
 
     const bio = getWeekBiochemistry(week, currentLang);
 
-    // Dynamic Calorie & Protein Calculation based on Weight, Activity, Asian BMI & Twins
     const actMult = activityLevel === "sedentary" ? 28 : activityLevel === "active" ? 33 : 30;
     const bmiAdj = bmiCode === "under" ? 200 : bmiCode === "over" ? -150 : 0;
     const twinKcal = fetusCount === "twins" ? 300 : 0;
@@ -689,7 +746,6 @@
       hi: `${flagGluten ? "मिलेट्स (ज्वार/रागी)" : "अनाज"} ${bmiCode === "over" ? "२४०g" : "२७५g"} | दालें ${bmiCode === "under" ? "९०g" : "६५g"} | तेल/घी ${bmiCode === "over" ? "२०g" : "३०g"}`
     }[currentLang];
 
-    // Individualized Clinical Synthesis Alerts
     let alerts = [];
     if (fetusCount === "twins") {
       alerts.push({
@@ -755,7 +811,6 @@
       }[currentLang]);
     }
 
-    // Dynamic Morning Nuts/Seeds based on Nut Allergy
     const morningNutFood = flagNutAllergy
       ? {
           en: "1 glass lukewarm water + 1 tbsp soaked pumpkin & sunflower seeds + 2 soaked black raisins. <em>(Avoid tea/coffee on empty stomach)</em>",
@@ -768,7 +823,6 @@
           hi: "१ गिलास गुनगुना पानी + ५ भीगे बादाम (छिलका उतारकर) + ४ भीगे अखरोट + २ भीगी काली किशमिश। <em>(खाली पेट चाय/कॉफ़ी न लें)</em>"
         }[currentLang];
 
-    // Regional + Dietary + Intolerance-Aware Breakfast
     let breakfastFood = "";
     if (dietType === "veg") {
       if (regionStyle === "west") {
@@ -804,7 +858,6 @@
       }[currentLang];
     }
 
-    // Regional + Intolerance-Aware Lunch
     const grainChoice = flagGluten
       ? { en: "2 Jowar/Bajra/Ragi bhakris", mr: "२ ज्वारी/बाजरी/नाचणीच्या भाकऱ्या", hi: "२ ज्वार/बाजरा/रागी की रोटी" }[currentLang]
       : { en: "2 Jowar/Whole-wheat rotis", mr: "२ ज्वारी/गव्हाच्या पोळ्या", hi: "२ ज्वार/गेहूँ की रोटी" }[currentLang];
@@ -823,7 +876,6 @@
       hi: `पहले १ कटोरी सलाद → ${proteinLunch} → ${grainChoice} + ऊपर से नींबू निचोड़ें`
     }[currentLang];
 
-    // Bedtime Drink (Lactose-Aware)
     const bedtimeFood = flagLactose
       ? {
           en: "1 cup warm unsweetened almond/soy milk with a pinch of turmeric & nutmeg (or 1 tsp soaked sabja/chia in warm water)",
@@ -936,7 +988,8 @@
         </div>
         <div class="patient-meta">
           <div><strong>${t.patientLbl}:</strong> ${patientName}</div>
-          <div><strong>${t.weekLbl}:</strong> ${t.weekPrefix} ${week} (${t.trimesters[triIdx]}) ${fetusCount === "twins" ? "• Twins" : ""}</div>
+          <div><strong>${t.weekLbl}:</strong> ${t.weekPrefix} ${week} ${exactGestationDetail} (${t.trimesters[triIdx]}) ${fetusCount === "twins" ? "• Twins" : ""}</div>
+          ${calculatedEddText ? `<div><strong>${calculatedEddText}</strong></div>` : ""}
           <div><strong>${t.bmiLbl}:</strong> ${bmi} kg/m² (${bmiCategory})</div>
           <div><strong>${t.dietLbl}:</strong> ${t.diets[dietType]}</div>
         </div>
@@ -1014,7 +1067,7 @@
     const week = parseInt(document.getElementById("gestWeek").value, 10);
     const bio = getWeekBiochemistry(week, currentLang);
 
-    const msg = `*${clinic}*\n*${t.weekPrefix} ${week} — ${t.subtitle}*\n${t.patientLbl}: ${patient}\n\n*${t.bioFocusPrefix}:* ${bio.stage}\n${bio.focus}\n\n*${t.cards.micro}:* ${bio.nutrients}`;
+    const msg = `*${clinic}*\n*${t.weekPrefix} ${week} ${exactGestationDetail} — ${t.subtitle}*\n${t.patientLbl}: ${patient}\n${calculatedEddText ? calculatedEddText + "\n" : ""}\n*${t.bioFocusPrefix}:* ${bio.stage}\n${bio.focus}\n\n*${t.cards.micro}:* ${bio.nutrients}`;
     navigator.clipboard.writeText(msg).then(() => {
       alert("WhatsApp diet summary copied in " + currentLang.toUpperCase() + "!");
     });
