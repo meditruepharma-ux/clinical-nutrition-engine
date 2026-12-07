@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global PCOS / PMOS & Maternal Precision Nutrition Engine (EN / मराठी / हिंदी)</title>
+  <title>Women's Clinical Nutrition Suite: PCOS/PMOS, Pregnancy & Lactation (EN / मराठी / हिंदी)</title>
   <style>
     :root {
       --primary: #0f4c5c;
       --primary-light: #e6f2f5;
       --pcos: #4c1d95;
       --pcos-light: #ede9fe;
+      --lact: #065f46;
+      --lact-light: #d1fae5;
       --accent: #b45309;
       --accent-bg: #fef3c7;
       --danger: #b91c1c;
@@ -40,39 +42,32 @@
       border: 1px solid var(--border);
     }
 
+    /* 3-Mode Condition Switcher */
     .mode-bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
       margin-bottom: 18px;
       background: #f8fafc;
       padding: 8px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      flex-wrap: wrap;
     }
     .mode-btn {
-      flex: 1;
-      min-width: 210px;
-      padding: 11px 16px;
+      padding: 11px 14px;
       border: 2px solid transparent;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.91rem;
       cursor: pointer;
       background: #fff;
       color: var(--muted);
       transition: all 0.2s;
+      text-align: center;
     }
-    .mode-btn.active-pcos {
-      background: var(--pcos);
-      color: #fff;
-      border-color: var(--pcos);
-    }
-    .mode-btn.active-preg {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .mode-btn.active-pcos { background: var(--pcos); color: #fff; }
+    .mode-btn.active-preg { background: var(--primary); color: #fff; }
+    .mode-btn.active-lact { background: var(--lact); color: #fff; }
 
     .app-header {
       display: flex;
@@ -87,6 +82,8 @@
     .app-header h1 { font-size: 1.28rem; color: var(--pcos); }
     .preg-mode .app-header { border-bottom-color: var(--primary-light); }
     .preg-mode .app-header h1 { color: var(--primary); }
+    .lact-mode .app-header { border-bottom-color: var(--lact-light); }
+    .lact-mode .app-header h1 { color: var(--lact); }
     .app-sub { font-size: 0.84rem; color: var(--muted); }
 
     .lang-switcher {
@@ -97,6 +94,8 @@
       border-radius: 8px;
     }
     .preg-mode .lang-switcher { background: var(--primary-light); }
+    .lact-mode .lang-switcher { background: var(--lact-light); }
+
     .lang-btn {
       border: none;
       background: transparent;
@@ -108,11 +107,10 @@
       color: var(--pcos);
     }
     .preg-mode .lang-btn { color: var(--primary); }
-    .lang-btn.active {
-      background: var(--pcos);
-      color: #ffffff;
-    }
+    .lact-mode .lang-btn { color: var(--lact); }
+    .lang-btn.active { background: var(--pcos); color: #ffffff; }
     .preg-mode .lang-btn.active { background: var(--primary); }
+    .lact-mode .lang-btn.active { background: var(--lact); }
 
     .intake-step {
       background: #f8fafc;
@@ -132,6 +130,7 @@
       margin-bottom: 10px;
     }
     .preg-mode .step-badge { background: var(--primary); }
+    .lact-mode .step-badge { background: var(--lact); }
 
     .form-grid {
       display: grid;
@@ -177,19 +176,32 @@
     }
     .flag-chip input { accent-color: var(--pcos); width: 15px; height: 15px; }
 
+    .action-bar {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+    }
     .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
     .btn {
-      padding: 11px 20px;
+      padding: 11px 18px;
       border: none;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .btn-primary { background: var(--pcos); color: #fff; }
     .preg-mode .btn-primary { background: var(--primary); }
-    .btn-print { background: #047857; color: #fff; }
-    .btn-wa { background: #15803d; color: #fff; }
+    .lact-mode .btn-primary { background: var(--lact); }
+    .btn-wa-direct { background: #16a34a; color: #fff; font-size: 0.95rem; }
+    .btn-wa-direct:hover { background: #15803d; }
+    .btn-print { background: #0f766e; color: #fff; }
+    .btn-copy { background: #e2e8f0; color: #1e293b; }
 
     .hidden { display: none !important; }
 
@@ -214,9 +226,13 @@
       gap: 16px;
     }
     .preg-sheet .clinic-banner { border-bottom-color: var(--primary); }
+    .lact-sheet .clinic-banner { border-bottom-color: var(--lact); }
+
     .clinic-info h2 { color: var(--pcos); font-size: 1.35rem; }
     .preg-sheet .clinic-info h2 { color: var(--primary); }
+    .lact-sheet .clinic-info h2 { color: var(--lact); }
     .clinic-info p { color: var(--muted); font-size: 0.86rem; }
+
     .patient-meta {
       text-align: right;
       font-size: 0.85rem;
@@ -226,6 +242,7 @@
       line-height: 1.45;
     }
     .preg-sheet .patient-meta { background: var(--primary-light); }
+    .lact-sheet .patient-meta { background: var(--lact-light); }
 
     .hero-box {
       background: linear-gradient(135deg, #3b0764 0%, #5b21b6 100%);
@@ -234,9 +251,9 @@
       border-radius: 10px;
       margin-bottom: 18px;
     }
-    .preg-sheet .hero-box {
-      background: linear-gradient(135deg, #0f4c5c 0%, #16697a 100%);
-    }
+    .preg-sheet .hero-box { background: linear-gradient(135deg, #0f4c5c 0%, #16697a 100%); }
+    .lact-sheet .hero-box { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); }
+
     .hero-top {
       display: flex;
       justify-content: space-between;
@@ -268,10 +285,6 @@
       padding: 10px 12px;
       font-size: 0.81rem;
     }
-    .preg-sheet .pillar-card {
-      background: #f0f9ff;
-      border-color: #bae6fd;
-    }
     .pillar-card strong {
       display: block;
       color: var(--pcos);
@@ -279,7 +292,6 @@
       text-transform: uppercase;
       margin-bottom: 3px;
     }
-    .preg-sheet .pillar-card strong { color: var(--primary); }
 
     .macro-bar {
       display: grid;
@@ -296,6 +308,7 @@
     .macro-card .m-label { font-size: 0.73rem; color: var(--muted); font-weight: 700; }
     .macro-card .m-val { font-size: 0.98rem; font-weight: 700; color: var(--pcos); margin-top: 2px; }
     .preg-sheet .macro-card .m-val { color: var(--primary); }
+    .lact-sheet .macro-card .m-val { color: var(--lact); }
     .macro-card .m-sub { font-size: 0.77rem; color: var(--text); }
 
     .alert-box {
@@ -316,6 +329,7 @@
       padding-bottom: 4px;
     }
     .preg-sheet .section-heading { color: var(--primary); }
+    .lact-sheet .section-heading { color: var(--lact); }
 
     table.diet-table {
       width: 100%;
@@ -331,10 +345,9 @@
       font-weight: 700;
       border: 1px solid var(--border);
     }
-    .preg-sheet table.diet-table th {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
+    .preg-sheet table.diet-table th { background: var(--primary-light); color: var(--primary); }
+    .lact-sheet table.diet-table th { background: var(--lact-light); color: var(--lact); }
+
     table.diet-table td {
       padding: 9px 11px;
       border: 1px solid var(--border);
@@ -342,6 +355,7 @@
     }
     .time-col { width: 15%; font-weight: 700; color: var(--pcos); }
     .preg-sheet .time-col { color: var(--primary); }
+    .lact-sheet .time-col { color: var(--lact); }
     .meal-col { width: 47%; }
     .science-col { width: 38%; color: #334155; font-size: 0.84rem; }
 
@@ -373,23 +387,36 @@
       font-size: 0.84rem;
     }
     .preg-sheet .smart-tracker { border-color: var(--primary); }
+    .lact-sheet .smart-tracker { border-color: var(--lact); }
 
-    .footer-note {
+    .footer-qr-row {
       margin-top: 18px;
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: var(--muted);
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 14px;
       flex-wrap: wrap;
+    }
+    .footer-text { font-size: 0.78rem; color: var(--muted); max-width: 78%; }
+    .qr-box {
+      display: flex;
+      align-items: center;
       gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
     }
 
     @media (max-width: 768px) {
       .macro-bar, .pillars-grid, .two-col-rules { grid-template-columns: 1fr; }
       .clinic-banner { flex-direction: column; }
       .patient-meta { text-align: left; width: 100%; }
+      .footer-text { max-width: 100%; }
     }
 
     @media print {
@@ -410,9 +437,11 @@
 
   <!-- NUTRITIONIST INTAKE CONSULTATION PANEL -->
   <div class="intake-panel no-print" id="intakeContainer">
+    <!-- 3-CONDITION SWITCHER -->
     <div class="mode-bar">
-      <button class="mode-btn active-pcos" id="modePcosBtn" onclick="setCondition('pcos')">PCOS / PMOS Precision Nutrition Protocol</button>
-      <button class="mode-btn" id="modePregBtn" onclick="setCondition('pregnancy')">Pregnancy Week-by-Week Nutrition (Weeks 1–40)</button>
+      <button class="mode-btn active-pcos" id="modePcosBtn" onclick="setCondition('pcos')">1. PCOS / PMOS Nutrition</button>
+      <button class="mode-btn" id="modePregBtn" onclick="setCondition('pregnancy')">2. Pregnancy (Weeks 1–40)</button>
+      <button class="mode-btn" id="modeLactBtn" onclick="setCondition('lactation')">3. Post-Partum &amp; Lactation</button>
     </div>
 
     <div class="app-header">
@@ -429,7 +458,7 @@
 
     <!-- STEP 1 -->
     <div class="intake-step">
-      <span class="step-badge" id="uiStep1">Step 1: Patient Anthropometry &amp; PCOS / PMOS Phenotype</span>
+      <span class="step-badge" id="uiStep1">Step 1: Patient Anthropometry &amp; Clinical Phenotype</span>
       <div class="form-grid">
         <div class="field-group">
           <label id="lblClinic">Clinic / Doctor Header</label>
@@ -440,6 +469,7 @@
           <input type="text" id="patientName" value="Ms. Priya Kulkarni, 26 yrs" oninput="generateProtocol()" />
         </div>
 
+        <!-- PCOS SELECTOR -->
         <div class="field-group" id="pcosTypeGroup">
           <label id="lblPcosType">Primary PCOS / PMOS Clinical Phenotype</label>
           <select id="pcosPhenotype" onchange="generateProtocol()">
@@ -450,6 +480,7 @@
           </select>
         </div>
 
+        <!-- PREGNANCY LMP & OPTIONAL WEEK -->
         <div class="field-group hidden" id="pregLmpGroup">
           <label id="lblLmp">LMP Date (Last Menstrual Period)</label>
           <input type="date" id="lmpDate" />
@@ -461,8 +492,18 @@
           <select id="gestWeek" onchange="onManualWeekChange()"></select>
         </div>
 
+        <!-- LACTATION STAGE SELECTOR -->
+        <div class="field-group hidden" id="lactStageGroup">
+          <label id="lblLactStage">Post-Partum &amp; Lactation Stage</label>
+          <select id="lactStage" onchange="generateProtocol()">
+            <option value="early" id="optLactEarly">1. Early Recovery (Weeks 1–6: C-Section/Normal Healing + Colostrum/Milk Start)</option>
+            <option value="exclusive" id="optLactExcl">2. Exclusive Breastfeeding (Months 2–6: +600 kcal &amp; +19g Protein ICMR-NIN)</option>
+            <option value="complementary" id="optLactComp">3. Extended Lactation (Months 6–12: +520 kcal &amp; +13g Protein ICMR-NIN)</option>
+          </select>
+        </div>
+
         <div class="field-group">
-          <label id="lblWeight">Current / Pre-Pregnancy Weight (kg)</label>
+          <label id="lblWeight">Weight (kg)</label>
           <input type="number" id="weightKg" value="64" min="35" max="140" oninput="generateProtocol()" />
         </div>
         <div class="field-group">
@@ -487,7 +528,7 @@
         <div class="field-group">
           <label id="lblActivity">Daily Physical Activity</label>
           <select id="activityLevel" onchange="generateProtocol()">
-            <option value="sedentary" id="optSed">Sedentary / Desk Job</option>
+            <option value="sedentary" id="optSed">Sedentary / Desk Job / Post-Op Rest</option>
             <option value="moderate" id="optMod" selected>Moderate (Household + 25–30 min Walk)</option>
             <option value="active" id="optAct">Active (Regular Exercise / On Feet)</option>
           </select>
@@ -512,7 +553,7 @@
           <label id="lblSleep">Sleep &amp; Cortisol / Stress Profile</label>
           <select id="sleepProfile" onchange="generateProtocol()">
             <option value="good" id="optSleepGood">Restful Sleep (7–8 hrs)</option>
-            <option value="disturbed" id="optSleepBad">Disturbed Sleep / Late Nights / High Stress</option>
+            <option value="disturbed" id="optSleepBad">Disturbed Sleep / Night Feeds / High Stress</option>
           </select>
         </div>
       </div>
@@ -533,10 +574,25 @@
       </div>
     </div>
 
-    <div class="btn-row">
-      <button class="btn btn-primary" id="btnGen" onclick="scrollToChart()">Generate &amp; View Diet Chart ↓</button>
-      <button class="btn btn-print" id="btnPrint" onclick="window.print()">Print / Save Patient PDF</button>
-      <button class="btn btn-wa" id="btnWa" onclick="copyWhatsAppSummary()">Copy Complete WhatsApp Diet Plan</button>
+    <!-- STEP 4: DIRECT WHATSAPP & FOLLOW-UP DELIVERY -->
+    <div class="action-bar">
+      <div class="form-grid">
+        <div class="field-group">
+          <label id="lblPhone">Patient WhatsApp Mobile (10-Digit — Optional)</label>
+          <input type="tel" id="patientPhone" placeholder="e.g., 98220XXXXX (leave blank to pick contact)" maxlength="15" />
+        </div>
+        <div class="field-group">
+          <label id="lblFollowup">Next Clinic Follow-Up Date (Optional)</label>
+          <input type="date" id="followupDate" onchange="generateProtocol()" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnGen" onclick="scrollToChart()">Generate &amp; View Diet Chart ↓</button>
+        <button class="btn btn-wa-direct" id="btnWaDirect" onclick="shareToWhatsApp()">📲 Send Directly on WhatsApp</button>
+        <button class="btn btn-print" id="btnPrint" onclick="window.print()">🖨️ Print / Save PDF</button>
+        <button class="btn btn-copy" id="btnWa" onclick="copyWhatsAppSummary()">📋 Copy Text</button>
+      </div>
     </div>
   </div>
 
@@ -544,7 +600,7 @@
   <div class="chart-sheet" id="outputSheet"></div>
 
 <script>
-  let currentCondition = "pcos";
+  let currentCondition = "pcos"; // "pcos" | "pregnancy" | "lactation"
   let currentLang = "en";
   let calculatedEddText = "";
   let exactGestationDetail = "";
@@ -579,26 +635,34 @@
     const sheet = document.getElementById("outputSheet");
     const pcosBtn = document.getElementById("modePcosBtn");
     const pregBtn = document.getElementById("modePregBtn");
+    const lactBtn = document.getElementById("modeLactBtn");
+
+    container.classList.remove("preg-mode", "lact-mode");
+    sheet.classList.remove("preg-sheet", "lact-sheet");
+    pcosBtn.className = "mode-btn";
+    pregBtn.className = "mode-btn";
+    lactBtn.className = "mode-btn";
+
+    document.getElementById("pcosTypeGroup").classList.add("hidden");
+    document.getElementById("pregLmpGroup").classList.add("hidden");
+    document.getElementById("pregWeekGroup").classList.add("hidden");
+    document.getElementById("pregFetusGroup").classList.add("hidden");
+    document.getElementById("lactStageGroup").classList.add("hidden");
 
     if (cond === "pcos") {
-      container.classList.remove("preg-mode");
-      sheet.classList.remove("preg-sheet");
       pcosBtn.className = "mode-btn active-pcos";
-      pregBtn.className = "mode-btn";
-
       document.getElementById("pcosTypeGroup").classList.remove("hidden");
-      document.getElementById("pregLmpGroup").classList.add("hidden");
-      document.getElementById("pregWeekGroup").classList.add("hidden");
-      document.getElementById("pregFetusGroup").classList.add("hidden");
-    } else {
+    } else if (cond === "pregnancy") {
       container.classList.add("preg-mode");
       sheet.classList.add("preg-sheet");
-      pcosBtn.className = "mode-btn";
       pregBtn.className = "mode-btn active-preg";
-
-      document.getElementById("pcosTypeGroup").classList.add("hidden");
       document.getElementById("pregLmpGroup").classList.remove("hidden");
       document.getElementById("pregFetusGroup").classList.remove("hidden");
+    } else {
+      container.classList.add("lact-mode");
+      sheet.classList.add("lact-sheet");
+      lactBtn.className = "mode-btn active-lact";
+      document.getElementById("lactStageGroup").classList.remove("hidden");
     }
     translateFormUI(currentLang);
     generateProtocol();
@@ -656,11 +720,12 @@
 
   function translateFormUI(lang) {
     const isPcos = currentCondition === "pcos";
+    const isPreg = currentCondition === "pregnancy";
     const UI = {
       en: {
-        title: isPcos ? "Global PCOS / PMOS Clinical Nutritionist Consultation" : "Clinical Maternal Nutritionist Consultation (Pregnancy)",
-        sub: isPcos ? "Monash/ESHRE 2026 PMOS • Johns Hopkins Chrono-Nutrition • Integrative Gut-Ovary • FOGSI/ICMR-NIN" : "Global Perinatal Biochemistry (FIGO / WHO) + Indian ICMR-NIN Food Science",
-        step1: isPcos ? "Step 1: Patient Anthropometry & PCOS / PMOS Phenotype" : "Step 1: Maternal Anthropometry & Gestational Stage",
+        title: isPcos ? "Global PCOS / PMOS Clinical Nutritionist Consultation" : isPreg ? "Clinical Maternal Nutritionist Consultation (Pregnancy)" : "Post-Partum & Lactation Clinical Nutrition Plan",
+        sub: isPcos ? "Monash/ESHRE 2026 PMOS • Johns Hopkins Chrono-Nutrition • Integrative Gut-Ovary • FOGSI/ICMR-NIN" : isPreg ? "Global Perinatal Biochemistry (FIGO / WHO) + Indian ICMR-NIN Food Science" : "ICMR-NIN Lactation RDA (+600 kcal / +19g Protein) + Indian Galactagogue Science",
+        step1: "Step 1: Patient Anthropometry & Clinical Stage",
         step2: "Step 2: Lifestyle, Activity & Regional Indian Kitchen",
         step3: "Step 3: Food Intolerances, Digestion & Clinical Modifiers",
         clinic: "Clinic / Doctor Header",
@@ -673,13 +738,17 @@
         lmp: "LMP Date (Last Menstrual Period)",
         toggleWeek: "Don't know LMP? Select week from USG",
         week: "Gestational Week (USG / Manual)",
-        weight: isPcos ? "Current Weight (kg)" : "Pre-Pregnancy Weight (kg)",
+        lactStage: "Post-Partum & Lactation Stage",
+        optLactEarly: "1. Early Recovery (Weeks 1–6: C-Section/Normal Healing + Milk Start)",
+        optLactExcl: "2. Exclusive Breastfeeding (Months 2–6: +600 kcal & +19g Protein)",
+        optLactComp: "3. Extended Lactation (Months 6–12: +520 kcal & +13g Protein)",
+        weight: "Weight (kg)",
         height: "Height (cm)",
         fetus: "Pregnancy Type",
         optSingle: "Singleton (Single Baby)",
         optTwins: "Twins / Multiple Gestation (+300 kcal)",
         activity: "Daily Physical Activity",
-        optSed: "Sedentary / Desk Job",
+        optSed: "Sedentary / Desk Job / Post-Op Rest",
         optMod: "Moderate (Household + 25–30 min Walk)",
         optAct: "Active (Regular Exercise / On Feet)",
         diet: "Dietary Pattern",
@@ -692,7 +761,7 @@
         optSouth: "South Indian (Idli/Dosa, Sambar, Ragi, Rasam)",
         sleep: "Sleep & Cortisol / Stress Profile",
         optSleepGood: "Restful Sleep (7–8 hrs)",
-        optSleepBad: "Disturbed Sleep / Late Nights / High Stress",
+        optSleepBad: "Disturbed Sleep / Night Feeds / High Stress",
         chkLactose: "Dairy / Lactose Sensitivity (Acne / Bloating)",
         chkGluten: "Wheat / Gluten Sensitivity (Millet-Only)",
         chkNut: "Nut Allergy (Seed-Based)",
@@ -701,14 +770,17 @@
         chkNausea: "Acidity / Reflux / Morning Nausea",
         chkPIH: "Elevated BP / Water Retention",
         chkConst: "Constipation / Sluggish Gut",
+        lblPhone: "Patient WhatsApp Mobile (10-Digit — Optional)",
+        lblFollowup: "Next Clinic Follow-Up Date (Optional)",
         btnGen: "Generate & View Diet Chart ↓",
-        btnPrint: "Print / Save Patient PDF",
-        btnWa: "Copy Complete WhatsApp Diet Plan"
+        btnWaDirect: "📲 Send Directly on WhatsApp",
+        btnPrint: "🖨️ Print / Save PDF",
+        btnWa: "📋 Copy Text"
       },
       mr: {
-        title: isPcos ? "जागतिक PCOS / PMOS शास्त्रशुद्ध आहार सल्ला केंद्र" : "गर्भवती माता शास्त्रशुद्ध आहार सल्ला केंद्र",
-        sub: isPcos ? "Monash/ESHRE आंतरराष्ट्रीय मार्गदर्शक तत्त्वे • क्रोनो-न्यूट्रिशन • FOGSI / ICMR-NIN विज्ञान" : "जागतिक वैद्यकीय पोषणशास्त्र (FIGO / WHO) + भारतीय ICMR-NIN आहार विज्ञान",
-        step1: isPcos ? "टप्पा १: रुग्णाची माहिती आणि PCOS / PMOS प्रकार" : "टप्पा १: मातेची शारीरिक माहिती आणि गर्भधारणेचा आठवडा",
+        title: isPcos ? "जागतिक PCOS / PMOS शास्त्रशुद्ध आहार सल्ला केंद्र" : isPreg ? "गर्भवती माता शास्त्रशुद्ध आहार सल्ला केंद्र" : "प्रसूतीनंतर व स्तनपान आहार योजना (ICMR-NIN)",
+        sub: isPcos ? "Monash/ESHRE आंतरराष्ट्रीय मार्गदर्शक तत्त्वे • क्रोनो-न्यूट्रिशन • FOGSI / ICMR-NIN विज्ञान" : isPreg ? "जागतिक वैद्यकीय पोषणशास्त्र (FIGO / WHO) + भारतीय ICMR-NIN आहार विज्ञान" : "स्तनदा मातेसाठी पोषण व दुग्धवाढ शास्त्रशुद्ध आहार",
+        step1: "टप्पा १: रुग्णाची माहिती आणि वैद्यकीय टप्पा",
         step2: "टप्पा २: जीवनशैली, हालचाल आणि प्रादेशिक भारतीय स्वयंपाक पद्धत",
         step3: "टप्पा ३: अन्न पचन, ॲलर्जी आणि वैद्यकीय लक्षणे",
         clinic: "क्लिनिक / डॉक्टरांचे नाव",
@@ -721,13 +793,17 @@
         lmp: "शेवटच्या पाळीची तारीख (LMP)",
         toggleWeek: "LMP माहित नाही? सोनोग्राफी नुसार आठवडा निवडा",
         week: "गर्भधारणेचा आठवडा (१–४०)",
+        lactStage: "प्रसूतीनंतरचा टप्पा निवडा",
+        optLactEarly: "१. सुरुवातीचा टप्पा (१–६ आठवडे: टाके भरणे व दुधाची सुरुवात)",
+        optLactExcl: "२. संपूर्ण स्तनपान (२–६ महिने: +६०० उष्मांक व +१९g प्रथिने)",
+        optLactComp: "३. पूरक आहार व स्तनपान (६–१२ महिने: +५२० उष्मांक व +१३g प्रथिने)",
         weight: "सध्याचे वजन (किलो)",
         height: "उंची (सेंटीमीटर)",
         fetus: "गर्भधारणा प्रकार",
         optSingle: "एक बाळ (Singleton)",
         optTwins: "जुळी बाळे (Twins | +३०० उष्मांक)",
         activity: "दैनंदिन शारीरिक हालचाल",
-        optSed: "बैठे काम (Sedentary)",
+        optSed: "बैठे काम / विश्रांती (Sedentary)",
         optMod: "मध्यम हालचाल (घरकाम + २५-३० मिनिटे चालणे)",
         optAct: "जास्त शारीरिक हालचाल / नियमित व्यायाम",
         diet: "आहार पद्धत",
@@ -749,14 +825,17 @@
         chkNausea: "ॲसिडिटी / जळजळ / मळमळ",
         chkPIH: "उच्च रक्तदाब (BP) / अंगावर सूज",
         chkConst: "बद्धकोष्ठता / पोट साफ न होणे",
+        lblPhone: "रुग्णाचा व्हॉट्सॲप नंबर (१० अंकी - ऐच्छिक)",
+        lblFollowup: "पुढील तपासणी तारीख (ऐच्छिक)",
         btnGen: "आहार तक्ता तयार करा आणि पहा ↓",
-        btnPrint: "प्रिंट करा / PDF सेव्ह करा",
-        btnWa: "संपूर्ण व्हॉट्सॲप आहार तक्ता कॉपी करा"
+        btnWaDirect: "📲 थेट व्हॉट्सॲपवर पाठवा",
+        btnPrint: "🖨️ प्रिंट / PDF सेव्ह करा",
+        btnWa: "📋 मजकूर कॉपी करा"
       },
       hi: {
-        title: isPcos ? "वैश्विक PCOS / PMOS नैदानिक पोषण परामर्श केंद्र" : "गर्भवती माँ नैदानिक पोषण परामर्श केंद्र",
-        sub: isPcos ? "Monash/ESHRE अंतर्राष्ट्रीय दिशानिर्देश • क्रोनो-न्यूट्रिशन • FOGSI / ICMR-NIN विज्ञान" : "वैश्विक प्रसव पोषण विज्ञान (FIGO / WHO) + भारतीय ICMR-NIN आहार विज्ञान",
-        step1: isPcos ? "चरण १: रोगी की जानकारी और PCOS / PMOS का प्रकार" : "चरण १: शारीरिक मापदंड और गर्भावस्था का सप्ताह",
+        title: isPcos ? "वैश्विक PCOS / PMOS नैदानिक पोषण परामर्श केंद्र" : isPreg ? "गर्भवती माँ नैदानिक पोषण परामर्श केंद्र" : "प्रसवोत्तर एवं स्तनपान पोषण योजना (ICMR-NIN)",
+        sub: isPcos ? "Monash/ESHRE अंतर्राष्ट्रीय दिशानिर्देश • क्रोनो-न्यूट्रिशन • FOGSI / ICMR-NIN विज्ञान" : isPreg ? "वैश्विक प्रसव पोषण विज्ञान (FIGO / WHO) + भारतीय ICMR-NIN आहार विज्ञान" : "स्तनपान कराने वाली माँ के लिए वैज्ञानिक पोषण एवं दूध वृद्धि आहार",
+        step1: "चरण १: रोगी की जानकारी और चिकित्सकीय चरण",
         step2: "चरण २: जीवनशैली, शारीरिक गतिविधि और क्षेत्रीय भारतीय रसोई",
         step3: "चरण ३: खाद्य असहिष्णुता, पाचन और चिकित्सकीय लक्षण",
         clinic: "क्लिनिक / डॉक्टर का नाम",
@@ -769,13 +848,17 @@
         lmp: "अंतिम मासिक धर्म तिथि (LMP)",
         toggleWeek: "LMP याद नहीं? सोनोग्राफी के अनुसार सप्ताह चुनें",
         week: "गर्भावस्था का सप्ताह (१–४०)",
+        lactStage: "प्रसवोत्तर एवं स्तनपान चरण चुनें",
+        optLactEarly: "१. प्रारंभिक रिकवरी (१–६ सप्ताह: सिज़ेरियन/सामान्य रिकवरी + दूध प्रारंभ)",
+        optLactExcl: "२. पूर्ण स्तनपान (२–६ महीने: +६०० कैलोरी व +१९g प्रोटीन)",
+        optLactComp: "३. पूरक आहार व स्तनपान (६–१२ महीने: +५२० कैलोरी व +१३g प्रोटीन)",
         weight: "वर्तमान वज़न (किलो)",
         height: "ऊँचाई (सेंटीमीटर)",
         fetus: "गर्भावस्था प्रकार",
         optSingle: "एक शिशु (Singleton)",
         optTwins: "जुड़वां शिशु (Twins | +३०० कैलोरी)",
         activity: "दैनिक शारीरिक गतिविधि",
-        optSed: "कम गतिविधि / डेस्क जॉब",
+        optSed: "कम गतिविधि / आराम (Sedentary)",
         optMod: "मध्यम गतिविधि (घरेलू कार्य + २५-३० मिनट टहलना)",
         optAct: "अधिक सक्रिय / नियमित व्यायाम",
         diet: "आहार प्रकार",
@@ -797,9 +880,12 @@
         chkNausea: "एसिडिटी / जलन / मतली",
         chkPIH: "उच्च रक्तचाप (BP) / सूजन",
         chkConst: "कब्ज़ / पाचन धीमा होना",
+        lblPhone: "मरीज़ का व्हाट्सएप नंबर (१० अंक - वैकल्पिक)",
+        lblFollowup: "अगली जाँच तिथि (वैकल्पिक)",
         btnGen: "आहार चार्ट तैयार करें और देखें ↓",
-        btnPrint: "प्रिंट करें / PDF सेव करें",
-        btnWa: "पूरा व्हाट्सएप आहार चार्ट कॉपी करें"
+        btnWaDirect: "📲 सीधे व्हाट्सएप पर भेजें",
+        btnPrint: "🖨️ प्रिंट / PDF सेव करें",
+        btnWa: "📋 टेक्स्ट कॉपी करें"
       }
     }[lang];
 
@@ -818,6 +904,10 @@
     document.getElementById("lblLmp").textContent = UI.lmp;
     document.getElementById("toggleManualWeek").textContent = UI.toggleWeek;
     document.getElementById("lblWeek").textContent = UI.week;
+    document.getElementById("lblLactStage").textContent = UI.lactStage;
+    document.getElementById("optLactEarly").textContent = UI.optLactEarly;
+    document.getElementById("optLactExcl").textContent = UI.optLactExcl;
+    document.getElementById("optLactComp").textContent = UI.optLactComp;
     document.getElementById("lblWeight").textContent = UI.weight;
     document.getElementById("lblHeight").textContent = UI.height;
     document.getElementById("lblFetus").textContent = UI.fetus;
@@ -846,7 +936,10 @@
     document.getElementById("chkNausea").textContent = UI.chkNausea;
     document.getElementById("chkPIH").textContent = UI.chkPIH;
     document.getElementById("chkConst").textContent = UI.chkConst;
+    document.getElementById("lblPhone").textContent = UI.lblPhone;
+    document.getElementById("lblFollowup").textContent = UI.lblFollowup;
     document.getElementById("btnGen").textContent = UI.btnGen;
+    document.getElementById("btnWaDirect").textContent = UI.btnWaDirect;
     document.getElementById("btnPrint").textContent = UI.btnPrint;
     document.getElementById("btnWa").textContent = UI.btnWa;
   }
@@ -1010,10 +1103,57 @@
     }
   }
 
+  function getLactationBiochemistry(stage, lang) {
+    if (stage === "early") {
+      return {
+        title: { en: "Post-Partum Weeks 1–6: Tissue Healing & Milk Initiation", mr: "प्रसूतीनंतरचे १–६ आठवडे: जखम भरणे व दुधाची सुरुवात", hi: "प्रसवोत्तर सप्ताह १–६: रिकवरी और दूध निर्माण प्रारंभ" }[lang],
+        pill: { en: "Sutika / Tissue Repair", mr: "बाळंतपण काळजी टप्पा", hi: "प्रसवोत्तर रिकवरी चरण" }[lang],
+        focus: {
+          en: "Focuses on C-section/perineal collagen repair, replenishing delivery blood loss, uterine involution, and initiating oxytocin-prolactin milk letdown using warm, easily digested Indian galactagogues (ajwain, methi, halim, garlic, and moong).",
+          mr: "सिझेरियन किंवा नैसर्गिक प्रसूतीनंतर टाके लवकर भरण्यासाठी, रक्तवाढीसाठी आणि आईचे दूध सुरळीत सुरू होण्यासाठी ओवा, मेथी, अळीव, लसूण व मुगाचे वरण यांचा समावेश केला आहे.",
+          hi: "सिज़ेरियन या सामान्य प्रसव के बाद टांकों के जल्दी भरने, रक्त की पूर्ति और दूध निर्माण शुरू करने के लिए अजवाइन, मेथी, हलीम, लहसुन और मूंग दाल शामिल किए गए हैं।"
+        }[lang],
+        nutrients: { en: "Bioavailable Protein, Iron + Vit C, Zinc, Galactagogues", mr: "प्रथिने, लोह + व्हिटॅमिन C, झिंक, मेथी-अळीव", hi: "प्रोटीन, आयरन + विटामिन C, जिंक, मेथी-हलीम" }[lang],
+        kcalAdd: 600,
+        proteinAdd: 19
+      };
+    } else if (stage === "exclusive") {
+      return {
+        title: { en: "Months 2–6: Peak Exclusive Breastfeeding Protocol", mr: "महिने २–६: संपूर्ण स्तनपान विशेष आहार", hi: "महीने २–६: पूर्ण स्तनपान विशेष आहार" }[lang],
+        pill: { en: "+600 kcal & +19g Protein", mr: "+६०० उष्मांक व +१९g प्रथिने", hi: "+६०० कैलोरी व +१९g प्रोटीन" }[lang],
+        focus: {
+          en: "Producing 750–850 mL/day of breast milk demands +600 kcal/day and +19g/day protein (ICMR-NIN) alongside 3.5L hydration, calcium (1,200 mg), and Omega-3 DHA for infant brain development.",
+          mr: "दररोज ७५०–८५० मिली दूध तयार होण्यासाठी ICMR-NIN नुसार +६०० उष्मांक, +१९ ग्रॅम प्रथिने, ३.५ लिटर पाणी, कॅल्शियम व ओमेगा-३ अत्यंत आवश्यक आहेत.",
+          hi: "प्रतिदिन ७५०–८५० मिली दूध निर्माण के लिए ICMR-NIN के अनुसार +६०० कैलोरी, +१९ ग्राम प्रोटीन, ३.५ लीटर पानी, कैल्शियम और ओमेगा-३ आवश्यक हैं।"
+        }[lang],
+        nutrients: { en: "Calcium (1,200 mg), Omega-3 DHA, Complete Protein (+19g)", mr: "कॅल्शियम (१,२०० mg), ओमेगा-३, प्रथिने (+१९g)", hi: "कैल्शियम (१,२०० mg), ओमेगा-३, प्रोटीन (+१९g)" }[lang],
+        kcalAdd: 600,
+        proteinAdd: 19
+      };
+    } else {
+      return {
+        title: { en: "Months 6–12: Extended Lactation & Maternal Bone Protection", mr: "महिने ६–१२: स्तनपान व मातेच्या हाडांचे संरक्षण", hi: "महीने ६–१२: स्तनपान व माँ की हड्डियों की सुरक्षा" }[lang],
+        pill: { en: "+520 kcal & +13g Protein", mr: "+५२० उष्मांक व +१३g प्रथिने", hi: "+५२० कैलोरी व +१३g प्रोटीन" }[lang],
+        focus: {
+          en: "Supports sustained milk quality alongside baby's complementary foods while replenishing maternal calcium, iron, and B12 stores and enabling gradual, safe post-partum weight recovery.",
+          mr: "बाळाला वरचा आहार सुरू असतानाही आईच्या दुधाचा दर्जा टिकवून ठेवण्यासाठी व मातेच्या हाडांची झीज भरून काढण्यासाठी कॅल्शियम व प्रथिनयुक्त आहार दिला आहे.",
+          hi: "शिशु के पूरक आहार के साथ माँ के दूध की गुणवत्ता बनाए रखने और हड्डियों की मज़बूती के लिए कैल्शियम व प्रोटीन युक्त आहार दिया गया है।"
+        }[lang],
+        nutrients: { en: "Calcium, Iron, Protein (+13g), Omega-3", mr: "कॅल्शियम, लोह, प्रथिने (+१३g), ओमेगा-३", hi: "कैल्शियम, आयरन, प्रोटीन (+१३g), ओमेगा-३" }[lang],
+        kcalAdd: 520,
+        proteinAdd: 13
+      };
+    }
+  }
+
   function generateProtocol() {
     const isPcos = currentCondition === "pcos";
+    const isPreg = currentCondition === "pregnancy";
+    const isLact = currentCondition === "lactation";
+
     const clinicName = document.getElementById("clinicName").value;
     const patientName = document.getElementById("patientName").value;
+    const followupDate = document.getElementById("followupDate").value;
 
     const weight = parseFloat(document.getElementById("weightKg").value) || 60;
     const heightCm = parseFloat(document.getElementById("heightCm").value) || 158;
@@ -1032,6 +1172,7 @@
 
     const pcosPheno = document.getElementById("pcosPhenotype").value;
     const week = parseInt(document.getElementById("gestWeek").value, 10);
+    const lactStage = document.getElementById("lactStage").value;
     const fetusCount = document.getElementById("fetusCount").value;
     const activityLevel = document.getElementById("activityLevel").value;
     const dietType = document.getElementById("dietType").value;
@@ -1047,7 +1188,7 @@
     const flagPIH = document.getElementById("flagPIH").checked;
     const flagConstipation = document.getElementById("flagConstipation").checked;
 
-    const bio = isPcos ? getPcosBiochemistry(pcosPheno, currentLang) : getWeekBiochemistry(week, currentLang);
+    const bio = isPcos ? getPcosBiochemistry(pcosPheno, currentLang) : isPreg ? getWeekBiochemistry(week, currentLang) : getLactationBiochemistry(lactStage, currentLang);
 
     const actMult = activityLevel === "sedentary" ? 27 : activityLevel === "active" ? 32 : 29;
     let targetKcal = 0;
@@ -1057,12 +1198,15 @@
       const bmiDelta = bmiCode === "over" ? -200 : bmiCode === "under" ? 200 : 0;
       targetKcal = Math.max(1350, Math.round((weight * actMult) + bio.kcalAdj + bmiDelta));
       targetProtein = Math.round(weight * bio.protMult);
-    } else {
+    } else if (isPreg) {
       const bmiAdj = bmiCode === "under" ? 200 : bmiCode === "over" ? -150 : 0;
       const twinKcal = fetusCount === "twins" ? 300 : 0;
       targetKcal = Math.round((weight * actMult) + bmiAdj + bio.kcalAdd + twinKcal);
       const twinProt = fetusCount === "twins" ? 15 : 0;
       targetProtein = Math.round((weight * 0.83) + bio.proteinAdd + twinProt);
+    } else {
+      targetKcal = Math.round((weight * actMult) + bio.kcalAdd);
+      targetProtein = Math.round((weight * 0.83) + bio.proteinAdd);
     }
 
     const pillarsHtml = isPcos ? {
@@ -1088,39 +1232,48 @@
 
     const T = {
       en: {
-        subtitle: isPcos ? "Global 4-Pillar PCOS / PMOS Precision Nutrition Protocol" : "Individualized Week-by-Week Maternal-Fetal Nutrition Plan (FIGO + ICMR-NIN)",
+        subtitle: isPcos ? "Global 4-Pillar PCOS / PMOS Precision Nutrition Protocol" : isPreg ? "Individualized Week-by-Week Maternal-Fetal Nutrition Plan (FIGO + ICMR-NIN)" : "Individualized Post-Partum & Lactation Nutrition Plan (ICMR-NIN)",
         patientLbl: "Patient",
-        stageLbl: isPcos ? "PCOS / PMOS Type" : "Gestational Age",
+        stageLbl: isPcos ? "PCOS / PMOS Type" : isPreg ? "Gestational Age" : "Lactation Stage",
         bmiLbl: "Asian BMI Profile",
         dietLbl: "Diet & Kitchen",
         diets: { veg: "Pure Vegetarian", egg: "Eggetarian", nonveg: "Non-Vegetarian" },
-        bioFocusPrefix: "Clinical & Hormonal Mechanism",
+        bioFocusPrefix: "Clinical & Physiological Mechanism",
         cards: {
           energy: "Daily Energy Target",
           protein: "Daily Protein Target",
           micro: "Priority Therapeutic Nutrients",
-          rule: isPcos ? "Core PCOS / PMOS Rule" : "Daily Food Group Target"
+          rule: isPcos ? "Core PCOS / PMOS Rule" : isLact ? "Hydration & Milk Supply" : "Daily Food Group Target"
         },
         cardRuleVal: isPcos
           ? (pcosPheno === "lean" ? "Eat every 3.5 hrs • Zero Fasting" : "Low-GI Millets • Sugar-Free")
+          : isLact ? "3.5 L Warm Fluids + Galactagogues"
           : `${flagGluten ? "Millets" : "Cereals"} 250–275g | Pulses 65–90g`,
         tableHeading: "Personalized Chronobiological Indian Meal Schedule",
-        cols: ["Time Slot", "Individualized Indian Meal Plan", "Hormonal & Biochemical Rationale"],
+        cols: ["Time Slot", "Individualized Indian Meal Plan", "Clinical & Biochemical Rationale"],
         enhancersTitle: "Metabolic & Absorption Enhancers (Do Daily)",
         enhancers: isPcos ? [
           "<strong>Meal Sequencing (USA/Global):</strong> Eat raw salad/sabzi FIRST → dal/protein SECOND → millet bhakri/roti LAST to cut insulin spikes by 35%.",
           "<strong>Seed Cycling & Lignans:</strong> Rotate flax & pumpkin seeds (Days 1–14) and sesame & sunflower seeds (Days 15–28) to support estrogen-progesterone balance.",
           "<strong>15-Min Post-Meal Walk:</strong> Walking after lunch & dinner activates muscle GLUT-4 receptors to clear glucose without excess insulin."
+        ] : isLact ? [
+          "<strong>Galactagogue Synergy:</strong> Include soaked fenugreek (methi) seeds, garden cress (halim) kheer/laddu, garlic, and drumstick (moringa) to naturally support prolactin & milk output.",
+          "<strong>Hydration Before Every Feed:</strong> Drink 1 full glass of warm water, jeera-ajwain water, or buttermilk 15 minutes before nursing.",
+          "<strong>Iron + Vitamin C Recovery:</strong> Squeeze fresh lemon on dal/greens to replenish post-delivery hemoglobin stores."
         ] : [
           "<strong>Dietary Iron + Vitamin C:</strong> Squeeze fresh lemon on dal/sabzi or pair meals with amla/guava to increase plant iron absorption up to 3x.",
           "<strong>3:1 Cereal-Pulse Ratio:</strong> Combine grains/millets with dal, legumes, or paneer/curd for complete fetal amino acids.",
           "<strong>15-Min Post-Meal Walk:</strong> Gentle walking after lunch & dinner prevents post-meal glucose spikes."
         ],
-        blockersTitle: isPcos ? "Hormonal Disruptors to Eliminate" : "Nutrient Absorption Blockers (Keep 2 Hours Apart)",
+        blockersTitle: isPcos ? "Hormonal Disruptors to Eliminate" : "Absorption & Milk-Supply Blockers",
         blockers: isPcos ? [
           "<strong>Refined Sugar & Liquid Calories:</strong> Sweetened chai, fruit juices, bakery biscuits, and white bread trigger immediate insulin-androgen surges.",
           "<strong>Late-Night Heavy Carbs:</strong> Eating rice/sweets after 8:30 PM impairs overnight melatonin and worsens morning insulin resistance.",
           "<strong>Inflammatory Refined Oils:</strong> Replace repeatedly heated refined vegetable oils with cold-pressed groundnut, mustard, coconut oil, or limited A2 ghee."
+        ] : isLact ? [
+          "<strong>Excess Caffeine & Strong Tea:</strong> Passes into breast milk causing infant irritability/poor sleep and blocks maternal iron absorption.",
+          "<strong>Crash Dieting in First 6 Months:</strong> Severe calorie cuts drop milk volume rapidly—focus on high-protein, high-fiber whole foods instead.",
+          "<strong>Excess Peppermint / Sage / Parsley:</strong> Large medicinal amounts of peppermint or sage can suppress lactation."
         ] : [
           "<strong>Tea / Coffee Tannins:</strong> Polyphenols bind food iron in the gut and block absorption by up to 60%—keep 2 hours away from meals.",
           "<strong>Calcium vs. Iron Competition:</strong> Avoid consuming large quantities of milk right alongside iron-rich meals.",
@@ -1128,43 +1281,54 @@
         ],
         smartBox: isPcos
           ? "<strong>21-Day SMART Habit & Cycle Reset Checklist (Monash/ESHRE Behavioral Protocol):</strong><br/>[ ] Morning soaked methi/seeds &nbsp;&nbsp; [ ] Protein breakfast within 90 mins of waking &nbsp;&nbsp; [ ] Salad-first lunch &amp; dinner &nbsp;&nbsp; [ ] Zero refined sugar/maida &nbsp;&nbsp; [ ] 15-min post-meal walk &nbsp;&nbsp; [ ] Dinner finished 2.5 hrs before sleep"
+          : isLact
+          ? "<strong>Indian Post-Partum Science Facts (ICMR-NIN):</strong> (1) <em>Gond / Methi / Halim laddus</em> are nutrient-dense when limited to 1 small laddu/day with jaggery & nuts—avoid excess sugar/ghee overload. (2) <em>Garlic, jeera, ajwain & moringa</em> safely support digestion and milk flow. (3) Continue calcium & iron-rich foods throughout breastfeeding."
           : "<strong>Indian Pregnancy Science Facts (ICMR-NIN):</strong> (1) <em>Ripe papaya & mango</em> in moderation are safe; only raw/unripe papaya contains latex. (2) Excess ghee in the 9th month does not ease labor. (3) Always use <em>double-fortified iodized salt</em> for fetal brain development.",
         footer: "100% Food-Based Clinical Nutrition Guide. Follow your gynecologist's individualized medical advice."
       },
       mr: {
-        subtitle: isPcos ? "जागतिक ४-स्तंभी PCOS / PMOS शास्त्रशुद्ध आहार आराखडा" : "गर्भवती मातेच्या आठवड्यानुसार शास्त्रशुद्ध आहार आराखडा (FIGO + ICMR-NIN)",
+        subtitle: isPcos ? "जागतिक ४-स्तंभी PCOS / PMOS शास्त्रशुद्ध आहार आराखडा" : isPreg ? "गर्भवती मातेच्या आठवड्यानुसार शास्त्रशुद्ध आहार आराखडा (FIGO + ICMR-NIN)" : "प्रसूतीनंतर व स्तनपान शास्त्रशुद्ध आहार आराखडा (ICMR-NIN)",
         patientLbl: "रुग्णाचे नाव",
-        stageLbl: isPcos ? "PCOS / PMOS प्रकार" : "गर्भधारणेचा आठवडा",
+        stageLbl: isPcos ? "PCOS / PMOS प्रकार" : isPreg ? "गर्भधारणेचा आठवडा" : "स्तनपान टप्पा",
         bmiLbl: "BMI वर्गीकरण",
         dietLbl: "आहार व स्वयंपाक",
         diets: { veg: "शुद्ध शाकाहारी", egg: "अंडी खाणारे", nonveg: "मांसाहारी" },
-        bioFocusPrefix: "शास्त्रीय आणि हार्मोनल उद्दिष्ट",
+        bioFocusPrefix: "शास्त्रीय आणि शारीरिक उद्दिष्ट",
         cards: {
           energy: "दैनंदिन उष्मांक (Kcal)",
           protein: "दैनंदिन प्रथिने (Protein)",
           micro: "मुख्य पोषक घटक",
-          rule: isPcos ? "मुख्य PCOS / PMOS नियम" : "दररोजचे अन्न प्रमाण"
+          rule: isPcos ? "मुख्य PCOS / PMOS नियम" : isLact ? "पाणी व दुग्धवाढ नियम" : "दररोजचे अन्न प्रमाण"
         },
         cardRuleVal: isPcos
           ? (pcosPheno === "lean" ? "दर ३.५ तासांनी खा • उपास टाळा" : "कमी GI धान्ये • साखर पूर्ण बंद")
+          : isLact ? "३.५ लिटर कोमट पाणी + मेथी-अळीव"
           : `${flagGluten ? "ज्वारी/नाचणी" : "धान्य"} २५०–२७५g | डाळी ६५–९०g`,
         tableHeading: "तुमच्या प्रकृतीनुसार भारतीय आहार वेळापत्रक",
-        cols: ["वेळ", "वैयक्तिक भारतीय आहार योजना", "हार्मोनल आणि शास्त्रीय कारण"],
-        enhancersTitle: "हार्मोन व पोषण सुधारणारे नियम (दररोज पाळा)",
+        cols: ["वेळ", "वैयक्तिक भारतीय आहार योजना", "शास्त्रीय आणि वैद्यकीय कारण"],
+        enhancersTitle: "पोषण व हार्मोन सुधारणारे नियम (दररोज पाळा)",
         enhancers: isPcos ? [
           "<strong>जेवणाचा योग्य क्रम:</strong> प्रथम कोशिंबीर/भाजी → नंतर डाळ/प्रथिने → आणि शेवटी भाकरी/पोळी खाल्ल्याने इन्सुलिन ३५% कमी वाढते.",
           "<strong>सीड सायकलिंग (Seed Cycling):</strong> पाळीच्या १–१४ दिवसांत जवस व भोपळ्याच्या बिया, तर १५–२८ दिवसांत तीळ व सूर्यफुलाच्या बिया घेतल्याने हार्मोन्स संतुलित राहतात.",
           "<strong>जेवणानंतर १५ मिनिटे शतपावली:</strong> दुपारच्या व रात्रीच्या जेवणानंतर चालल्याने रक्तातील साखर स्नायूंमध्ये शोषली जाते."
+        ] : isLact ? [
+          "<strong>नैसर्गिक दुग्धवाढ घटक:</strong> भिजवलेले मेथी दाणे, अळीवाची खीर/लाडू, लसूण आणि शेवग्याची पाने आहारात घेतल्याने आईचे दूध नैसर्गिकरीत्या वाढते.",
+          "<strong>प्रत्येक स्तनपानापूर्वी पाणी:</strong> बाळाला दूध पाजण्यापूर्वी १५ मिनिटे आधी १ ग्लास कोमट पाणी, ओवा-जिरे पाणी किंवा ताक घ्या.",
+          "<strong>लोह + व्हिटॅमिन C:</strong> प्रसूतीनंतर हिमोग्लोबिन भरून काढण्यासाठी वरण/भाजीवर लिंबू पिळा."
         ] : [
           "<strong>आहारातील लोह + व्हिटॅमिन C:</strong> वरण/भाजीवर लिंबू पिळा किंवा आवळा/पेरू खा; लोहाचे शोषण ३ पटीने वाढते.",
           "<strong>धान्य आणि डाळींचे ३:१ प्रमाण:</strong> भाकरी/पोळीसोबत डाळ, उसळ किंवा पनीर-दही घेतल्याने पूर्ण प्रथिने मिळतात.",
           "<strong>जेवणानंतर १५ मिनिटे शतपावली:</strong> जेवणानंतर हळू चालल्याने साखर नियंत्रणात राहते."
         ],
-        blockersTitle: isPcos ? "हार्मोन्स बिघडवणारे घटक (पूर्ण टाळा)" : "पोषण अडवणारे घटक (२ तासांचे अंतर ठेवा)",
+        blockersTitle: isPcos ? "हार्मोन्स बिघडवणारे घटक (पूर्ण टाळा)" : "पोषण व दुधावर परिणाम करणारे घटक",
         blockers: isPcos ? [
           "<strong>साखर, मैदा आणि गोड पेये:</strong> साखरेचा चहा, फळांचे रस, बिस्किटे व बेकरी पदार्थ इन्सुलिन आणि पुरुषी संप्रेरके वेगाने वाढवतात.",
           "<strong>रात्री उशिरा जड जेवण:</strong> रात्री ८:३० नंतर भात किंवा गोड खाल्ल्याने सकाळचे इन्सुलिन बिघडते.",
           "<strong>रिफाइंड तेले:</strong> तळलेले पदार्थ व रिफाइंड तेलाऐवजी घाण्याचे शेंगदाणा/मोहरी तेल किंवा मर्यादित तूप वापरा."
+        ] : isLact ? [
+          "<strong>जास्त चहा व कॉफी टाळा:</strong> चहातील कॅफिन दुधातून बाळापर्यंत जाऊन बाळाची झोप बिघडवते व आईचे लोह शोषण थांबवते.",
+          "<strong>पहिल्या ६ महिन्यांत वजन कमी करण्याचा उपास टाळा:</strong> कमी खाल्ल्यास आईचे दूध लगेच कमी होते—त्याऐवजी प्रथिने व फायबरयुक्त आहार घ्या.",
+          "<strong>अति प्रमाणात पुदिना टाळा:</strong> जास्त प्रमाणात पुदिन्याचा अर्क दुधाचे प्रमाण कमी करू शकतो."
         ] : [
           "<strong>चहा / कॉफी टाळा:</strong> जेवणाच्या २ तास आधी व नंतर चहा-कॉफी घेतल्यास लोहाचे शोषण ६०% कमी होते.",
           "<strong>दूध आणि लोहयुक्त जेवण वेगळे ठेवा:</strong> दुधातील कॅल्शियम लोहाच्या शोषणात अडथळा आणते.",
@@ -1172,43 +1336,54 @@
         ],
         smartBox: isPcos
           ? "<strong>२१-दिवसांचा सवय व हार्मोन सुधारणा तक्ता (Monash/ESHRE):</strong><br/>[ ] सकाळी भिजवलेली मेथी/बिया &nbsp;&nbsp; [ ] उठल्यापासून ९० मिनिटांत प्रथिनेयुक्त नाश्ता &nbsp;&nbsp; [ ] प्रथम कोशिंबीर जेवण &nbsp;&nbsp; [ ] साखर व मैदा पूर्ण बंद &nbsp;&nbsp; [ ] जेवणानंतर १५ मिनिटे शतपावली &nbsp;&nbsp; [ ] झोपण्यापूर्वी २.५ तास आधी रात्रीचे जेवण"
+          : isLact
+          ? "<strong>बाळंतपण शास्त्रीय सत्य (ICMR-NIN):</strong> (१) <em>डिंक, मेथी किंवा अळीवाचा १ छोटा लाडू</em> (गूळ व सुकामेवा घालून) दररोज फायदेशीर आहे, पण अति तूप-साखर टाळावी. (२) <em>लसूण, ओवा, जिरे व शेवग्याची पाने</em> आई व बाळाच्या पचनासाठी उत्तम आहेत. (३) स्तनपान संपेपर्यंत कॅल्शियम व लोहयुक्त आहार सुरू ठेवा."
           : "<strong>शास्त्रीय सत्य (ICMR-NIN):</strong> (१) <em>पिकलेली पपई व आंबा</em> मर्यादित प्रमाणात सुरक्षित असतात; फक्त कच्ची पपई टाळावी. (२) नवव्या महिन्यात जास्त तूप खाल्ल्याने प्रसूती सोपी होते हा गैरसमज आहे. (३) <em>आयोडीनयुक्त मीठ</em> वापरा.",
         footer: "१००% आहारावर आधारित शास्त्रीय मार्गदर्शक. तुमच्या स्त्रीरोगतज्ज्ञांच्या सल्ल्यानुसार वागा."
       },
       hi: {
-        subtitle: isPcos ? "वैश्विक ४-स्तंभ PCOS / PMOS वैज्ञानिक आहार योजना" : "गर्भवती माँ के सप्ताह के अनुसार वैज्ञानिक आहार योजना (FIGO + ICMR-NIN)",
+        subtitle: isPcos ? "वैश्विक ४-स्तंभ PCOS / PMOS वैज्ञानिक आहार योजना" : isPreg ? "गर्भवती माँ के सप्ताह के अनुसार वैज्ञानिक आहार योजना (FIGO + ICMR-NIN)" : "प्रसवोत्तर एवं स्तनपान वैज्ञानिक आहार योजना (ICMR-NIN)",
         patientLbl: "मरीज़ का नाम",
-        stageLbl: isPcos ? "PCOS / PMOS प्रकार" : "गर्भावस्था का सप्ताह",
+        stageLbl: isPcos ? "PCOS / PMOS प्रकार" : isPreg ? "गर्भावस्था का सप्ताह" : "स्तनपान चरण",
         bmiLbl: "BMI वर्गीकरण",
         dietLbl: "आहार व भोजन शैली",
         diets: { veg: "शुद्ध शाकाहारी", egg: "अंडाहारी", nonveg: "मांसाहारी" },
-        bioFocusPrefix: "वैज्ञानिक और हार्मोनल लक्ष्य",
+        bioFocusPrefix: "वैज्ञानिक और शारीरिक लक्ष्य",
         cards: {
           energy: "दैनिक कैलोरी लक्ष्य",
           protein: "दैनिक प्रोटीन लक्ष्य",
           micro: "मुख्य पोषक तत्व",
-          rule: isPcos ? "मुख्य PCOS / PMOS नियम" : "दैनिक भोजन मात्रा"
+          rule: isPcos ? "मुख्य PCOS / PMOS नियम" : isLact ? "पानी व दूध वृद्धि नियम" : "दैनिक भोजन मात्रा"
         },
         cardRuleVal: isPcos
           ? (pcosPheno === "lean" ? "हर ३.५ घंटे में खाएं • उपवास न करें" : "कम GI मिलेट्स • चीनी पूर्ण बंद")
+          : isLact ? "३.५ लीटर गुनगुना पानी + मेथी-हलीम"
           : `${flagGluten ? "मिलेट्स" : "अनाज"} २५०–२७५g | दालें ६५–९०g`,
         tableHeading: "आपकी प्रकृति के अनुसार भारतीय आहार समय-सारणी",
-        cols: ["समय", "व्यक्तिगत भारतीय आहार योजना", "हार्मोनल और वैज्ञानिक कारण"],
+        cols: ["समय", "व्यक्तिगत भारतीय आहार योजना", "वैज्ञानिक और चिकित्सकीय कारण"],
         enhancersTitle: "हार्मोन व पोषण सुधारने वाले नियम (रोज़ अपनाएं)",
         enhancers: isPcos ? [
           "<strong>भोजन का सही क्रम:</strong> पहले सलाद/सब्ज़ी → फिर दाल/प्रोटीन → और अंत में रोटी/भाकरी खाने से इंसुलिन ३५% कम बढ़ता है।",
           "<strong>सीड साइकलिंग (Seed Cycling):</strong> पीरियड्स के १–१४ दिन अलसी व कद्दू के बीज, और १५–२८ दिन तिल व सूरजमुखी के बीज हार्मोन संतुलित करते हैं।",
           "<strong>भोजन के बाद १५ मिनट टहलें:</strong> दोपहर और रात के खाने के बाद टहलने से ब्लड शुगर मांसपेशियों में अवशोषित होता है।"
+        ] : isLact ? [
+          "<strong>प्राकृतिक दूध वर्धक आहार:</strong> भीगे मेथी दाने, हलीम की खीर/लड्डू, लहसुन और सहजन की पत्तियाँ लेने से दूध निर्माण प्राकृतिक रूप से बढ़ता है।",
+          "<strong>हर फीड से पहले पानी:</strong> शिशु को दूध पिलाने से १५ मिनट पहले १ गिलास गुनगुना पानी, अजवाइन-जीरा जल या छाछ पिएं।",
+          "<strong>आयरन + विटामिन C:</strong> प्रसव के बाद हीमोग्लोबिन सुधारने के लिए दाल/सब्ज़ी में नींबू निचोड़ें।"
         ] : [
           "<strong>आहार आयरन + विटामिन C:</strong> दाल/सब्ज़ी में नींबू निचोड़ें या आंवला/अमरूद लें; आयरन अवशोषण ३ गुना बढ़ता है।",
           "<strong>अनाज और दाल का ३:१ अनुपात:</strong> रोटी के साथ दाल, पनीर या दही लेने से संपूर्ण प्रोटीन बनता है।",
           "<strong>भोजन के बाद १५ मिनट टहलें:</strong> हल्का टहलने से ब्लड शुगर नियंत्रित रहता है।"
         ],
-        blockersTitle: isPcos ? "हार्मोन बिगाड़ने वाले तत्व (पूरी तरह बचें)" : "पोषण रोकने वाले तत्व (२ घंटे का अंतर रखें)",
+        blockersTitle: isPcos ? "हार्मोन बिगाड़ने वाले तत्व (पूरी तरह बचें)" : "पोषण व दूध पर असर डालने वाले तत्व",
         blockers: isPcos ? [
           "<strong>चीनी, मैदा और मीठे पेय:</strong> मीठी चाय, फलों के जूस, बिस्किट और बेकरी उत्पाद इंसुलिन व एंड्रोजन तेजी से बढ़ाते हैं।",
           "<strong>रात में देर से भारी भोजन:</strong> रात ८:३० के बाद चावल या मीठा खाने से सुबह का इंसुलिन प्रतिरोध बढ़ता है।",
           "<strong>रिफाइंड तेल:</strong> तले हुए भोजन व रिफाइंड तेल के स्थान पर कच्ची घानी का तेल या सीमित घी लें।"
+        ] : isLact ? [
+          "<strong>अधिक चाय व कॉफ़ी से बचें:</strong> कैफीन दूध के माध्यम से शिशु की नींद खराब करता है और माँ के आयरन अवशोषण को रोकता है।",
+          "<strong>पहले ६ महीनों में क्रैश डाइटिंग न करें:</strong> कम खाने से दूध की मात्रा कम हो जाती है—इसके बजाय प्रोटीन व फाइबर युक्त भोजन लें।",
+          "<strong>अत्यधिक पुदीना न लें:</strong> अधिक मात्रा में पुदीना दूध निर्माण कम कर सकता है।"
         ] : [
           "<strong>चाय / कॉफ़ी से बचें:</strong> भोजन के २ घंटे पहले व बाद में चाय-कॉफ़ी न लें।",
           "<strong>दूध और आयरन युक्त भोजन अलग रखें:</strong> दूध का कैल्शियम आयरन के अवशोषण को कम करता है।",
@@ -1216,13 +1391,15 @@
         ],
         smartBox: isPcos
           ? "<strong>२१-दिन की आदत एवं हार्मोन सुधार सूची (Monash/ESHRE):</strong><br/>[ ] सुबह भीगी मेथी/बीज &nbsp;&nbsp; [ ] उठने के ९० मिनट के भीतर प्रोटीन नाश्ता &nbsp;&nbsp; [ ] पहले सलाद-सब्ज़ी भोजन &nbsp;&nbsp; [ ] चीनी व मैदा पूर्ण बंद &nbsp;&nbsp; [ ] भोजन के बाद १५ मिनट टहलना &nbsp;&nbsp; [ ] सोने से २.५ घंटे पहले रात का भोजन"
+          : isLact
+          ? "<strong>प्रसवोत्तर वैज्ञानिक तथ्य (ICMR-NIN):</strong> (१) <em>गोंद, मेथी या हलीम का १ छोटा लड्डू</em> (गुड़ व मेवे के साथ) प्रतिदिन लाभकारी है, लेकिन अत्यधिक घी-चीनी से बचें। (२) <em>लहसुन, अजवाइन, जीरा और सहजन</em> पाचन व दूध प्रवाह बढ़ाते हैं। (३) स्तनपान के दौरान कैल्शियम व आयरन युक्त आहार जारी रखें।"
           : "<strong>वैज्ञानिक तथ्य (ICMR-NIN):</strong> (१) <em>पका पपीता और आम</em> सीमित मात्रा में सुरक्षित हैं; केवल कच्चा पपीता न खाएं। (२) नौवें महीने में अत्यधिक घी पीने से सामान्य प्रसव नहीं होता। (३) <em>आयोडीन युक्त नमक</em> का उपयोग करें।",
         footer: "१००% भोजन आधारित वैज्ञानिक पोषण मार्गदर्शिका। अपने स्त्री रोग विशेषज्ञ की सलाह का पालन करें।"
       }
     }[currentLang];
 
     let alerts = [];
-    if (!isPcos && fetusCount === "twins") {
+    if (isPreg && fetusCount === "twins") {
       alerts.push({
         en: "<strong>Twin Pregnancy Precision Protocol:</strong> Includes +300 kcal and +15g extra protein above singleton guidelines.",
         mr: "<strong>जुळी गर्भधारणा विशेष आहार:</strong> दोन बाळांच्या वाढीसाठी दररोज +३०० उष्मांक आणि +१५ ग्रॅम अतिरिक्त प्रथिने दिली आहेत.",
@@ -1243,14 +1420,14 @@
         hi: "<strong>ग्लूटेन-मुक्त आहार योजना:</strong> गेहूँ के स्थान पर ज्वार, बाजरा, रागी और राजगिरा शामिल किया गया है।"
       }[currentLang]);
     }
-    if (flagAnemia) {
+    if (flagAnemia || (isLact && lactStage === "early")) {
       alerts.push({
         en: "<strong>Dietary Iron Optimization:</strong> Pair iron-rich greens (moringa/palak/garden cress) and sprouted dals with lemon/amla. Keep tea/coffee 2 hours away from meals.",
         mr: "<strong>आहारातून लोह वाढवण्यासाठी:</strong> शेवग्याची पाने, पालक, अळीव आणि मोड आलेल्या डाळींसोबत लिंबू किंवा आवळा घ्या. चहा-कॉफी २ तास दूर ठेवा.",
         hi: "<strong>आहार से आयरन बढ़ाने के लिए:</strong> सहजन, पालक, हलीम और अंकुरित दालों के साथ नींबू या आंवला लें। चाय-कॉफ़ी २ घंटे दूर रखें।"
       }[currentLang]);
     }
-    if (flagGDM || (isPcos && pcosPheno === "insulin") || (!isPcos && week >= 21 && week <= 28)) {
+    if (flagGDM || (isPcos && pcosPheno === "insulin") || (isPreg && week >= 21 && week <= 28)) {
       alerts.push({
         en: "<strong>Strict Glycemic Sequencing & Botanical Modulators:</strong> Eat Salad/Sabzi FIRST → Dal/Protein SECOND → Millet Bhakri/Roti LAST. Include soaked methi seeds & Ceylon cinnamon pinch in the morning.",
         mr: "<strong>रक्तातील साखर नियंत्रण क्रम:</strong> प्रथम कोशिंबीर/भाजी → नंतर डाळ/प्रथिने → आणि शेवटी भाकरी/पोळी खावे. सकाळी भिजवलेले मेथी दाणे व चिमूटभर दालचिनी घ्या.",
@@ -1272,6 +1449,12 @@
           en: `1 glass lukewarm water + ${pcosPheno === "insulin" || flagGDM ? "1 tsp overnight-soaked methi (fenugreek) seeds + cinnamon pinch" : "1 tbsp soaked flax & pumpkin seeds"} + ${flagNutAllergy ? "2 soaked black raisins" : "4 soaked peeled almonds + 2 walnuts"}. <em>(No sugary tea/biscuits)</em>`,
           mr: `१ ग्लास कोमट पाणी + ${pcosPheno === "insulin" || flagGDM ? "१ चमचा रात्रभर भिजवलेले मेथी दाणे + चिमूटभर दालचिनी" : "१ चमचा भिजवलेले जवस व भोपळ्याच्या बिया"} + ${flagNutAllergy ? "२ भिजवलेले काळे मनुके" : "४ भिजवलेले बदाम + २ अक्रोड"}. <em>(साखरेचा चहा व बिस्किटे टाळा)</em>`,
           hi: `१ गिलास गुनगुना पानी + ${pcosPheno === "insulin" || flagGDM ? "१ चम्मच रात भर भीगे मेथी दाने + चुटकी भर दालचीनी" : "१ चम्मच भीगे अलसी व कद्दू के बीज"} + ${flagNutAllergy ? "२ भीगी काली किशमिश" : "४ भीगे बादाम + २ अखरोट"}। <em>(मीठी चाय व बिस्किट न लें)</em>`
+        }[currentLang]
+      : isLact
+      ? {
+          en: `1 glass warm ajwain-jeera water + 1 tsp overnight-soaked methi seeds + ${flagNutAllergy ? "1 tbsp soaked pumpkin seeds & 2 figs" : "5 soaked peeled almonds + 2 walnuts + 2 soaked figs (anjeer)"}`,
+          mr: `१ ग्लास कोमट ओवा-जिरे पाणी + १ चमचा भिजवलेले मेथी दाणे + ${flagNutAllergy ? "१ चमचा भोपळ्याच्या बिया व २ अंजीर" : "५ भिजवलेले बदाम + २ अक्रोड + २ भिजवलेले अंजीर"}`,
+          hi: `१ गिलास गुनगुना अजवाइन-जीरा पानी + १ चम्मच भीगे मेथी दाने + ${flagNutAllergy ? "१ चम्मच कद्दू के बीज व २ अंजीर" : "५ भीगे बादाम + २ अखरोट + २ भीगे अंजीर"}`
         }[currentLang]
       : {
           en: `1 glass lukewarm water + ${flagNutAllergy ? "1 tbsp soaked pumpkin & sunflower seeds" : "5 soaked peeled almonds + 4 soaked walnuts"} + 2 soaked black raisins. <em>(Avoid tea/coffee on empty stomach)</em>`,
@@ -1320,7 +1503,7 @@
 
     const proteinLunch = dietType === "veg"
       ? (noDairy
-          ? { en: "1 katori thick sprouted moong/matki usal + 80g grilled tofu (soy isoflavones) + palak/moringa sabzi", mr: "१ वाटी घट्ट मोड आलेल्या मुगाची/मटकीची उसळ + ८० ग्रॅम टोफू + पालक/शेवग्याची भाजी", hi: "१ कटोरी गाढ़ी अंकुरित मूंग दाल + ८० ग्राम टोफू + पालक/सहजन सब्ज़ी" }[currentLang]
+          ? { en: "1 katori thick sprouted moong/matki usal + 80g grilled tofu + palak/moringa sabzi", mr: "१ वाटी घट्ट मोड आलेल्या मुगाची/मटकीची उसळ + ८० ग्रॅम टोफू + पालक/शेवग्याची भाजी", hi: "१ कटोरी गाढ़ी अंकुरित मूंग दाल + ८० ग्राम टोफू + पालक/सहजन सब्ज़ी" }[currentLang]
           : { en: "1 katori thick varan/dal + 80g palak paneer + methi/moringa sabzi", mr: "१ वाटी घट्ट वरण/डाळ + ८० ग्रॅम पालक पनीर + मेथी/शेवग्याची भाजी", hi: "१ कटोरी गाढ़ी दाल + ८० ग्राम पालक पनीर + मेथी/सहजन सब्ज़ी" }[currentLang])
       : dietType === "egg"
       ? { en: "2 boiled eggs / egg curry + 1 katori dal + leafy green sabzi", mr: "२ उकडलेली अंडी / अंडा करी + १ वाटी वरण + पालेभाजी", hi: "२ उबले अंडे / अंडा करी + १ कटोरी दाल + हरी पत्तेदार सब्ज़ी" }[currentLang]
@@ -1331,6 +1514,18 @@
       mr: `प्रथम १ वाटी कोशिंबीर → ${proteinLunch} → ${grainChoice} + वरून लिंबू पिळा`,
       hi: `पहले १ कटोरी सलाद → ${proteinLunch} → ${grainChoice} + ऊपर से नींबू निचोड़ें`
     }[currentLang];
+
+    const eveningFood = isLact
+      ? {
+          en: "1 small Halim (garden cress) / Methi-Gond laddu + 1 bowl roasted makhana or boiled chana chaat",
+          mr: "१ छोटा अळीव / मेथी-डिंकाचा लाडू + १ वाटी भाजलेले मखाणे किंवा उकडलेले हरभरे चाट",
+          hi: "१ छोटा हलीम / मेथी-गोंद का लड्डू + १ कटोरी भुने मखाने या उबले चने चाट"
+        }[currentLang]
+      : {
+          en: "1 bowl boiled black chana / sprouts chaat with tomato & coriander + 1 tbsp roasted sesame (til) & sunflower seeds (or roasted makhana)",
+          mr: "१ वाटी उकडलेले काळे हरभरे/कडधान्य चाट + १ चमचा भाजलेले पांढरे तीळ व सूर्यफुलाच्या बिया (किंवा भाजलेले मखाणे)",
+          hi: "१ कटोरी उबले काले चने/अंकुरित चाट + १ चम्मच भुने सफ़ेद तिल व सूरजमुखी के बीज (या भुने मखाने)"
+        }[currentLang];
 
     const bedtimeFood = noDairy
       ? {
@@ -1350,9 +1545,9 @@
         plainTime: { en: "7:00 AM (Wake-Up)", mr: "सकाळी ७:०० (उठल्यावर)", hi: "सुबह ७:०० (उठने पर)" }[currentLang],
         food: wakeFood,
         rationale: {
-          en: isPcos ? "Galactomannan fiber (methi), cinnamaldehyde & omega-3 seeds lower HOMA-IR and morning androgen surge." : "Supplies plant Omega-3 (ALA) and stabilizes morning glucose without gastric irritation.",
-          mr: isPcos ? "मेथीतील विद्राव्य फायबर, दालचिनी व ओमेगा-३ बिया सकाळची इन्सुलिन संवेदनशीलता सुधारतात." : "मेंदूच्या वाढीसाठी ओमेगा-३ मिळते आणि रिकाम्या पोटी होणारी ॲसिडिटी टळते.",
-          hi: isPcos ? "मेथी का घुलनशील फाइबर, दालचीनी और ओमेगा-३ बीज सुबह की इंसुलिन संवेदनशीलता सुधारते हैं।" : "मस्तिष्क विकास के लिए ओमेगा-३ मिलता है और खाली पेट एसिडिटी नहीं होती।"
+          en: isPcos ? "Galactomannan fiber (methi), cinnamaldehyde & omega-3 seeds lower HOMA-IR and morning androgen surge." : isLact ? "Warm ajwain-methi infusion stimulates prolactin letdown and relieves post-partum bloating." : "Supplies plant Omega-3 (ALA) and stabilizes morning glucose without gastric irritation.",
+          mr: isPcos ? "मेथीतील विद्राव्य फायबर, दालचिनी व ओमेगा-३ बिया सकाळची इन्सुलिन संवेदनशीलता सुधारतात." : isLact ? "ओवा व मेथीमुळे आईचे दूध नैसर्गिकरीत्या वाढते आणि पचन सुधारते." : "मेंदूच्या वाढीसाठी ओमेगा-३ मिळते आणि रिकाम्या पोटी होणारी ॲसिडिटी टळते.",
+          hi: isPcos ? "मेथी का घुलनशील फाइबर, दालचीनी और ओमेगा-३ बीज सुबह की इंसुलिन संवेदनशीलता सुधारते हैं।" : isLact ? "अजवाइन और मेथी दूध निर्माण बढ़ाते हैं और पाचन सुधारते हैं।" : "मस्तिष्क विकास के लिए ओमेगा-३ मिलता है और खाली पेट एसिडिटी नहीं होती।"
         }[currentLang]
       },
       {
@@ -1360,23 +1555,23 @@
         plainTime: { en: "8:30 AM (Breakfast)", mr: "सकाळी ८:३० (नाश्ता)", hi: "सुबह ८:३० (नाश्ता)" }[currentLang],
         food: breakfastFood,
         rationale: {
-          en: "Chrono-Nutrition rule: front-loading protein & low-GI carbs at breakfast lowers 24-hour insulin & DHEA-S.",
-          mr: "सकाळच्या नाश्त्यात प्रथिने व कमी GI धान्ये घेतल्याने दिवसभर इन्सुलिन व हार्मोन्स संतुलित राहतात.",
-          hi: "सुबह के नाश्ते में प्रोटीन व कम GI मिलेट्स लेने से पूरे दिन इंसुलिन और हार्मोन संतुलित रहते हैं।"
+          en: "Chrono-Nutrition rule: front-loading protein & low-GI carbs at breakfast sustains energy and hormonal balance.",
+          mr: "सकाळच्या नाश्त्यात प्रथिने व कमी GI धान्ये घेतल्याने दिवसभर उत्साह व हार्मोन संतुलन टिकून राहते.",
+          hi: "सुबह के नाश्ते में प्रोटीन व कम GI मिलेट्स लेने से पूरे दिन ऊर्जा और हार्मोन संतुलन बना रहता है।"
         }[currentLang]
       },
       {
         time: { en: "11:00 AM<br/><small>Mid-Morning</small>", mr: "सकाळी ११:००<br/><small>मधली वेळ</small>", hi: "सुबह ११:००<br/><small>मिड-मॉर्निंग</small>" }[currentLang],
         plainTime: { en: "11:00 AM (Mid-Morning)", mr: "सकाळी ११:०० (मधली वेळ)", hi: "सुबह ११:०० (मिड-मॉर्निंग)" }[currentLang],
         food: {
-          en: `1 whole low-GI fruit (guava, apple, pomegranate, or berries) + ${noDairy ? "1 glass tender coconut water or jeera-ginger water" : "1 glass salted buttermilk (chaas) with roasted jeera"}`,
-          mr: `१ अख्खे कमी GI फळ (पेरू, सफरचंद किंवा डाळिंब) + ${noDairy ? "१ ग्लास नारळपाणी किंवा जिरे-आले पाणी" : "१ ग्लास जिरे पूड घातलेले ताक"}`,
-          hi: `१ साबुत कम GI फल (अमरूद, सेब या अनार) + ${noDairy ? "१ गिलास नारियल पानी या जीरा-अदरक जल" : "१ गिलास भुना जीरा छाछ"}`
+          en: `1 whole seasonal fruit (guava, apple, pomegranate, or orange) + ${noDairy ? "1 glass tender coconut water or jeera-ginger water" : "1 glass salted buttermilk (chaas) with roasted jeera"}`,
+          mr: `१ अख्खे हंगामी फळ (पेरू, सफरचंद, डाळिंब किंवा संत्रे) + ${noDairy ? "१ ग्लास नारळपाणी किंवा जिरे-आले पाणी" : "१ ग्लास जिरे पूड घातलेले ताक"}`,
+          hi: `१ साबुत मौसमी फल (अमरूद, सेब, अनार या संतरा) + ${noDairy ? "१ गिलास नारियल पानी या जीरा-अदरक जल" : "१ गिलास भुना जीरा छाछ"}`
         }[currentLang],
         rationale: {
           en: "Whole fruit pectin slows fructose uptake; fermented chaas/ginger enriches gut microbiome SCFA bacteria.",
-          mr: "अख्ख्या फळातील फायबरमुळे साखर हळूहळू शोषली जाते आणि ताकामुळे आतड्यांतील उपयुक्त जिवाणू वाढतात.",
-          hi: "साबुत फल के फाइबर से शुगर धीरे अवशोषित होती है और छाछ से आंतों के लाभकारी बैक्टीरिया बढ़ते हैं।"
+          mr: "अख्ख्या फळातील फायबरमुळे साखर हळूहळू शोषली जाते आणि ताकामुळे पचन सुधारते.",
+          hi: "साबुत फल के फाइबर से शुगर धीरे अवशोषित होती है और छाछ से पाचन सुधरता है।"
         }[currentLang]
       },
       {
@@ -1384,23 +1579,19 @@
         plainTime: { en: "1:30 PM (Lunch)", mr: "दुपारी १:३० (दुपारचे जेवण)", hi: "दोपहर १:३० (दोपहर का भोजन)" }[currentLang],
         food: lunchFood,
         rationale: {
-          en: "Fiber-first sequencing blunts glucose spikes; soy isoflavones/legumes improve Free Androgen Index.",
-          mr: "प्रथम कोशिंबीर खाल्ल्याने साखर हळूहळू वाढते आणि कडधान्ये/टोफू पुरुषी संप्रेरके कमी करण्यास मदत करतात.",
-          hi: "पहले सलाद खाने से शुगर धीरे बढ़ती है और दालें/टोफू एंड्रोजन हार्मोन कम करने में मदद करते हैं।"
+          en: "Fiber-first sequencing blunts glucose spikes; citric acid from lemon maximizes dietary iron uptake.",
+          mr: "प्रथम कोशिंबीर खाल्ल्याने साखर हळूहळू वाढते आणि लिंबामुळे लोहाचे शोषण तिप्पट होते.",
+          hi: "पहले सलाद खाने से शुगर धीरे बढ़ती है और नींबू के सिट्रिक एसिड से आयरन का अवशोषण बढ़ता है।"
         }[currentLang]
       },
       {
         time: { en: "4:30 PM<br/><small>Evening</small>", mr: "सायंकाळी ४:३०<br/><small>संध्याकाळचा खाऊ</small>", hi: "शाम ४:३०<br/><small>शाम का नाश्ता</small>" }[currentLang],
         plainTime: { en: "4:30 PM (Evening Snack)", mr: "सायंकाळी ४:३० (संध्याकाळचा खाऊ)", hi: "शाम ४:३० (शाम का नाश्ता)" }[currentLang],
-        food: {
-          en: "1 bowl boiled black chana / sprouts chaat with tomato & coriander + 1 tbsp roasted sesame (til) & sunflower seeds (or roasted makhana)",
-          mr: "१ वाटी उकडलेले काळे हरभरे/कडधान्य चाट + १ चमचा भाजलेले पांढरे तीळ व सूर्यफुलाच्या बिया (किंवा भाजलेले मखाणे)",
-          hi: "१ कटोरी उबले काले चने/अंकुरित चाट + १ चम्मच भुने सफ़ेद तिल व सूरजमुखी के बीज (या भुने मखाने)"
-        }[currentLang],
+        food: eveningFood,
         rationale: {
-          en: "Prevents evening sugar cravings/cortisol spikes and supplies zinc, lignans, and plant protein.",
-          mr: "संध्याकाळी गोड खाण्याची इच्छा आणि ॲसिडिटी टाळते; झिंक व प्रथिने देते.",
-          hi: "शाम की मीठे की इच्छा और एसिडिटी रोकता है; जिंक व प्रोटीन प्रदान करता है।"
+          en: isLact ? "Halim (garden cress) & methi provide concentrated plant iron, calcium, and galactagogue support." : "Prevents evening sugar cravings/cortisol spikes and supplies zinc, lignans, and plant protein.",
+          mr: isLact ? "अळीव आणि मेथी यांमधून नैसर्गिक लोह, कॅल्शियम व दुग्धवाढ पोषण मिळते." : "संध्याकाळी गोड खाण्याची इच्छा आणि ॲसिडिटी टाळते; झिंक व प्रथिने देते.",
+          hi: isLact ? "हलीम और मेथी से प्राकृतिक आयरन, कैल्शियम और दूध वृद्धि पोषण मिलता है।" : "शाम की मीठे की इच्छा और एसिडिटी रोकता है; जिंक व प्रोटीन प्रदान करता है।"
         }[currentLang]
       },
       {
@@ -1408,9 +1599,9 @@
         plainTime: { en: "8:00 PM (Dinner)", mr: "रात्री ८:०० (रात्रीचे जेवण)", hi: "रात ८:०० (रात का भोजन)" }[currentLang],
         food: dietType === "veg"
           ? {
-              en: `1 bowl vegetable soup FIRST → Moong dal-palak khichdi or 1 ${flagGluten || isPcos ? "Bajra/Jowar bhakri" : "multigrain roti"} + rajma/soya bhurji (finish 2.5 hrs before sleep)`,
-              mr: `प्रथम १ वाटी व्हेजिटेबल सूप → मूग डाळ-पालक खिचडी किंवा १ ${flagGluten || isPcos ? "बाजरी/ज्वारी भाकरी" : "मल्टीग्रेन पोळी"} + राजमा/सोया भुर्जी (झोपण्यापूर्वी २.५ तास आधी)`,
-              hi: `पहले १ कटोरी वेजिटेबल सूप → मूंग दाल-पालक खिचड़ी या १ ${flagGluten || isPcos ? "बाजरा/ज्वार रोटी" : "मल्टीग्रेन रोटी"} + राजमा/सोया भुर्जी (सोने से २.५ घंटे पहले)`
+              en: `1 bowl vegetable/garlic soup FIRST → Moong dal-palak khichdi or 1 ${flagGluten || isPcos ? "Bajra/Jowar bhakri" : "multigrain roti"} + rajma/soya bhurji (finish 2.5 hrs before sleep)`,
+              mr: `प्रथम १ वाटी व्हेजिटेबल/लसूण सूप → मूग डाळ-पालक खिचडी किंवा १ ${flagGluten || isPcos ? "बाजरी/ज्वारी भाकरी" : "मल्टीग्रेन पोळी"} + राजमा/सोया भुर्जी (झोपण्यापूर्वी २.५ तास आधी)`,
+              hi: `पहले १ कटोरी वेजिटेबल/लहसुन सूप → मूंग दाल-पालक खिचड़ी या १ ${flagGluten || isPcos ? "बाजरा/ज्वार रोटी" : "मल्टीग्रेन रोटी"} + राजमा/सोया भुर्जी (सोने से २.५ घंटे पहले)`
             }[currentLang]
           : {
               en: `1 bowl vegetable soup FIRST → 100g grilled chicken/fish/tofu + 1 katori dal + 1 ${flagGluten || isPcos ? "Jowar bhakri" : "multigrain roti"} (finish 2.5 hrs before sleep)`,
@@ -1418,9 +1609,9 @@
               hi: `पहले १ कटोरी वेजिटेबल सूप → १०० ग्राम चिकन/मछली/टोफू + १ कटोरी दाल + १ ${flagGluten || isPcos ? "ज्वार रोटी" : "मल्टीग्रेन रोटी"} (सोने से २.५ घंटे पहले)`
             }[currentLang],
         rationale: {
-          en: "Early, high-protein dinner improves overnight insulin sensitivity, melatonin release, and digestion.",
-          mr: "रात्री लवकर व हलके जेवण घेतल्याने रात्रीचे इन्सुलिन संतुलित राहते आणि शांत झोप लागते.",
-          hi: "जल्दी और हल्का प्रोटीन युक्त भोजन रात के इंसुलिन को संतुलित रखता है और अच्छी नींद देता है।"
+          en: "Early, high-protein dinner improves overnight insulin sensitivity, tissue repair, and digestion.",
+          mr: "रात्री लवकर व हलके जेवण घेतल्याने पचन सुधारते आणि शांत झोप लागते.",
+          hi: "जल्दी और हल्का प्रोटीन युक्त भोजन पाचन सुधारता है और अच्छी नींद देता है।"
         }[currentLang]
       },
       {
@@ -1428,29 +1619,23 @@
         plainTime: { en: "9:30 PM (Bedtime)", mr: "रात्री ९:३० (झोपण्यापूर्वी)", hi: "रात ९:३० (सोने से पहले)" }[currentLang],
         food: bedtimeFood,
         rationale: {
-          en: "Curcumin + piperine lowers inflammatory cytokines (TNF-α/IL-6) while nutmeg/magnesium deepens sleep.",
+          en: "Curcumin + piperine lowers inflammatory cytokines while nutmeg/magnesium deepens restorative sleep.",
           mr: "हळद-मिरी शरीरातील दाह कमी करते आणि जायफळामुळे गाढ झोप लागते.",
           hi: "हल्दी-काली मिर्च शरीर की सूजन कम करती है और जायफल से गहरी नींद आती है।"
         }[currentLang]
       }
     ];
 
-    // Build Complete Formatted WhatsApp Message (All 7 Meals + Rules)
-    const waMealLines = meals.map(m => `• *${m.plainTime}:* ${stripHtml(m.food)}`).join("\n");
-    const waAlerts = alerts.length > 0 ? `\n*⚠️ Special Clinical Focus:*\n${alerts.map(a => "• " + stripHtml(a)).join("\n")}\n` : "";
-    const waRules = isPcos
-      ? {
-          en: "*✅ Golden Daily Rules:*\n1. Eat Salad FIRST → Protein SECOND → Bhakri/Roti LAST.\n2. Walk 15 mins after lunch & dinner.\n3. Avoid sugar, maida, fruit juices & late-night carbs.",
-          mr: "*✅ दररोजचे महत्त्वाचे नियम:*\n१. प्रथम कोशिंबीर → नंतर डाळ/प्रथिने → शेवटी भाकरी/पोळी खा.\n२. जेवणानंतर १५ मिनिटे शतपावली करा.\n३. साखर, मैदा, फळांचे रस व रात्री उशिरा जेवण टाळा.",
-          hi: "*✅ दैनिक महत्वपूर्ण नियम:*\n१. पहले सलाद → फिर दाल/प्रोटीन → अंत में रोटी खाएं।\n२. भोजन के बाद १५ मिनट टहलें।\n३. चीनी, मैदा, जूस और देर रात भोजन से बचें।"
-        }[currentLang]
-      : {
-          en: "*✅ Golden Daily Rules:*\n1. Eat Salad FIRST → Protein SECOND → Roti/Rice LAST.\n2. Squeeze lemon on dal/sabzi; keep tea/coffee 2 hrs away from meals.\n3. Walk 15 mins after lunch & dinner.",
-          mr: "*✅ दररोजचे महत्त्वाचे नियम:*\n१. प्रथम कोशिंबीर → नंतर डाळ/प्रथिने → शेवटी पोळी/भात खा.\n२. जेवणात लिंबू घ्या; चहा-कॉफी २ तास दूर ठेवा.\n३. जेवणानंतर १५ मिनिटे शतपावली करा.",
-          hi: "*✅ दैनिक महत्वपूर्ण नियम:*\n१. पहले सलाद → फिर दाल/प्रोटीन → अंत में रोटी/चावल खाएं।\n२. भोजन में नींबू लें; चाय-कॉफ़ी २ घंटे दूर रखें।\n३. भोजन के बाद १५ मिनट टहलें।"
-        }[currentLang];
+    const followupText = followupDate
+      ? new Date(followupDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+      : "";
 
-    latestWhatsAppText = `*🏥 ${clinicName}*\n*${bio.title}*\n👤 *${T.patientLbl}:* ${patientName} (${isPcos ? bio.pill : `Week ${week} ${exactGestationDetail}`})\n🎯 *Targets:* ${targetKcal} kcal/day | ${targetProtein}g Protein/day\n\n*📋 Clinical Focus:* ${bio.focus}\n${waAlerts}\n*🍽️ Personalized Daily Diet Schedule:*\n${waMealLines}\n\n${waRules}\n\n_${T.footer}_`;
+    // Build Complete Formatted WhatsApp Message
+    const waMealLines = meals.map(m => `• *${m.plainTime}:* ${stripHtml(m.food)}`).join("\n");
+    const waAlerts = alerts.length > 0 ? `\n*⚠️ Clinical Focus:*\n${alerts.map(a => "• " + stripHtml(a)).join("\n")}\n` : "";
+    const waFollowup = followupText ? `\n📅 *Next Clinic Follow-Up:* ${followupText}\n` : "";
+
+    latestWhatsAppText = `*🏥 ${clinicName}*\n*${bio.title}*\n👤 *${T.patientLbl}:* ${patientName} (${isPcos || isLact ? bio.pill : `Week ${week} ${exactGestationDetail}`})\n🎯 *Daily Targets:* ${targetKcal} kcal/day | ${targetProtein}g Protein/day\n\n*📋 Focus:* ${bio.focus}\n${waAlerts}\n*🍽️ Personalized Daily Diet Schedule:*\n${waMealLines}${waFollowup}\n_${T.footer}_`;
 
     const rowsHtml = meals.map(m => `
       <tr>
@@ -1460,6 +1645,9 @@
       </tr>
     `).join("");
 
+    const pageUrl = encodeURIComponent(window.location.href);
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=76x76&data=${pageUrl}`;
+
     document.getElementById("outputSheet").innerHTML = `
       <div class="clinic-banner">
         <div class="clinic-info">
@@ -1468,10 +1656,11 @@
         </div>
         <div class="patient-meta">
           <div><strong>${T.patientLbl}:</strong> ${patientName}</div>
-          <div><strong>${T.stageLbl}:</strong> ${isPcos ? bio.pill : `Week ${week} ${exactGestationDetail}`}</div>
-          ${!isPcos && calculatedEddText ? `<div><strong>${calculatedEddText}</strong></div>` : ""}
+          <div><strong>${T.stageLbl}:</strong> ${isPcos || isLact ? bio.pill : `Week ${week} ${exactGestationDetail}`}</div>
+          ${isPreg && calculatedEddText ? `<div><strong>${calculatedEddText}</strong></div>` : ""}
           <div><strong>${T.bmiLbl}:</strong> ${bmi} kg/m² (${bmiCategory})</div>
           <div><strong>${T.dietLbl}:</strong> ${T.diets[dietType]}</div>
+          ${followupText ? `<div><strong>Follow-Up:</strong> ${followupText}</div>` : ""}
         </div>
       </div>
 
@@ -1494,7 +1683,7 @@
         <div class="macro-card">
           <div class="m-label">${T.cards.protein}</div>
           <div class="m-val">${targetProtein} g/day</div>
-          <div class="m-sub">${isPcos ? "FOGSI / ICMR Hormonal Target" : "ICMR-NIN Pregnancy Target"}</div>
+          <div class="m-sub">${isPcos ? "FOGSI / ICMR Hormonal Target" : isLact ? "ICMR-NIN Lactation Target" : "ICMR-NIN Pregnancy Target"}</div>
         </div>
         <div class="macro-card">
           <div class="m-label">${T.cards.micro}</div>
@@ -1535,16 +1724,36 @@
 
       <div class="smart-tracker">${T.smartBox}</div>
 
-      <div class="footer-note">
-        <span>${T.footer}</span>
-        <span>${clinicName}</span>
+      <div class="footer-qr-row">
+        <div class="footer-text">
+          <div>${T.footer}</div>
+          <div style="margin-top:4px;"><strong>${clinicName}</strong></div>
+        </div>
+        <div class="qr-box">
+          <img src="${qrUrl}" alt="QR" width="64" height="64" />
+          <div><strong>Scan on Phone</strong><br/>View in EN / मराठी / हिंदी</div>
+        </div>
       </div>
     `;
   }
 
+  function shareToWhatsApp() {
+    generateProtocol();
+    const rawPhone = (document.getElementById("patientPhone").value || "").replace(/\D/g, "");
+    const encodedText = encodeURIComponent(latestWhatsAppText);
+
+    if (rawPhone.length === 10) {
+      window.open(`https://wa.me/91${rawPhone}?text=${encodedText}`, "_blank");
+    } else if (rawPhone.length > 10) {
+      window.open(`https://wa.me/${rawPhone}?text=${encodedText}`, "_blank");
+    } else {
+      window.open(`https://api.whatsapp.com/send?text=${encodedText}`, "_blank");
+    }
+  }
+
   function copyWhatsAppSummary() {
     navigator.clipboard.writeText(latestWhatsAppText).then(() => {
-      alert("Complete 7-meal WhatsApp diet plan copied in " + currentLang.toUpperCase() + "! Ready to paste and send.");
+      alert("Complete 7-meal WhatsApp diet plan copied in " + currentLang.toUpperCase() + "!");
     });
   }
 
