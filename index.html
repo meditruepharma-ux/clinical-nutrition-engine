@@ -61,10 +61,10 @@
     .lang-btn {
       border: none;
       background: transparent;
-      padding: 6px 14px;
+      padding: 7px 15px;
       border-radius: 6px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
       color: var(--primary);
     }
@@ -84,11 +84,10 @@
       display: inline-block;
       background: var(--primary);
       color: #fff;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 20px;
-      text-transform: uppercase;
       margin-bottom: 10px;
     }
 
@@ -99,7 +98,7 @@
     }
 
     .field-group { display: flex; flex-direction: column; gap: 4px; }
-    .field-group label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .field-group label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
     .field-group input, .field-group select {
       padding: 9px 11px;
       border: 1px solid var(--border);
@@ -123,7 +122,7 @@
       border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 20px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
     .flag-chip input { accent-color: var(--primary); width: 15px; height: 15px; }
@@ -319,8 +318,8 @@
   <div class="intake-panel no-print">
     <div class="app-header">
       <div>
-        <h1>Clinical Maternal Nutritionist Consultation</h1>
-        <div class="app-sub">Global Perinatal Biochemistry (FIGO / WHO) + Indian ICMR-NIN Food Science</div>
+        <h1 id="uiTitle">Clinical Maternal Nutritionist Consultation</h1>
+        <div class="app-sub" id="uiSub">Global Perinatal Biochemistry (FIGO / WHO) + Indian ICMR-NIN Food Science</div>
       </div>
       <div class="lang-switcher">
         <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
@@ -329,102 +328,102 @@
       </div>
     </div>
 
-    <!-- STEP 1: ANTHROPOMETRY & GESTATION -->
+    <!-- STEP 1 -->
     <div class="intake-step">
-      <span class="step-badge">Step 1: Maternal Anthropometry &amp; Gestational Stage</span>
+      <span class="step-badge" id="uiStep1">Step 1: Maternal Anthropometry &amp; Gestational Stage</span>
       <div class="form-grid">
         <div class="field-group">
-          <label>Clinic / Nutritionist Header</label>
+          <label id="lblClinic">Clinic / Nutritionist Header</label>
           <input type="text" id="clinicName" value="Maternal Wellness & Nutrition Clinic" oninput="generateProtocol()" />
         </div>
         <div class="field-group">
-          <label>Patient Name &amp; Age</label>
+          <label id="lblPatient">Patient Name &amp; Age</label>
           <input type="text" id="patientName" value="Mrs. Sneha Patil, 28 yrs" oninput="generateProtocol()" />
         </div>
         <div class="field-group">
-          <label>LMP Date (Last Menstrual Period)</label>
+          <label id="lblLmp">LMP Date (Last Menstrual Period)</label>
           <input type="date" id="lmpDate" />
           <div class="lmp-status" id="lmpInfo">Enter LMP or choose Gestational Week →</div>
         </div>
         <div class="field-group">
-          <label>Gestational Week (1–40)</label>
+          <label id="lblWeek">Gestational Week (1–40)</label>
           <select id="gestWeek" onchange="onManualWeekChange()"></select>
         </div>
         <div class="field-group">
-          <label>Pre-Pregnancy Weight (kg)</label>
+          <label id="lblWeight">Pre-Pregnancy Weight (kg)</label>
           <input type="number" id="weightKg" value="56" min="35" max="130" oninput="generateProtocol()" />
         </div>
         <div class="field-group">
-          <label>Height (cm)</label>
+          <label id="lblHeight">Height (cm)</label>
           <input type="number" id="heightCm" value="158" min="130" max="195" oninput="generateProtocol()" />
         </div>
         <div class="field-group">
-          <label>Pregnancy Type</label>
+          <label id="lblFetus">Pregnancy Type</label>
           <select id="fetusCount" onchange="generateProtocol()">
-            <option value="singleton">Singleton (Single Baby)</option>
-            <option value="twins">Twins / Multiple Gestation (+300 kcal &amp; Extra Protein)</option>
+            <option value="singleton" id="optSingle">Singleton (Single Baby)</option>
+            <option value="twins" id="optTwins">Twins / Multiple Gestation (+300 kcal)</option>
           </select>
         </div>
       </div>
     </div>
 
-    <!-- STEP 2: LIFESTYLE, ACTIVITY & REGIONAL KITCHEN -->
+    <!-- STEP 2 -->
     <div class="intake-step">
-      <span class="step-badge">Step 2: Lifestyle, Activity &amp; Regional Indian Kitchen</span>
+      <span class="step-badge" id="uiStep2">Step 2: Lifestyle, Activity &amp; Regional Indian Kitchen</span>
       <div class="form-grid">
         <div class="field-group">
-          <label>Daily Physical Activity</label>
+          <label id="lblActivity">Daily Physical Activity</label>
           <select id="activityLevel" onchange="generateProtocol()">
-            <option value="sedentary">Sedentary / Desk Work / Bed Rest</option>
-            <option value="moderate" selected>Moderate (Household + 20–30 min Walk)</option>
-            <option value="active">Active (On Feet / Working Mother)</option>
+            <option value="sedentary" id="optSed">Sedentary / Desk Work / Bed Rest</option>
+            <option value="moderate" id="optMod" selected>Moderate (Household + 20–30 min Walk)</option>
+            <option value="active" id="optAct">Active (On Feet / Working Mother)</option>
           </select>
         </div>
         <div class="field-group">
-          <label>Dietary Pattern</label>
+          <label id="lblDiet">Dietary Pattern</label>
           <select id="dietType" onchange="generateProtocol()">
-            <option value="veg">Pure Vegetarian (Lacto-Veg)</option>
-            <option value="egg">Eggetarian</option>
-            <option value="nonveg">Non-Vegetarian</option>
+            <option value="veg" id="optVeg">Pure Vegetarian (Lacto-Veg)</option>
+            <option value="egg" id="optEgg">Eggetarian</option>
+            <option value="nonveg" id="optNonVeg">Non-Vegetarian</option>
           </select>
         </div>
         <div class="field-group">
-          <label>Regional Indian Staple Preference</label>
+          <label id="lblRegion">Regional Indian Staple Preference</label>
           <select id="regionStyle" onchange="generateProtocol()">
-            <option value="west">Maharashtrian / Western Indian (Bhakri, Varan, Thalipeeth)</option>
-            <option value="north">North Indian (Phulka, Dal-Sabzi, Paneer, Sattu)</option>
-            <option value="south">South Indian (Idli/Dosa, Sambar, Ragi, Rasam)</option>
+            <option value="west" id="optWest">Maharashtrian / Western Indian (Bhakri, Varan, Thalipeeth)</option>
+            <option value="north" id="optNorth">North Indian (Phulka, Dal-Sabzi, Paneer, Sattu)</option>
+            <option value="south" id="optSouth">South Indian (Idli/Dosa, Sambar, Ragi, Rasam)</option>
           </select>
         </div>
         <div class="field-group">
-          <label>Sleep &amp; Stress Profile</label>
+          <label id="lblSleep">Sleep &amp; Stress Profile</label>
           <select id="sleepProfile" onchange="generateProtocol()">
-            <option value="good">Restful Sleep (7–8 hrs)</option>
-            <option value="disturbed">Disturbed Sleep / High Stress / Fatigue</option>
+            <option value="good" id="optSleepGood">Restful Sleep (7–8 hrs)</option>
+            <option value="disturbed" id="optSleepBad">Disturbed Sleep / High Stress / Fatigue</option>
           </select>
         </div>
       </div>
     </div>
 
-    <!-- STEP 3: ALLERGIES, INTOLERANCES & CLINICAL FLAGS -->
+    <!-- STEP 3 -->
     <div class="intake-step">
-      <span class="step-badge">Step 3: Food Intolerances, Digestion &amp; Clinical Modifiers</span>
+      <span class="step-badge" id="uiStep3">Step 3: Food Intolerances, Digestion &amp; Clinical Modifiers</span>
       <div class="flags-grid">
-        <label class="flag-chip"><input type="checkbox" id="flagLactose" onchange="generateProtocol()" /> Lactose / Milk Intolerance (Dairy-Free Calcium)</label>
-        <label class="flag-chip"><input type="checkbox" id="flagGluten" onchange="generateProtocol()" /> Wheat / Gluten Sensitivity (Millet-Only)</label>
-        <label class="flag-chip"><input type="checkbox" id="flagNutAllergy" onchange="generateProtocol()" /> Nut Allergy (Seed-Based Omega-3)</label>
-        <label class="flag-chip"><input type="checkbox" id="flagAnemia" checked onchange="generateProtocol()" /> Low Hemoglobin / Low Ferritin</label>
-        <label class="flag-chip"><input type="checkbox" id="flagGDM" onchange="generateProtocol()" /> Borderline GDM / PCOD / Insulin Resistance</label>
-        <label class="flag-chip"><input type="checkbox" id="flagNausea" onchange="generateProtocol()" /> Morning Sickness / Nausea / Acidity</label>
-        <label class="flag-chip"><input type="checkbox" id="flagPIH" onchange="generateProtocol()" /> Elevated BP / Swelling / Pre-eclampsia Risk</label>
-        <label class="flag-chip"><input type="checkbox" id="flagConstipation" onchange="generateProtocol()" /> Constipation / Bloating / Calf Cramps</label>
+        <label class="flag-chip"><input type="checkbox" id="flagLactose" onchange="generateProtocol()" /> <span id="chkLactose">Lactose / Milk Intolerance</span></label>
+        <label class="flag-chip"><input type="checkbox" id="flagGluten" onchange="generateProtocol()" /> <span id="chkGluten">Wheat / Gluten Sensitivity</span></label>
+        <label class="flag-chip"><input type="checkbox" id="flagNutAllergy" onchange="generateProtocol()" /> <span id="chkNut">Nut Allergy (Seed-Based)</span></label>
+        <label class="flag-chip"><input type="checkbox" id="flagAnemia" checked onchange="generateProtocol()" /> <span id="chkAnemia">Low Hemoglobin / Low Ferritin</span></label>
+        <label class="flag-chip"><input type="checkbox" id="flagGDM" onchange="generateProtocol()" /> <span id="chkGDM">Borderline GDM / PCOD</span></label>
+        <label class="flag-chip"><input type="checkbox" id="flagNausea" onchange="generateProtocol()" /> <span id="chkNausea">Morning Sickness / Nausea / Acidity</span></label>
+        <label class="flag-chip"><input type="checkbox" id="flagPIH" onchange="generateProtocol()" /> <span id="chkPIH">Elevated BP / Swelling</span></label>
+        <label class="flag-chip"><input type="checkbox" id="flagConstipation" onchange="generateProtocol()" /> <span id="chkConst">Constipation / Bloating / Cramps</span></label>
       </div>
     </div>
 
     <div class="btn-row">
-      <button class="btn btn-primary" onclick="generateProtocol()">Generate Individualized Diet Chart</button>
-      <button class="btn btn-print" onclick="window.print()">Print / Save Patient PDF</button>
-      <button class="btn btn-wa" onclick="copyWhatsAppSummary()">Copy WhatsApp Diet Plan</button>
+      <button class="btn btn-primary" id="btnGen" onclick="scrollToChart()">Generate &amp; View Diet Chart ↓</button>
+      <button class="btn btn-print" id="btnPrint" onclick="window.print()">Print / Save Patient PDF</button>
+      <button class="btn btn-wa" id="btnWa" onclick="copyWhatsAppSummary()">Copy WhatsApp Diet Plan</button>
     </div>
   </div>
 
@@ -436,30 +435,34 @@
   let calculatedEddText = "";
   let exactGestationDetail = "";
 
-  // Set valid min/max bounds on LMP date input (max = today, min = 294 days ago)
   const lmpInput = document.getElementById("lmpDate");
   const todayObj = new Date();
-  const maxDateStr = todayObj.toISOString().split("T")[0];
+  lmpInput.max = todayObj.toISOString().split("T")[0];
   const minObj = new Date(todayObj.getTime() - (294 * 24 * 60 * 60 * 1000));
-  lmpInput.max = maxDateStr;
   lmpInput.min = minObj.toISOString().split("T")[0];
 
   const weekSelect = document.getElementById("gestWeek");
-  for (let w = 1; w <= 40; w++) {
-    const opt = document.createElement("option");
-    opt.value = w;
-    opt.textContent = `Week ${w} (Trimester ${w <= 13 ? 1 : w <= 27 ? 2 : 3})`;
-    if (w === 12) opt.selected = true;
-    weekSelect.appendChild(opt);
+  function populateWeeks(lang) {
+    const prevVal = weekSelect.value || 12;
+    weekSelect.innerHTML = "";
+    for (let w = 1; w <= 40; w++) {
+      const opt = document.createElement("option");
+      opt.value = w;
+      const tri = w <= 13 ? 1 : w <= 27 ? 2 : 3;
+      if (lang === "mr") opt.textContent = `आठवडा ${w} (तिमाही ${tri})`;
+      else if (lang === "hi") opt.textContent = `सप्ताह ${w} (तिमाही ${tri})`;
+      else opt.textContent = `Week ${w} (Trimester ${tri})`;
+      if (String(w) === String(prevVal)) opt.selected = true;
+      weekSelect.appendChild(opt);
+    }
   }
+  populateWeeks("en");
 
-  // Strict local-timezone LMP -> Gestational Week + EDD calculation
   lmpInput.addEventListener("change", function () {
     const infoEl = document.getElementById("lmpInfo");
     if (!this.value) {
       calculatedEddText = "";
       exactGestationDetail = "";
-      infoEl.textContent = "Enter LMP or choose Gestational Week →";
       generateProtocol();
       return;
     }
@@ -471,12 +474,12 @@
     const diffDays = Math.floor((todayClean - lmp) / (1000 * 60 * 60 * 24));
     if (diffDays < 0) {
       infoEl.style.color = "#b91c1c";
-      infoEl.textContent = "LMP cannot be a future date.";
+      infoEl.textContent = currentLang === "mr" ? "भविष्यातील तारीख निवडू नका." : currentLang === "hi" ? "भविष्य की तारीख न चुनें।" : "LMP cannot be a future date.";
       return;
     }
     if (diffDays > 294) {
       infoEl.style.color = "#b91c1c";
-      infoEl.textContent = "LMP is >42 weeks ago. Please verify year.";
+      infoEl.textContent = "LMP > 42 weeks ago.";
       return;
     }
 
@@ -484,7 +487,6 @@
     const remDays = diffDays % 7;
     const currentWeek = Math.min(40, Math.max(1, completedWeeks + 1));
 
-    // Naegele's Rule: EDD = LMP + 280 days
     const eddDate = new Date(lmp.getTime() + (280 * 24 * 60 * 60 * 1000));
     const eddFormatted = eddDate.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
 
@@ -493,18 +495,189 @@
     exactGestationDetail = `(${completedWeeks}w + ${remDays}d)`;
 
     infoEl.style.color = "#047857";
-    infoEl.textContent = `Running Week ${currentWeek} (${completedWeeks}w ${remDays}d) • EDD: ${eddFormatted}`;
+    infoEl.textContent = `Week ${currentWeek} (${completedWeeks}w ${remDays}d) • EDD: ${eddFormatted}`;
     generateProtocol();
   });
 
   function onManualWeekChange() {
-    // Clear LMP when user manually picks a week so they never contradict each other
     lmpInput.value = "";
     calculatedEddText = "";
     exactGestationDetail = "";
     document.getElementById("lmpInfo").style.color = "#475569";
-    document.getElementById("lmpInfo").textContent = "Manual week selected (LMP cleared)";
+    document.getElementById("lmpInfo").textContent = currentLang === "mr" ? "आठवडा निवडला आहे" : currentLang === "hi" ? "सप्ताह चुना गया है" : "Manual week selected";
     generateProtocol();
+  }
+
+  function translateFormUI(lang) {
+    const UI = {
+      en: {
+        title: "Clinical Maternal Nutritionist Consultation",
+        sub: "Global Perinatal Biochemistry (FIGO / WHO) + Indian ICMR-NIN Food Science",
+        step1: "Step 1: Maternal Anthropometry & Gestational Stage",
+        step2: "Step 2: Lifestyle, Activity & Regional Indian Kitchen",
+        step3: "Step 3: Food Intolerances, Digestion & Clinical Modifiers",
+        clinic: "Clinic / Nutritionist Header",
+        patient: "Patient Name & Age",
+        lmp: "LMP Date (Last Menstrual Period)",
+        week: "Gestational Week (1–40)",
+        weight: "Pre-Pregnancy Weight (kg)",
+        height: "Height (cm)",
+        fetus: "Pregnancy Type",
+        optSingle: "Singleton (Single Baby)",
+        optTwins: "Twins / Multiple Gestation (+300 kcal)",
+        activity: "Daily Physical Activity",
+        optSed: "Sedentary / Desk Work / Bed Rest",
+        optMod: "Moderate (Household + 20–30 min Walk)",
+        optAct: "Active (On Feet / Working Mother)",
+        diet: "Dietary Pattern",
+        optVeg: "Pure Vegetarian (Lacto-Veg)",
+        optEgg: "Eggetarian",
+        optNonVeg: "Non-Vegetarian",
+        region: "Regional Indian Staple Preference",
+        optWest: "Maharashtrian / Western Indian (Bhakri, Varan, Thalipeeth)",
+        optNorth: "North Indian (Phulka, Dal-Sabzi, Paneer, Sattu)",
+        optSouth: "South Indian (Idli/Dosa, Sambar, Ragi, Rasam)",
+        sleep: "Sleep & Stress Profile",
+        optSleepGood: "Restful Sleep (7–8 hrs)",
+        optSleepBad: "Disturbed Sleep / High Stress / Fatigue",
+        chkLactose: "Lactose / Milk Intolerance",
+        chkGluten: "Wheat / Gluten Sensitivity",
+        chkNut: "Nut Allergy (Seed-Based)",
+        chkAnemia: "Low Hemoglobin / Low Ferritin",
+        chkGDM: "Borderline GDM / PCOD",
+        chkNausea: "Morning Sickness / Nausea / Acidity",
+        chkPIH: "Elevated BP / Swelling",
+        chkConst: "Constipation / Bloating / Cramps",
+        btnGen: "Generate & View Diet Chart ↓",
+        btnPrint: "Print / Save Patient PDF",
+        btnWa: "Copy WhatsApp Diet Plan"
+      },
+      mr: {
+        title: "गर्भवती माता शास्त्रशुद्ध आहार सल्ला केंद्र",
+        sub: "जागतिक वैद्यकीय पोषणशास्त्र (FIGO / WHO) + भारतीय ICMR-NIN आहार विज्ञान",
+        step1: "टप्पा १: मातेची शारीरिक माहिती आणि गर्भधारणेचा आठवडा",
+        step2: "टप्पा २: जीवनशैली, हालचाल आणि प्रादेशिक भारतीय स्वयंपाक पद्धत",
+        step3: "टप्पा ३: अन्न पचन, ॲलर्जी आणि वैद्यकीय लक्षणे",
+        clinic: "क्लिनिक / डॉक्टरांचे नाव",
+        patient: "रुग्णाचे नाव व वय",
+        lmp: "शेवटच्या पाळीची तारीख (LMP)",
+        week: "गर्भधारणेचा आठवडा (१–४०)",
+        weight: "गर्भधारणेपूर्वीचे वजन (किलो)",
+        height: "उंची (सेंटीमीटर)",
+        fetus: "गर्भधारणा प्रकार",
+        optSingle: "एक बाळ (Singleton)",
+        optTwins: "जुळी बाळे (Twins | +३०० उष्मांक)",
+        activity: "दैनंदिन शारीरिक हालचाल",
+        optSed: "बैठे काम / विश्रांती (Sedentary)",
+        optMod: "मध्यम हालचाल (घरकाम + २०-३० मिनिटे चालणे)",
+        optAct: "जास्त शारीरिक हालचाल / नोकरी करणाऱ्या माता",
+        diet: "आहार पद्धत",
+        optVeg: "शुद्ध शाकाहारी",
+        optEgg: "अंडी खाणारे (Eggetarian)",
+        optNonVeg: "मांसाहारी",
+        region: "प्रादेशिक भारतीय जेवणाची आवड",
+        optWest: "महाराष्ट्रीयन / पश्चिम भारतीय (भाकरी, वरण, थालीपीठ)",
+        optNorth: "उत्तर भारतीय (पोळी, डाळ-भाजी, पनीर, सत्तू)",
+        optSouth: "दक्षिण भारतीय (इडली/डोसा, सांबार, नाचणी, रसम)",
+        sleep: "झोप आणि तणाव स्थिती",
+        optSleepGood: "शांत झोप (७–८ तास)",
+        optSleepBad: "अपुरी झोप / थकवा / तणाव",
+        chkLactose: "दुधाची ॲलर्जी (Lactose Intolerance)",
+        chkGluten: "गव्हाची ॲलर्जी (फक्त बाजरी/ज्वारी/नाचणी)",
+        chkNut: "सुकामेवा ॲलर्जी (फक्त बिया)",
+        chkAnemia: "कमी हिमोग्लोबिन / रक्तक्षय (Anemia)",
+        chkGDM: "मधुमेह / PCOD / साखर वाढण्याची शक्यता",
+        chkNausea: "मळमळ / उलटी / ॲसिडिटी",
+        chkPIH: "उच्च रक्तदाब (BP) / अंगावर सूज",
+        chkConst: "बद्धकोष्ठता / पोट फुगणे / पायात गोळे येणे",
+        btnGen: "आहार तक्ता तयार करा आणि पहा ↓",
+        btnPrint: "प्रिंट करा / PDF सेव्ह करा",
+        btnWa: "व्हॉट्सॲप संदेश कॉपी करा"
+      },
+      hi: {
+        title: "गर्भवती माँ नैदानिक पोषण परामर्श केंद्र",
+        sub: "वैश्विक प्रसव पोषण विज्ञान (FIGO / WHO) + भारतीय ICMR-NIN आहार विज्ञान",
+        step1: "चरण १: शारीरिक मापदंड और गर्भावस्था का सप्ताह",
+        step2: "चरण २: जीवनशैली, शारीरिक गतिविधि और क्षेत्रीय भारतीय रसोई",
+        step3: "चरण ३: खाद्य असहिष्णुता, पाचन और चिकित्सकीय लक्षण",
+        clinic: "क्लिनिक / डॉक्टर का नाम",
+        patient: "मरीज़ का नाम व आयु",
+        lmp: "अंतिम मासिक धर्म तिथि (LMP)",
+        week: "गर्भावस्था का सप्ताह (१–४०)",
+        weight: "गर्भावस्था से पहले का वज़न (किलो)",
+        height: "ऊँचाई (सेंटीमीटर)",
+        fetus: "गर्भावस्था प्रकार",
+        optSingle: "एक शिशु (Singleton)",
+        optTwins: "जुड़वां शिशु (Twins | +३०० कैलोरी)",
+        activity: "दैनिक शारीरिक गतिविधि",
+        optSed: "कम गतिविधि / आराम (Sedentary)",
+        optMod: "मध्यम गतिविधि (घरेलू कार्य + २०-३० मिनट टहलना)",
+        optAct: "अधिक सक्रिय / कामकाजी माता",
+        diet: "आहार प्रकार",
+        optVeg: "शुद्ध शाकाहारी",
+        optEgg: "अंडाहारी (Eggetarian)",
+        optNonVeg: "मांसाहारी",
+        region: "क्षेत्रीय भारतीय भोजन शैली",
+        optWest: "महाराष्ट्रीयन / पश्चिम भारतीय (भाकरी, दाल-चावल, थालीपीठ)",
+        optNorth: "उत्तर भारतीय (रोटी, दाल-सब्ज़ी, पनीर, सत्तू)",
+        optSouth: "दक्षिण भारतीय (इडली/डोसा, सांभर, रागी, रसम)",
+        sleep: "नींद और तनाव की स्थिति",
+        optSleepGood: "अच्छी नींद (७–८ घंटे)",
+        optSleepBad: "कम नींद / थकान / तनाव",
+        chkLactose: "दूध से एलर्जी (Lactose Intolerance)",
+        chkGluten: "गेहूँ से एलर्जी (केवल मिलेट्स)",
+        chkNut: "मेवे से एलर्जी (केवल बीज)",
+        chkAnemia: "कम हीमोग्लोबिन / एनीमिया",
+        chkGDM: "गर्भावस्था मधुमेह (GDM) / PCOD",
+        chkNausea: "मतली / उल्टी / एसिडिटी",
+        chkPIH: "उच्च रक्तचाप (BP) / सूजन",
+        chkConst: "कब्ज़ / पेट फूलना / पैरों में ऐंठन",
+        btnGen: "आहार चार्ट तैयार करें और देखें ↓",
+        btnPrint: "प्रिंट करें / PDF सेव करें",
+        btnWa: "व्हाट्सएप संदेश कॉपी करें"
+      }
+    }[lang];
+
+    document.getElementById("uiTitle").textContent = UI.title;
+    document.getElementById("uiSub").textContent = UI.sub;
+    document.getElementById("uiStep1").textContent = UI.step1;
+    document.getElementById("uiStep2").textContent = UI.step2;
+    document.getElementById("uiStep3").textContent = UI.step3;
+    document.getElementById("lblClinic").textContent = UI.clinic;
+    document.getElementById("lblPatient").textContent = UI.patient;
+    document.getElementById("lblLmp").textContent = UI.lmp;
+    document.getElementById("lblWeek").textContent = UI.week;
+    document.getElementById("lblWeight").textContent = UI.weight;
+    document.getElementById("lblHeight").textContent = UI.height;
+    document.getElementById("lblFetus").textContent = UI.fetus;
+    document.getElementById("optSingle").textContent = UI.optSingle;
+    document.getElementById("optTwins").textContent = UI.optTwins;
+    document.getElementById("lblActivity").textContent = UI.activity;
+    document.getElementById("optSed").textContent = UI.optSed;
+    document.getElementById("optMod").textContent = UI.optMod;
+    document.getElementById("optAct").textContent = UI.optAct;
+    document.getElementById("lblDiet").textContent = UI.diet;
+    document.getElementById("optVeg").textContent = UI.optVeg;
+    document.getElementById("optEgg").textContent = UI.optEgg;
+    document.getElementById("optNonVeg").textContent = UI.optNonVeg;
+    document.getElementById("lblRegion").textContent = UI.region;
+    document.getElementById("optWest").textContent = UI.optWest;
+    document.getElementById("optNorth").textContent = UI.optNorth;
+    document.getElementById("optSouth").textContent = UI.optSouth;
+    document.getElementById("lblSleep").textContent = UI.sleep;
+    document.getElementById("optSleepGood").textContent = UI.optSleepGood;
+    document.getElementById("optSleepBad").textContent = UI.optSleepBad;
+    document.getElementById("chkLactose").textContent = UI.chkLactose;
+    document.getElementById("chkGluten").textContent = UI.chkGluten;
+    document.getElementById("chkNut").textContent = UI.chkNut;
+    document.getElementById("chkAnemia").textContent = UI.chkAnemia;
+    document.getElementById("chkGDM").textContent = UI.chkGDM;
+    document.getElementById("chkNausea").textContent = UI.chkNausea;
+    document.getElementById("chkPIH").textContent = UI.chkPIH;
+    document.getElementById("chkConst").textContent = UI.chkConst;
+    document.getElementById("btnGen").textContent = UI.btnGen;
+    document.getElementById("btnPrint").textContent = UI.btnPrint;
+    document.getElementById("btnWa").textContent = UI.btnWa;
   }
 
   function setLang(lang) {
@@ -512,7 +685,14 @@
     ["en", "mr", "hi"].forEach(l => {
       document.getElementById("btn-" + l).classList.toggle("active", l === lang);
     });
+    populateWeeks(lang);
+    translateFormUI(lang);
     generateProtocol();
+  }
+
+  function scrollToChart() {
+    generateProtocol();
+    document.getElementById("outputSheet").scrollIntoView({ behavior: "smooth" });
   }
 
   const I18N = {
